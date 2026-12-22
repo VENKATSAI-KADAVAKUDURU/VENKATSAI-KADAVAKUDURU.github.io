@@ -22,11 +22,11 @@ window.PORTFOLIO_DATA = {
 
   hero: {
     name: "Venkat Sai Kadavakuduru",
-    role: "Computer Science and Engineering Student · Aspiring Web Developer",
+    role: "Computer Science Student · Aspiring Web Developer",
     location: "Ongole",
     availabilityBadge: "Computer Science & Engineering · Ongole",
     intro:
-      "Computer Science and Engineering undergraduate based in Ongole with a strong interest in web development and software engineering. Focused on building responsive interfaces, practicing full-stack workflows, and strengthening core skills in Java, SQL, and PostgreSQL.",
+      "Building clean, responsive web experiences with Java, SQL, and modern code.",
     primaryCta: {
       label: "View Projects",
       href: "#projects"
@@ -43,12 +43,7 @@ window.PORTFOLIO_DATA = {
       placeholderTitle: "Portrait Photo Placeholder",
       placeholderHint: "Add your photo at portfolio/images/portrait-cutout.png"
     },
-    quickStats: [
-      { label: "Education", value: "B.Tech CSE · CGPA 7.7" },
-      { label: "Internship", value: "EduSkills Full-Stack" },
-      { label: "Core Stack", value: "Java · SQL · JS · PostgreSQL" },
-      { label: "Certifications", value: "Cisco & Infosys Springboard" }
-    ]
+    quickStats: []
   },
 
   about: {

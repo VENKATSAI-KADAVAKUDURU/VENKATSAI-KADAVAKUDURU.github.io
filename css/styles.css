@@ -513,7 +513,10 @@ textarea {
 .hero-section {
   position: relative;
   overflow: hidden;
-  padding-block: 4.5rem 4.5rem;
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  padding-block: 3.5rem 4rem;
 }
 
 .hero-glass-logo-backdrop {
@@ -683,9 +686,18 @@ textarea {
 
 .hero-intro {
   margin: 0 0 1.45rem;
-  max-width: 38rem;
+  max-width: 42rem;
   color: var(--text-secondary);
-  font-size: 1.05rem;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+}
+
+@media (min-width: 1080px) {
+  .hero-intro {
+    white-space: nowrap;
+  }
 }
 
 .hero-meta-row {
@@ -915,6 +927,10 @@ textarea {
   display: grid;
   gap: 0.9rem;
   grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+}
+
+.hero-quick-stats:empty {
+  display: none;
 }
 
 .quick-stat-card {
