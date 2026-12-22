@@ -131,6 +131,11 @@
       vfxEl.style.backgroundImage = `url("${data.hero.vfxBackground}")`;
     }
 
+    const glassLogoEl = document.getElementById("hero-glass-logo-img");
+    if (glassLogoEl && data.hero.glassLogo) {
+      glassLogoEl.src = data.hero.glassLogo;
+    }
+
     const socialLinksContainer = document.getElementById("hero-social-links");
     if (socialLinksContainer && data.contact && Array.isArray(data.contact.profiles)) {
       socialLinksContainer.textContent = "";

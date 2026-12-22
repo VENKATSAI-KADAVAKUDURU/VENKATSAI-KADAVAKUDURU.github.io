@@ -36,6 +36,7 @@ window.PORTFOLIO_DATA = {
       href: "#contact"
     },
     vfxBackground: "images/hero-vfx-bg.jpg",
+    glassLogo: "images/venkat-logo-glass.png",
     portrait: {
       src: "images/portrait-cutout.png",
       alt: "Portrait photograph of Venkat Sai Kadavakuduru",
