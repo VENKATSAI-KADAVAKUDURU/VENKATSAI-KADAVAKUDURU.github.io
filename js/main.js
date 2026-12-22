@@ -650,6 +650,50 @@
     });
   }
 
+  function renderFooter() {
+    const portraitSlot = document.getElementById("footer-portrait-slot");
+    if (portraitSlot) {
+      renderMediaSlot(portraitSlot, data.hero.portrait, true);
+    }
+
+    const nameEl = document.getElementById("footer-name");
+    if (nameEl) nameEl.textContent = data.hero.name;
+
+    const roleEl = document.getElementById("footer-role");
+    if (roleEl) roleEl.textContent = data.hero.role;
+
+    const emailEl = document.getElementById("footer-email-link");
+    if (emailEl) {
+      emailEl.textContent = data.contact.email;
+      emailEl.href = `mailto:${data.contact.email}`;
+    }
+
+    const phoneEl = document.getElementById("footer-phone-link");
+    if (phoneEl) {
+      phoneEl.textContent = data.contact.phone;
+      phoneEl.href = data.contact.phoneHref;
+    }
+
+    const locEl = document.getElementById("footer-location");
+    if (locEl) locEl.textContent = data.contact.location;
+
+    const linksEl = document.getElementById("footer-social-links");
+    if (linksEl && Array.isArray(data.contact.profiles)) {
+      linksEl.textContent = "";
+      const seenUrls = new Set();
+      data.contact.profiles.forEach((profile) => {
+        const url = profile.url && profile.url.trim();
+        if (!url || seenUrls.has(url)) return;
+        seenUrls.add(url);
+        const a = createEl("a", "meta-chip meta-chip-link", `${profile.platform} ↗`);
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        linksEl.appendChild(a);
+      });
+    }
+  }
+
   function initScrollProgress() {
     const bar = document.getElementById("scroll-progress");
     if (!bar) return;
@@ -666,6 +710,306 @@
     update();
   }
 
+  function prefersReducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function initLetterReveal() {
+    const titleEl = document.getElementById("hero-name");
+    if (!titleEl || prefersReducedMotion()) return;
+    const text = titleEl.textContent || "";
+    if (!text.trim()) return;
+
+    titleEl.setAttribute("aria-label", text);
+    titleEl.textContent = "";
+
+    const words = text.split(" ");
+    let charIdx = 0;
+    words.forEach((word, wIdx) => {
+      const wordSpan = createEl("span", "word-wrap");
+      for (const ch of word) {
+        const charSpan = createEl("span", "char-reveal", ch);
+        charSpan.style.animationDelay = `${Math.min(charIdx * 24, 650)}ms`;
+        wordSpan.appendChild(charSpan);
+        charIdx += 1;
+      }
+      titleEl.appendChild(wordSpan);
+      if (wIdx < words.length - 1) {
+        titleEl.appendChild(document.createTextNode(" "));
+      }
+    });
+  }
+
+  function initPointerMotion() {
+    const spotlight = document.getElementById("cursor-spotlight");
+    const stage = document.getElementById("hero-3d-stage");
+    if (prefersReducedMotion()) return;
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (spotlight) {
+          spotlight.style.setProperty("--mx", `${e.clientX}px`);
+          spotlight.style.setProperty("--my", `${e.clientY}px`);
+        }
+        if (stage && typeof stage.getBoundingClientRect === "function") {
+          const rect = stage.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const nx = (e.clientX - (rect.left + rect.width / 2)) / window.innerWidth;
+            const ny = (e.clientY - (rect.top + rect.height / 2)) / window.innerHeight;
+            stage.style.transform = `perspective(1000px) rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
+          }
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  function initHero3DCanvas() {
+    const canvas = document.getElementById("hero-3d-canvas");
+    if (!canvas || typeof canvas.getContext !== "function" || prefersReducedMotion()) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    const points = [];
+    const totalPoints = 46;
+
+    for (let i = 0; i < totalPoints; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / totalPoints);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      points.push({
+        x: Math.sin(phi) * Math.cos(theta),
+        y: Math.sin(phi) * Math.sin(theta),
+        z: Math.cos(phi)
+      });
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(260, rect.width || 380);
+      height = Math.max(320, rect.height || 460);
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    let angle = 0;
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      const cx = width * 0.5;
+      const cy = height * 0.46;
+      const radius = Math.min(width, height) * 0.4;
+
+      angle += 0.0055;
+      const cosY = Math.cos(angle);
+      const sinY = Math.sin(angle);
+      const cosX = Math.cos(0.32);
+      const sinX = Math.sin(0.32);
+
+      // Subtle orbital ring
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.28);
+      ctx.strokeStyle = "rgba(167, 139, 250, 0.22)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.12, radius * 0.34, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.rotate(0.65);
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.18)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.05, radius * 0.28, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      const projected = points.map((p) => {
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
+        const scale = 1.8 / (2.8 - z2);
+        return {
+          sx: cx + x1 * radius * scale,
+          sy: cy + y2 * radius * scale,
+          depth: z2
+        };
+      });
+
+      projected.forEach((p, idx) => {
+        const alpha = Math.max(0.14, Math.min(0.85, (p.depth + 1.2) * 0.38));
+        ctx.fillStyle = idx % 2 === 0
+          ? `rgba(167, 139, 250, ${alpha.toFixed(2)})`
+          : `rgba(34, 211, 238, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.depth > 0 ? 2.4 : 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      window.requestAnimationFrame(draw);
+    }
+
+    window.requestAnimationFrame(draw);
+  }
+
+  function initSkillPhysics() {
+    const stage = document.getElementById("skills-physics-stage");
+    if (!stage || !data.skills || !Array.isArray(data.skills.categories)) return;
+
+    const allSkills = data.skills.categories.flatMap((c) => c.items);
+    const orbs = [];
+    const stageRect = () => stage.getBoundingClientRect();
+
+    allSkills.forEach((label, idx) => {
+      const btn = createEl("button", "physics-orb", label);
+      btn.type = "button";
+      const size = Math.max(76, Math.min(112, 58 + label.length * 5));
+      btn.style.width = `${size}px`;
+      btn.style.height = `${size}px`;
+      stage.appendChild(btn);
+
+      const orb = {
+        el: btn,
+        r: size / 2,
+        x: 60 + ((idx * 115) % 520),
+        y: 55 + ((idx * 65) % 140),
+        vx: (idx % 2 === 0 ? 1 : -1) * (0.45 + (idx % 3) * 0.18),
+        vy: (idx % 3 === 0 ? 1 : -1) * (0.38 + (idx % 2) * 0.2),
+        dragging: false
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        orb.dragging = true;
+        btn.setPointerCapture(e.pointerId);
+        btn.classList.add("is-dragging");
+      });
+
+      btn.addEventListener("pointermove", (e) => {
+        if (!orb.dragging) return;
+        const rect = stageRect();
+        const nextX = e.clientX - rect.left;
+        const nextY = e.clientY - rect.top;
+        orb.vx = (nextX - orb.x) * 0.35;
+        orb.vy = (nextY - orb.y) * 0.35;
+        orb.x = nextX;
+        orb.y = nextY;
+      });
+
+      const release = () => {
+        orb.dragging = false;
+        btn.classList.remove("is-dragging");
+      };
+      btn.addEventListener("pointerup", release);
+      btn.addEventListener("pointercancel", release);
+
+      orbs.push(orb);
+    });
+
+    if (prefersReducedMotion()) {
+      orbs.forEach((o) => {
+        o.el.style.transform = `translate3d(${o.x - o.r}px, ${o.y - o.r}px, 0)`;
+      });
+      return;
+    }
+
+    let pointer = { x: -999, y: -999 };
+    stage.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = stageRect();
+        pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      },
+      { passive: true }
+    );
+    stage.addEventListener("pointerleave", () => {
+      pointer = { x: -999, y: -999 };
+    });
+
+    function step() {
+      const rect = stageRect();
+      const w = rect.width || 700;
+      const h = rect.height || 230;
+
+      for (let i = 0; i < orbs.length; i++) {
+        const a = orbs[i];
+        if (!a.dragging) {
+          // Gentle pointer repulsion
+          const dxp = a.x - pointer.x;
+          const dyp = a.y - pointer.y;
+          const distP = Math.hypot(dxp, dyp);
+          if (distP > 0 && distP < a.r + 58) {
+            const push = ((a.r + 58 - distP) / (a.r + 58)) * 0.55;
+            a.vx += (dxp / distP) * push;
+            a.vy += (dyp / distP) * push;
+          }
+
+          a.vx *= 0.992;
+          a.vy *= 0.992;
+          if (Math.hypot(a.vx, a.vy) < 0.25) {
+            a.vx += (Math.random() - 0.5) * 0.08;
+            a.vy += (Math.random() - 0.5) * 0.08;
+          }
+
+          a.x += a.vx;
+          a.y += a.vy;
+        }
+
+        if (a.x < a.r + 8) {
+          a.x = a.r + 8;
+          a.vx = Math.abs(a.vx) * 0.9;
+        } else if (a.x > w - a.r - 8) {
+          a.x = w - a.r - 8;
+          a.vx = -Math.abs(a.vx) * 0.9;
+        }
+        if (a.y < a.r + 8) {
+          a.y = a.r + 8;
+          a.vy = Math.abs(a.vy) * 0.9;
+        } else if (a.y > h - a.r - 8) {
+          a.y = h - a.r - 8;
+          a.vy = -Math.abs(a.vy) * 0.9;
+        }
+
+        for (let j = i + 1; j < orbs.length; j++) {
+          const b = orbs[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          const minDist = a.r + b.r + 6;
+          if (dist > 0 && dist < minDist) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = (minDist - dist) * 0.5;
+            if (!a.dragging) {
+              a.x -= nx * overlap;
+              a.y -= ny * overlap;
+              a.vx -= nx * 0.28;
+              a.vy -= ny * 0.28;
+            }
+            if (!b.dragging) {
+              b.x += nx * overlap;
+              b.y += ny * overlap;
+              b.vx += nx * 0.28;
+              b.vy += ny * 0.28;
+            }
+          }
+        }
+
+        a.el.style.transform = `translate3d(${(a.x - a.r).toFixed(1)}px, ${(a.y - a.r).toFixed(1)}px, 0)`;
+      }
+
+      window.requestAnimationFrame(step);
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
   /* ----------------------------------------------------------------------
      Initialize
      ---------------------------------------------------------------------- */
@@ -677,11 +1021,16 @@
   renderEducation();
   renderCertifications();
   renderContact();
+  renderFooter();
 
   initTheme();
   initMobileNav();
   initScrollSpy();
   initScrollProgress();
   initRevealAnimations();
+  initLetterReveal();
+  initPointerMotion();
+  initHero3DCanvas();
+  initSkillPhysics();
   initContactForm();
 })();
