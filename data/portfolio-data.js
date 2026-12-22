@@ -26,7 +26,7 @@ window.PORTFOLIO_DATA = {
     location: "Ongole",
     availabilityBadge: "Computer Science & Engineering · Ongole",
     intro:
-      "Building clean, responsive web experiences with Java, SQL, and modern code.",
+      "Crafting clean web apps with Java, SQL & modern code.",
     primaryCta: {
       label: "View Projects",
       href: "#projects"
