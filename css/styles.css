@@ -159,8 +159,8 @@ textarea {
   inset: -4%;
   background-size: cover;
   background-position: center;
-  opacity: 0.24;
-  filter: sepia(0.35) hue-rotate(190deg) saturate(0.85) contrast(1.06);
+  opacity: 0.48;
+  filter: hue-rotate(15deg) saturate(1.1) contrast(1.08);
   transform: scale(1.03);
   animation: vfxDrift 24s ease-in-out infinite alternate;
 }
@@ -169,15 +169,15 @@ textarea {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(246, 239, 226, 0.9);
+  background: rgba(246, 239, 226, 0.84);
   transition: background var(--transition);
 }
 
 [data-theme="dark"] .page-vfx-layer::after {
   background:
     radial-gradient(circle at 20% 18%, rgba(200, 184, 158, 0.16), transparent 46%),
-    radial-gradient(circle at 80% 72%, rgba(29, 37, 66, 0.52), transparent 52%),
-    linear-gradient(180deg, rgba(14, 19, 36, 0.76) 0%, rgba(19, 25, 46, 0.9) 55%, rgba(14, 19, 36, 0.97) 100%);
+    radial-gradient(circle at 80% 72%, rgba(29, 37, 66, 0.42), transparent 52%),
+    linear-gradient(180deg, rgba(14, 19, 36, 0.52) 0%, rgba(19, 25, 46, 0.68) 55%, rgba(14, 19, 36, 0.82) 100%);
 }
 
 .page-vfx-grid {
@@ -620,46 +620,34 @@ textarea {
 
 .hero-glass-pane {
   position: relative;
-  width: min(88vw, 44rem);
-  margin-top: 0.5rem;
+  width: min(76vw, 32rem);
+  margin-top: 0.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(200, 184, 158, 0.16) 0%,
-    rgba(29, 37, 66, 0.2) 50%,
-    transparent 74%
-  );
+  background: transparent;
   border: none;
   box-shadow: none;
   will-change: transform;
 }
 
+@media (min-width: 960px) {
+  .hero-backdrop-stage {
+    align-items: flex-end;
+    padding-right: 11%;
+  }
+}
+
 .hero-glass-logo-img {
   width: 100%;
   height: auto;
-  opacity: 0.88;
-  filter: drop-shadow(0 16px 36px rgba(200, 184, 158, 0.22));
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 68%,
-    rgba(0, 0, 0, 0.45) 90%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 68%,
-    rgba(0, 0, 0, 0.45) 90%,
-    transparent 100%
-  );
+  opacity: 0.95;
+  filter: drop-shadow(0 16px 36px rgba(10, 14, 30, 0.45));
 }
 
 :root:not([data-theme="dark"]) .hero-glass-logo-img {
-  opacity: 0.78;
-  filter: drop-shadow(0 12px 26px rgba(29, 37, 66, 0.18));
+  opacity: 0.9;
+  filter: drop-shadow(0 12px 26px rgba(29, 37, 66, 0.2));
 }
 
 .hero-container {
@@ -711,12 +699,14 @@ textarea {
 }
 
 .hero-role {
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.05rem;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--text);
 }
 
 .hero-intro {
@@ -827,19 +817,17 @@ textarea {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.72));
+  filter: contrast(1.06) saturate(1.06) drop-shadow(0 24px 44px rgba(6, 9, 20, 0.78));
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.58) 87%,
+    #000 90%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.58) 87%,
+    #000 90%,
     transparent 100%
   );
 }
@@ -1399,7 +1387,7 @@ textarea {
 }
 
 .footer-portrait-stage {
-  width: min(100%, 15.5rem);
+  width: min(100%, 17.5rem);
   aspect-ratio: 4 / 5;
   position: relative;
 }
@@ -1407,10 +1395,10 @@ textarea {
 .footer-portrait-stage::before {
   content: "";
   position: absolute;
-  inset: 14% 10% 16% 10%;
+  inset: 12% 10% 14% 10%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 184, 158, 0.25), transparent 72%);
-  filter: blur(32px);
+  background: radial-gradient(circle, rgba(200, 184, 158, 0.3), rgba(29, 37, 66, 0.35) 55%, transparent 74%);
+  filter: blur(36px);
   z-index: 0;
 }
 
@@ -1421,8 +1409,9 @@ textarea {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  filter: contrast(1.06) saturate(1.06) drop-shadow(0 20px 38px rgba(6, 9, 20, 0.72));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
 }
 
 /* Contact Form */

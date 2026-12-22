@@ -105,7 +105,8 @@
     if (brandMark) brandMark.textContent = data.meta.brandInitials.slice(0, 1);
 
     document.getElementById("footer-copy").textContent = data.meta.footerNote;
-    document.getElementById("hero-name").textContent = data.hero.name;
+    const heroNameEl = document.getElementById("hero-name");
+    if (heroNameEl) heroNameEl.textContent = data.hero.name;
     document.getElementById("hero-role").textContent = data.hero.role;
     document.getElementById("hero-intro").textContent = data.hero.intro;
     document.getElementById("hero-location").textContent = data.hero.location.toUpperCase();
@@ -585,7 +586,7 @@
      Kinetic Text, 3D Tilt & Parallax, 3D Orbital Canvas, Floating Cursors
      ---------------------------------------------------------------------- */
   function initLetterReveal() {
-    const titleEl = document.getElementById("hero-name");
+    const titleEl = document.getElementById("hero-name") || document.getElementById("hero-role");
     if (!titleEl || prefersReducedMotion()) return;
     const text = titleEl.textContent || "";
     if (!text.trim()) return;
