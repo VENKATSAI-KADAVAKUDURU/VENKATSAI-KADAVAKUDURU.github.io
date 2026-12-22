@@ -602,47 +602,46 @@ textarea {
 }
 
 .hero-glass-pane {
-  position: absolute;
-  top: 24%;
-  width: min(86vw, 40rem);
-  aspect-ratio: 3 / 2;
-  border-radius: 50%;
+  position: relative;
+  width: min(88vw, 44rem);
+  margin-top: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   background: radial-gradient(
     ellipse at center,
-    rgba(232, 76, 43, 0.14) 0%,
-    rgba(160, 40, 20, 0.06) 48%,
+    rgba(232, 76, 43, 0.16) 0%,
+    rgba(160, 40, 20, 0.06) 50%,
     transparent 74%
   );
   border: none;
   box-shadow: none;
+  will-change: transform;
 }
 
 .hero-glass-logo-img {
-  width: 80%;
+  width: 100%;
   height: auto;
-  opacity: 0.22;
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 12px 32px rgba(232, 76, 43, 0.26));
-  -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 1) 42%,
-    rgba(0, 0, 0, 0.55) 72%,
+  opacity: 0.86;
+  filter: drop-shadow(0 16px 36px rgba(232, 76, 43, 0.28));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.45) 90%,
     transparent 100%
   );
-  mask-image: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 1) 42%,
-    rgba(0, 0, 0, 0.55) 72%,
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.45) 90%,
     transparent 100%
   );
 }
 
 :root:not([data-theme="dark"]) .hero-glass-logo-img {
-  mix-blend-mode: multiply;
-  opacity: 0.16;
+  opacity: 0.82;
 }
 
 .hero-container {
