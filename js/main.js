@@ -1,5 +1,5 @@
 /**
- * Portfolio Rendering & Interactivity
+ * Portfolio Rendering & 3D / Floating Cursor Interactions
  * Reads content from window.PORTFOLIO_DATA (data/portfolio-data.js)
  */
 
@@ -16,7 +16,7 @@
     return el;
   }
 
-  function createSvgIcon(paths, size = 20) {
+  function createSvgIcon(paths, size = 18) {
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("width", String(size));
@@ -37,11 +37,15 @@
     return svg;
   }
 
-  /**
-   * Renders an image with a neutral fallback placeholder if the image file
-   * is not yet present in portfolio/images/.
-   */
+  function prefersReducedMotion() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
   function renderMediaSlot(container, imageConfig, isPortrait = false) {
+    if (!container) return;
     container.textContent = "";
 
     const placeholder = createEl("div", "media-placeholder");
@@ -51,7 +55,7 @@
             { tag: "path", attrs: { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" } },
             { tag: "circle", attrs: { cx: "12", cy: "7", r: "4" } }
           ],
-          36
+          32
         )
       : createSvgIcon(
           [
@@ -59,17 +63,17 @@
             { tag: "circle", attrs: { cx: "9", cy: "9", r: "2" } },
             { tag: "path", attrs: { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" } }
           ],
-          32
+          30
         );
 
-    const title = createEl("p", "placeholder-title", imageConfig.placeholderTitle);
-    const hint = createEl("p", "placeholder-hint", imageConfig.placeholderHint);
+    const title = createEl("p", "placeholder-title", imageConfig.placeholderTitle || "Image Placeholder");
+    const hint = createEl("p", "placeholder-hint", imageConfig.placeholderHint || "");
     placeholder.append(icon, title, hint);
     container.appendChild(placeholder);
 
     if (imageConfig.src) {
       const img = document.createElement("img");
-      img.alt = imageConfig.alt;
+      img.alt = imageConfig.alt || "";
       img.loading = "eager";
       img.className = imageConfig.fit === "contain" ? "media-img is-contain is-loading" : "media-img is-loading";
 
@@ -97,33 +101,23 @@
      ---------------------------------------------------------------------- */
   function renderHero() {
     document.title = data.meta.siteTitle;
-    document.getElementById("brand-mark").textContent = data.meta.brandInitials;
-    document.getElementById("brand-name").textContent = data.meta.brandName;
-    document.getElementById("footer-copy").textContent = data.meta.footerNote;
+    const brandMark = document.getElementById("brand-mark");
+    if (brandMark) brandMark.textContent = data.meta.brandInitials.slice(0, 1);
 
-    const badgeEl = document.getElementById("hero-location-badge");
-    if (badgeEl) badgeEl.textContent = data.hero.availabilityBadge;
+    document.getElementById("footer-copy").textContent = data.meta.footerNote;
     document.getElementById("hero-name").textContent = data.hero.name;
     document.getElementById("hero-role").textContent = data.hero.role;
     document.getElementById("hero-intro").textContent = data.hero.intro;
-    document.getElementById("hero-location").textContent = data.hero.location;
+    document.getElementById("hero-location").textContent = data.hero.location.toUpperCase();
 
     const primaryCta = document.getElementById("hero-primary-cta");
     const primaryLabel = document.getElementById("hero-primary-label");
-    if (primaryLabel) {
-      primaryLabel.textContent = data.hero.primaryCta.label;
-    } else {
-      primaryCta.firstChild.textContent = `${data.hero.primaryCta.label} `;
-    }
+    if (primaryLabel) primaryLabel.textContent = data.hero.primaryCta.label;
     primaryCta.href = data.hero.primaryCta.href;
 
     const secondaryCta = document.getElementById("hero-secondary-cta");
     const secondaryLabel = document.getElementById("hero-secondary-label");
-    if (secondaryLabel) {
-      secondaryLabel.textContent = data.hero.secondaryCta.label;
-    } else {
-      secondaryCta.textContent = data.hero.secondaryCta.label;
-    }
+    if (secondaryLabel) secondaryLabel.textContent = data.hero.secondaryCta.label;
     secondaryCta.href = data.hero.secondaryCta.href;
 
     const vfxEl = document.getElementById("page-vfx-bg");
@@ -144,7 +138,7 @@
         const url = profile.url && profile.url.trim();
         if (!url || seenUrls.has(url)) return;
         seenUrls.add(url);
-        const link = createEl("a", "meta-chip meta-chip-link", `${profile.platform} ↗`);
+        const link = createEl("a", "", `${profile.platform} ↗`);
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -152,74 +146,90 @@
       });
     }
 
-    const portraitSlot = document.getElementById("hero-portrait-slot");
-    renderMediaSlot(portraitSlot, data.hero.portrait, true);
-
-    const quickStatsEl = document.getElementById("hero-quick-stats");
-    if (quickStatsEl && Array.isArray(data.hero.quickStats)) {
-      quickStatsEl.textContent = "";
-      data.hero.quickStats.forEach((stat) => {
-        const card = createEl("div", "quick-stat-card");
-        card.append(
-          createEl("span", "quick-stat-label", stat.label),
-          createEl("span", "quick-stat-value", stat.value)
-        );
-        quickStatsEl.appendChild(card);
-      });
-    }
+    renderMediaSlot(document.getElementById("hero-portrait-slot"), data.hero.portrait, true);
   }
 
-  function renderAbout() {
-    document.getElementById("about-heading").textContent = data.about.heading;
-    document.getElementById("about-subheading").textContent = data.about.subheading;
+  function renderProjects() {
+    document.getElementById("projects-subheading").textContent = data.projects.subheading;
 
-    const copyContainer = document.getElementById("about-paragraphs");
-    copyContainer.textContent = "";
-    data.about.paragraphs.forEach((text) => {
-      copyContainer.appendChild(createEl("p", "", text));
-    });
-
-    const highlightsContainer = document.getElementById("about-highlights");
-    highlightsContainer.textContent = "";
-    data.about.highlights.forEach((item) => {
-      const box = createEl("div", "highlight-item");
-      box.append(
-        createEl("span", "highlight-label", item.label),
-        createEl("span", "highlight-value", item.value)
-      );
-      highlightsContainer.appendChild(box);
-    });
-  }
-
-  function renderSkills() {
-    document.getElementById("skills-heading").textContent = data.skills.heading;
-    document.getElementById("skills-subheading").textContent = data.skills.subheading;
-
-    const grid = document.getElementById("skills-grid");
+    const grid = document.getElementById("projects-grid");
     grid.textContent = "";
 
-    data.skills.categories.forEach((category) => {
-      const card = createEl("article", "card card-interactive reveal");
-      card.appendChild(createEl("h3", "skill-card-title", category.title));
+    data.projects.items.forEach((project, idx) => {
+      const card = createEl("article", "card project-card figma-hover tilt-card reveal");
 
-      const ul = createEl("ul", "tag-list");
-      category.items.forEach((skill) => {
-        ul.appendChild(createEl("li", "tag", skill));
+      const media = createEl("div", "project-media");
+      renderMediaSlot(media, project.image, false);
+      card.appendChild(media);
+
+      const body = createEl("div", "project-body");
+      const topMeta = createEl("div", "project-top-meta");
+      topMeta.append(
+        createEl("span", "project-index", String(idx + 1).padStart(2, "0")),
+        createEl("span", "project-tech-label", project.technologies.join(" · "))
+      );
+      body.appendChild(topMeta);
+      body.appendChild(createEl("h3", "project-title", project.title));
+
+      if (project.description && project.description.trim()) {
+        body.appendChild(createEl("p", "project-desc", project.description.trim()));
+      } else {
+        body.appendChild(
+          createEl("p", "editable-placeholder-box", project.descriptionPlaceholder)
+        );
+      }
+
+      const techWrap = createEl("div");
+      const techList = createEl("ul", "tag-list");
+      project.technologies.forEach((tech) => {
+        techList.appendChild(createEl("li", "tag tag-accent", tech));
       });
-      card.appendChild(ul);
+      techWrap.appendChild(techList);
+      if (project.additionalTechPlaceholder) {
+        techWrap.appendChild(createEl("p", "project-tech-note", project.additionalTechPlaceholder));
+      }
+      body.appendChild(techWrap);
+
+      const actions = createEl("div", "project-actions");
+      if (project.links.repoUrl && project.links.repoUrl.trim()) {
+        const repoLink = createEl("a", "btn btn-vermilion btn-sm", `${project.links.repoLabel} >`);
+        repoLink.href = project.links.repoUrl.trim();
+        repoLink.target = "_blank";
+        repoLink.rel = "noopener noreferrer";
+        actions.appendChild(repoLink);
+      } else {
+        const repoPlaceholder = createEl(
+          "span",
+          "btn btn-sm btn-disabled",
+          `${project.links.repoLabel} (Add URL)`
+        );
+        repoPlaceholder.setAttribute("aria-disabled", "true");
+        actions.appendChild(repoPlaceholder);
+      }
+
+      if (project.links.demoUrl && project.links.demoUrl.trim()) {
+        const demoLink = createEl("a", "btn btn-ghost-line btn-sm", `${project.links.demoLabel || "Live Demo"} >`);
+        demoLink.href = project.links.demoUrl.trim();
+        demoLink.target = "_blank";
+        demoLink.rel = "noopener noreferrer";
+        actions.appendChild(demoLink);
+      }
+
+      body.appendChild(actions);
+      card.appendChild(body);
       grid.appendChild(card);
     });
   }
 
-  function renderExperience() {
-    document.getElementById("experience-heading").textContent = data.experience.heading;
-    document.getElementById("experience-subheading").textContent = data.experience.subheading;
+  function renderExperienceAndEducation() {
+    document.getElementById("experience-subheading").textContent =
+      `${data.experience.subheading} B.Tech CSE CGPA 7.7 at Mohan Babu University.`;
 
     const list = document.getElementById("experience-list");
     list.textContent = "";
 
     data.experience.items.forEach((exp) => {
-      const card = createEl("article", "card experience-card reveal");
+      const card = createEl("article", "card experience-card figma-hover reveal");
 
       const top = createEl("div", "experience-top");
       const titleGroup = createEl("div");
@@ -239,94 +249,18 @@
       if (exp.technologies && exp.technologies.length) {
         const techList = createEl("ul", "tag-list");
         exp.technologies.forEach((tech) => {
-          techList.appendChild(createEl("li", "tag tag-accent", tech));
+          techList.appendChild(createEl("li", "tag", tech));
         });
         card.appendChild(techList);
       }
-
       list.appendChild(card);
     });
-  }
 
-  function renderProjects() {
-    document.getElementById("projects-heading").textContent = data.projects.heading;
-    document.getElementById("projects-subheading").textContent = data.projects.subheading;
-
-    const grid = document.getElementById("projects-grid");
-    grid.textContent = "";
-
-    data.projects.items.forEach((project) => {
-      const card = createEl("article", "card card-interactive project-card reveal");
-
-      const media = createEl("div", "project-media");
-      renderMediaSlot(media, project.image, false);
-      card.appendChild(media);
-
-      const body = createEl("div", "project-body");
-      body.appendChild(createEl("h3", "project-title", project.title));
-
-      if (project.description && project.description.trim()) {
-        body.appendChild(createEl("p", "project-desc", project.description.trim()));
-      } else {
-        body.appendChild(
-          createEl("p", "editable-placeholder-box", project.descriptionPlaceholder)
-        );
-      }
-
-      const techWrap = createEl("div");
-      const techList = createEl("ul", "tag-list");
-      project.technologies.forEach((tech) => {
-        techList.appendChild(createEl("li", "tag tag-accent", tech));
-      });
-      techWrap.appendChild(techList);
-
-      if (project.additionalTechPlaceholder) {
-        techWrap.appendChild(
-          createEl("p", "project-tech-note", project.additionalTechPlaceholder)
-        );
-      }
-      body.appendChild(techWrap);
-
-      const actions = createEl("div", "project-actions");
-      if (project.links.repoUrl && project.links.repoUrl.trim()) {
-        const repoLink = createEl("a", "btn btn-primary btn-sm", project.links.repoLabel);
-        repoLink.href = project.links.repoUrl.trim();
-        repoLink.target = "_blank";
-        repoLink.rel = "noopener noreferrer";
-        actions.appendChild(repoLink);
-      } else {
-        const repoPlaceholder = createEl(
-          "span",
-          "btn btn-sm btn-disabled",
-          `${project.links.repoLabel} (Add URL)`
-        );
-        repoPlaceholder.setAttribute("aria-disabled", "true");
-        actions.appendChild(repoPlaceholder);
-      }
-
-      if (project.links.demoUrl && project.links.demoUrl.trim()) {
-        const demoLink = createEl("a", "btn btn-secondary btn-sm", project.links.demoLabel || "Live Demo");
-        demoLink.href = project.links.demoUrl.trim();
-        demoLink.target = "_blank";
-        demoLink.rel = "noopener noreferrer";
-        actions.appendChild(demoLink);
-      }
-
-      body.appendChild(actions);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
-  }
-
-  function renderEducation() {
-    document.getElementById("education-heading").textContent = data.education.heading;
-    document.getElementById("education-subheading").textContent = data.education.subheading;
-
-    const grid = document.getElementById("education-grid");
-    grid.textContent = "";
+    const eduGrid = document.getElementById("education-grid");
+    eduGrid.textContent = "";
 
     data.education.items.forEach((edu) => {
-      const card = createEl("article", "card card-interactive education-card reveal");
+      const card = createEl("article", "card education-card figma-hover tilt-card reveal");
 
       const media = createEl("div", "education-media");
       renderMediaSlot(media, edu.image, false);
@@ -346,151 +280,119 @@
 
       body.appendChild(footer);
       card.appendChild(body);
-      grid.appendChild(card);
+      eduGrid.appendChild(card);
     });
   }
 
-  function renderCertifications() {
-    document.getElementById("certifications-heading").textContent = data.certifications.heading;
-    document.getElementById("certifications-subheading").textContent =
-      data.certifications.subheading;
+  function renderAboutSkillsCerts() {
+    const copyContainer = document.getElementById("about-paragraphs");
+    copyContainer.textContent = "";
+    data.about.paragraphs.forEach((text) => {
+      copyContainer.appendChild(createEl("p", "", text));
+    });
 
-    const grid = document.getElementById("certifications-grid");
-    grid.textContent = "";
+    const skillsGrid = document.getElementById("skills-grid");
+    skillsGrid.textContent = "";
+    data.skills.categories.forEach((category) => {
+      const row = createEl("div", "skill-spec-row");
+      row.append(
+        createEl("span", "skill-spec-key", category.title),
+        createEl("span", "skill-spec-val", category.items.join(", "))
+      );
+      skillsGrid.appendChild(row);
+    });
 
+    document.getElementById("certifications-heading").textContent =
+      data.certifications.heading.toUpperCase();
+    const certsGrid = document.getElementById("certifications-grid");
+    certsGrid.textContent = "";
     data.certifications.items.forEach((cert) => {
-      const card = createEl("article", "card card-interactive cert-card reveal");
-
-      const iconWrap = createEl("div", "cert-icon");
-      iconWrap.appendChild(
-        createSvgIcon(
-          [
-            {
-              tag: "path",
-              attrs: {
-                d: "M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
-              }
-            },
-            { tag: "path", attrs: { d: "m9 12 2 2 4-4" } }
-          ],
-          20
-        )
+      const card = createEl("article", "card cert-card figma-hover");
+      card.append(
+        createEl("h4", "cert-title", cert.title),
+        createEl("span", "cert-issuer", cert.issuer)
       );
-
-      const textWrap = createEl("div");
-      textWrap.append(
-        createEl("h3", "cert-title", cert.title),
-        createEl("p", "cert-issuer", cert.issuer)
-      );
-
-      card.append(iconWrap, textWrap);
-      grid.appendChild(card);
+      certsGrid.appendChild(card);
     });
   }
 
-  function renderContact() {
-    document.getElementById("contact-heading").textContent = data.contact.heading;
+  function renderContactAndFooter() {
     document.getElementById("contact-subheading").textContent = data.contact.subheading;
     document.getElementById("form-recipient-email").textContent = data.contact.email;
+
+    const emailCta = document.getElementById("contact-email-cta");
+    if (emailCta) emailCta.href = `mailto:${data.contact.email}`;
+
+    const copyBtn = document.getElementById("copy-email-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => copyText(data.contact.email, "Email copied"));
+    }
 
     const container = document.getElementById("contact-details");
     container.textContent = "";
 
-    // Email Card
-    const emailCard = createEl("div", "card contact-item");
-    const emailMain = createEl("div", "contact-item-main");
-    const emailIcon = createEl("div", "contact-icon");
-    emailIcon.appendChild(
-      createSvgIcon([
-        { tag: "rect", attrs: { width: "20", height: "16", x: "2", y: "4", rx: "2" } },
-        { tag: "path", attrs: { d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" } }
-      ])
-    );
-    const emailText = createEl("div");
+    // Email row
+    const emailRow = createEl("div", "contact-row-item figma-hover");
+    const emailInfo = createEl("div");
     const emailLink = createEl("a", "contact-value contact-link", data.contact.email);
     emailLink.href = `mailto:${data.contact.email}`;
-    emailText.append(createEl("span", "contact-label", "Email"), emailLink);
-    emailMain.append(emailIcon, emailText);
+    emailInfo.append(createEl("span", "contact-label", "Email"), emailLink);
+    emailRow.appendChild(emailInfo);
+    container.appendChild(emailRow);
 
-    const copyEmailBtn = createEl("button", "btn btn-secondary btn-sm", "Copy");
-    copyEmailBtn.type = "button";
-    copyEmailBtn.addEventListener("click", () => copyText(data.contact.email, "Email copied"));
-    emailCard.append(emailMain, copyEmailBtn);
-    container.appendChild(emailCard);
-
-    // Phone Card
-    const phoneCard = createEl("div", "card contact-item");
-    const phoneMain = createEl("div", "contact-item-main");
-    const phoneIcon = createEl("div", "contact-icon");
-    phoneIcon.appendChild(
-      createSvgIcon([
-        {
-          tag: "path",
-          attrs: {
-            d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-          }
-        }
-      ])
-    );
-    const phoneText = createEl("div");
+    // Phone row
+    const phoneRow = createEl("div", "contact-row-item figma-hover");
+    const phoneInfo = createEl("div");
     const phoneLink = createEl("a", "contact-value contact-link", data.contact.phone);
     phoneLink.href = data.contact.phoneHref;
-    phoneText.append(createEl("span", "contact-label", "Phone"), phoneLink);
-    phoneMain.append(phoneIcon, phoneText);
+    phoneInfo.append(createEl("span", "contact-label", "Phone"), phoneLink);
+    const copyPhone = createEl("button", "btn btn-ghost-line btn-sm", "Copy");
+    copyPhone.type = "button";
+    copyPhone.addEventListener("click", () => copyText(data.contact.phone, "Phone copied"));
+    phoneRow.append(phoneInfo, copyPhone);
+    container.appendChild(phoneRow);
 
-    const copyPhoneBtn = createEl("button", "btn btn-secondary btn-sm", "Copy");
-    copyPhoneBtn.type = "button";
-    copyPhoneBtn.addEventListener("click", () => copyText(data.contact.phone, "Phone copied"));
-    phoneCard.append(phoneMain, copyPhoneBtn);
-    container.appendChild(phoneCard);
-
-    // Location Card
-    const locCard = createEl("div", "card contact-item");
-    const locMain = createEl("div", "contact-item-main");
-    const locIcon = createEl("div", "contact-icon");
-    locIcon.appendChild(
-      createSvgIcon([
-        { tag: "path", attrs: { d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" } },
-        { tag: "circle", attrs: { cx: "12", cy: "10", r: "3" } }
-      ])
-    );
-    const locText = createEl("div");
-    locText.append(
+    // Location row
+    const locRow = createEl("div", "contact-row-item");
+    const locInfo = createEl("div");
+    locInfo.append(
       createEl("span", "contact-label", "Location"),
       createEl("span", "contact-value", data.contact.location)
     );
-    locMain.append(locIcon, locText);
-    locCard.appendChild(locMain);
-    container.appendChild(locCard);
+    locRow.appendChild(locInfo);
+    container.appendChild(locRow);
 
-    // Profile Links (LinkedIn, GitHub, Other)
-    const profilesBlock = createEl("div", "profiles-block");
-    profilesBlock.appendChild(createEl("h3", "profiles-heading", "Profiles"));
-    const profilesList = createEl("div", "profiles-list");
-
+    // Unique active profiles + editable slots
+    const seenUrls = new Set();
     data.contact.profiles.forEach((profile) => {
-      const hasUrl = Boolean(profile.url && profile.url.trim());
-      const slot = createEl("div", `profile-slot${hasUrl ? "" : " is-placeholder"}`);
-      slot.appendChild(createEl("span", "profile-platform", profile.platform));
+      const url = profile.url && profile.url.trim();
+      if (url && seenUrls.has(url)) return;
+      if (url) seenUrls.add(url);
 
-      if (hasUrl) {
-        const link = createEl("a", "btn btn-secondary btn-sm", "Open Profile ↗");
-        link.href = profile.url.trim();
+      const row = createEl("div", "contact-row-item figma-hover");
+      const info = createEl("div");
+      info.appendChild(createEl("span", "contact-label", profile.platform));
+
+      if (url) {
+        const link = createEl("a", "contact-value contact-link", "Open Profile ↗");
+        link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        slot.appendChild(link);
+        info.appendChild(link);
       } else {
-        slot.appendChild(createEl("span", "profile-status", profile.placeholderText));
+        info.appendChild(createEl("span", "contact-value", profile.placeholderText));
       }
-      profilesList.appendChild(slot);
+      row.appendChild(info);
+      container.appendChild(row);
     });
 
-    profilesBlock.appendChild(profilesList);
-    container.appendChild(profilesBlock);
+    // Recently updated standing portrait in Footer & mini footer bar
+    renderMediaSlot(document.getElementById("footer-portrait-slot"), data.hero.portrait, true);
+    renderMediaSlot(document.getElementById("footer-mini-portrait"), data.hero.portrait, true);
   }
 
   /* ----------------------------------------------------------------------
-     Interactions: Theme, Mobile Nav, Scroll Spy, Toast, Mailto Form, Reveal
+     Toast & Clipboard
      ---------------------------------------------------------------------- */
   let toastTimer = null;
 
@@ -529,6 +431,9 @@
     input.remove();
   }
 
+  /* ----------------------------------------------------------------------
+     Theme, Mobile Nav, Scroll Spy, Scroll Progress & Reveal
+     ---------------------------------------------------------------------- */
   function initTheme() {
     const toggle = document.getElementById("theme-toggle");
     const saved = localStorage.getItem("portfolio-theme");
@@ -537,9 +442,7 @@
     applyTheme(initialTheme);
 
     toggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "dark"
-        ? "dark"
-        : "light";
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       const next = current === "dark" ? "light" : "dark";
       applyTheme(next);
       localStorage.setItem("portfolio-theme", next);
@@ -567,14 +470,8 @@
       btn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
     }
 
-    btn.addEventListener("click", () => {
-      setOpen(drawer.hidden);
-    });
-
-    links.forEach((link) => {
-      link.addEventListener("click", () => setOpen(false));
-    });
-
+    btn.addEventListener("click", () => setOpen(drawer.hidden));
+    links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !drawer.hidden) {
         setOpen(false);
@@ -586,7 +483,6 @@
   function initScrollSpy() {
     const sections = Array.from(document.querySelectorAll("main section[id]"));
     const navLinks = Array.from(document.querySelectorAll(".nav-link, .mobile-nav-link"));
-
     if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
@@ -595,24 +491,34 @@
           if (entry.isIntersecting) {
             const id = entry.target.id;
             navLinks.forEach((link) => {
-              const matches = link.getAttribute("href") === `#${id}`;
-              link.classList.toggle("active", matches);
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
             });
           }
         });
       },
-      {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: 0
-      }
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
     );
 
     sections.forEach((sec) => observer.observe(sec));
   }
 
+  function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+
+    function update() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
   function initRevealAnimations() {
     const items = document.querySelectorAll(".reveal");
-
     if (!("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -627,10 +533,7 @@
           }
         });
       },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px"
-      }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -655,73 +558,9 @@
     });
   }
 
-  function renderFooter() {
-    const portraitSlot = document.getElementById("footer-portrait-slot");
-    if (portraitSlot) {
-      renderMediaSlot(portraitSlot, data.hero.portrait, true);
-    }
-
-    const nameEl = document.getElementById("footer-name");
-    if (nameEl) nameEl.textContent = data.hero.name;
-
-    const roleEl = document.getElementById("footer-role");
-    if (roleEl) roleEl.textContent = data.hero.role;
-
-    const emailEl = document.getElementById("footer-email-link");
-    if (emailEl) {
-      emailEl.textContent = data.contact.email;
-      emailEl.href = `mailto:${data.contact.email}`;
-    }
-
-    const phoneEl = document.getElementById("footer-phone-link");
-    if (phoneEl) {
-      phoneEl.textContent = data.contact.phone;
-      phoneEl.href = data.contact.phoneHref;
-    }
-
-    const locEl = document.getElementById("footer-location");
-    if (locEl) locEl.textContent = data.contact.location;
-
-    const linksEl = document.getElementById("footer-social-links");
-    if (linksEl && Array.isArray(data.contact.profiles)) {
-      linksEl.textContent = "";
-      const seenUrls = new Set();
-      data.contact.profiles.forEach((profile) => {
-        const url = profile.url && profile.url.trim();
-        if (!url || seenUrls.has(url)) return;
-        seenUrls.add(url);
-        const a = createEl("a", "meta-chip meta-chip-link", `${profile.platform} ↗`);
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        linksEl.appendChild(a);
-      });
-    }
-  }
-
-  function initScrollProgress() {
-    const bar = document.getElementById("scroll-progress");
-    if (!bar) return;
-
-    function update() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      bar.style.width = `${pct}%`;
-    }
-
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  }
-
-  function prefersReducedMotion() {
-    return (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
+  /* ----------------------------------------------------------------------
+     Kinetic Text, 3D Tilt & Parallax, 3D Orbital Canvas, Floating Cursors
+     ---------------------------------------------------------------------- */
   function initLetterReveal() {
     const titleEl = document.getElementById("hero-name");
     if (!titleEl || prefersReducedMotion()) return;
@@ -737,7 +576,7 @@
       const wordSpan = createEl("span", "word-wrap");
       for (const ch of word) {
         const charSpan = createEl("span", "char-reveal", ch);
-        charSpan.style.animationDelay = `${Math.min(charIdx * 24, 650)}ms`;
+        charSpan.style.animationDelay = `${Math.min(charIdx * 20, 560)}ms`;
         wordSpan.appendChild(charSpan);
         charIdx += 1;
       }
@@ -748,29 +587,83 @@
     });
   }
 
-  function initPointerMotion() {
-    const spotlight = document.getElementById("cursor-spotlight");
-    const stage = document.getElementById("hero-3d-stage");
+  function initPointerAnd3DEffects() {
     if (prefersReducedMotion()) return;
+
+    const spotlight = document.getElementById("cursor-spotlight");
+    const ring = document.getElementById("custom-pointer-ring");
+    const stage = document.getElementById("hero-3d-stage");
+    const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+    const tiltCards = Array.from(document.querySelectorAll(".tilt-card"));
+
+    let targetX = window.innerWidth * 0.5 || 500;
+    let targetY = window.innerHeight * 0.35 || 300;
+    let ringX = targetX;
+    let ringY = targetY;
+    let pointerActive = false;
 
     window.addEventListener(
       "pointermove",
       (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        pointerActive = true;
+        if (ring) ring.classList.add("is-active");
+
         if (spotlight) {
           spotlight.style.setProperty("--mx", `${e.clientX}px`);
           spotlight.style.setProperty("--my", `${e.clientY}px`);
         }
-        if (stage && typeof stage.getBoundingClientRect === "function") {
-          const rect = stage.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            const nx = (e.clientX - (rect.left + rect.width / 2)) / window.innerWidth;
-            const ny = (e.clientY - (rect.top + rect.height / 2)) / window.innerHeight;
-            stage.style.transform = `perspective(1000px) rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
-          }
+
+        const nx = (e.clientX / (window.innerWidth || 1280) - 0.5) * 2;
+        const ny = (e.clientY / (window.innerHeight || 800) - 0.5) * 2;
+
+        if (stage) {
+          stage.style.transform = `perspective(1100px) rotateY(${(nx * 11).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
         }
+
+        parallaxEls.forEach((el) => {
+          const speed = Number(el.getAttribute("data-parallax")) || 0.04;
+          const tx = (-nx * speed * 420).toFixed(1);
+          const ty = (-ny * speed * 260).toFixed(1);
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        });
       },
       { passive: true }
     );
+
+    // 3D tilt per card
+    tiltCards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (typeof card.getBoundingClientRect !== "function") return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // Enlarge custom ring on interactive targets
+    const interactiveEls = document.querySelectorAll("a, button, input, .figma-hover");
+    interactiveEls.forEach((el) => {
+      el.addEventListener("pointerenter", () => ring && ring.classList.add("is-hovering"));
+      el.addEventListener("pointerleave", () => ring && ring.classList.remove("is-hovering"));
+    });
+
+    function animateRing() {
+      if (ring && pointerActive) {
+        ringX += (targetX - ringX) * 0.2;
+        ringY += (targetY - ringY) * 0.2;
+        ring.style.transform = `translate3d(${(ringX - 15).toFixed(1)}px, ${(ringY - 15).toFixed(1)}px, 0)`;
+      }
+      window.requestAnimationFrame(animateRing);
+    }
+
+    window.requestAnimationFrame(animateRing);
   }
 
   function initHero3DCanvas() {
@@ -782,7 +675,7 @@
     let width = 0;
     let height = 0;
     const points = [];
-    const totalPoints = 46;
+    const totalPoints = 44;
 
     for (let i = 0; i < totalPoints; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / totalPoints);
@@ -810,51 +703,45 @@
       ctx.clearRect(0, 0, width, height);
       const cx = width * 0.5;
       const cy = height * 0.46;
-      const radius = Math.min(width, height) * 0.4;
+      const radius = Math.min(width, height) * 0.42;
 
-      angle += 0.0055;
+      angle += 0.005;
       const cosY = Math.cos(angle);
       const sinY = Math.sin(angle);
       const cosX = Math.cos(0.32);
       const sinX = Math.sin(0.32);
 
-      // Subtle orbital ring
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(-0.28);
-      ctx.strokeStyle = "rgba(167, 139, 250, 0.22)";
+      ctx.rotate(-0.26);
+      ctx.strokeStyle = "rgba(232, 76, 43, 0.28)";
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.ellipse(0, 0, radius * 1.12, radius * 0.34, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.rotate(0.65);
-      ctx.strokeStyle = "rgba(34, 211, 238, 0.18)";
+      ctx.rotate(0.62);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
       ctx.beginPath();
-      ctx.ellipse(0, 0, radius * 1.05, radius * 0.28, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, radius * 1.04, radius * 0.28, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      const projected = points.map((p) => {
+      points.forEach((p, idx) => {
         const x1 = p.x * cosY - p.z * sinY;
         const z1 = p.z * cosY + p.x * sinY;
         const y2 = p.y * cosX - z1 * sinX;
         const z2 = z1 * cosX + p.y * sinX;
         const scale = 1.8 / (2.8 - z2);
-        return {
-          sx: cx + x1 * radius * scale,
-          sy: cy + y2 * radius * scale,
-          depth: z2
-        };
-      });
+        const sx = cx + x1 * radius * scale;
+        const sy = cy + y2 * radius * scale;
+        const alpha = Math.max(0.14, Math.min(0.85, (z2 + 1.2) * 0.38));
 
-      projected.forEach((p, idx) => {
-        const alpha = Math.max(0.14, Math.min(0.85, (p.depth + 1.2) * 0.38));
         ctx.fillStyle = idx % 2 === 0
-          ? `rgba(167, 139, 250, ${alpha.toFixed(2)})`
-          : `rgba(34, 211, 238, ${alpha.toFixed(2)})`;
+          ? `rgba(232, 76, 43, ${alpha.toFixed(2)})`
+          : `rgba(255, 255, 255, ${(alpha * 0.7).toFixed(2)})`;
         ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.depth > 0 ? 2.4 : 1.5, 0, Math.PI * 2);
+        ctx.arc(sx, sy, z2 > 0 ? 2.4 : 1.4, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -864,169 +751,155 @@
     window.requestAnimationFrame(draw);
   }
 
-  function initSkillPhysics() {
-    const stage = document.getElementById("skills-physics-stage");
-    if (!stage || !data.skills || !Array.isArray(data.skills.categories)) return;
+  function initFloatingCursors() {
+    const layer = document.getElementById("floating-cursors-layer");
+    const toggleBtn = document.getElementById("toggle-cursors-btn");
+    const statusLabel = document.getElementById("dock-count-label");
+    if (!layer) return;
 
-    const allSkills = data.skills.categories.flatMap((c) => c.items);
-    const orbs = [];
-    const stageRect = () => stage.getBoundingClientRect();
+    const cursorSpecs = [
+      { label: "Java", color: "#fbbf24" },
+      { label: "SQL", color: "#38bdf8" },
+      { label: "HTML", color: "#f97316" },
+      { label: "CSS", color: "#60a5fa" },
+      { label: "JavaScript", color: "#fde047" },
+      { label: "PostgreSQL", color: "#a78bfa" },
+      { label: "VS Code", color: "#22d3ee" },
+      { label: "React.js", color: "#67e8f9" },
+      { label: "Node.js", color: "#4ade80" },
+      { label: "MongoDB", color: "#34d399" },
+      { label: "Git", color: "#fb7185" },
+      { label: "Python", color: "#f472b6" }
+    ];
 
-    allSkills.forEach((label, idx) => {
-      const btn = createEl("button", "physics-orb", label);
-      btn.type = "button";
-      const size = Math.max(76, Math.min(112, 58 + label.length * 5));
-      btn.style.width = `${size}px`;
-      btn.style.height = `${size}px`;
-      stage.appendChild(btn);
+    const svgNS = "http://www.w3.org/2000/svg";
+    const agents = cursorSpecs.map((spec, idx) => {
+      const node = createEl("div", "floating-cursor-node");
 
-      const orb = {
-        el: btn,
-        r: size / 2,
-        x: 60 + ((idx * 115) % 520),
-        y: 55 + ((idx * 65) % 140),
-        vx: (idx % 2 === 0 ? 1 : -1) * (0.45 + (idx % 3) * 0.18),
-        vy: (idx % 3 === 0 ? 1 : -1) * (0.38 + (idx % 2) * 0.2),
-        dragging: false
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "floating-cursor-arrow");
+      svg.setAttribute("viewBox", "0 0 18 18");
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", "M2 2 L15 7.5 L9.2 9.8 L7 15.5 Z");
+      path.setAttribute("fill", spec.color);
+      path.setAttribute("stroke", "#08080a");
+      path.setAttribute("stroke-width", "1.4");
+      svg.appendChild(path);
+
+      const tag = createEl("span", "floating-cursor-tag", spec.label);
+      tag.style.backgroundColor = spec.color;
+
+      node.append(svg, tag);
+      layer.appendChild(node);
+
+      const vw = window.innerWidth || 1280;
+      const vh = window.innerHeight || 800;
+      return {
+        el: node,
+        x: ((idx * 137) % Math.max(300, vw - 120)) + 40,
+        y: ((idx * 97) % Math.max(240, vh - 120)) + 50,
+        vx: (idx % 2 === 0 ? 1 : -1) * (0.35 + (idx % 4) * 0.14),
+        vy: (idx % 3 === 0 ? 1 : -1) * (0.28 + (idx % 3) * 0.12),
+        phase: idx * 0.7
       };
-
-      btn.addEventListener("pointerdown", (e) => {
-        orb.dragging = true;
-        btn.setPointerCapture(e.pointerId);
-        btn.classList.add("is-dragging");
-      });
-
-      btn.addEventListener("pointermove", (e) => {
-        if (!orb.dragging) return;
-        const rect = stageRect();
-        const nextX = e.clientX - rect.left;
-        const nextY = e.clientY - rect.top;
-        orb.vx = (nextX - orb.x) * 0.35;
-        orb.vy = (nextY - orb.y) * 0.35;
-        orb.x = nextX;
-        orb.y = nextY;
-      });
-
-      const release = () => {
-        orb.dragging = false;
-        btn.classList.remove("is-dragging");
-      };
-      btn.addEventListener("pointerup", release);
-      btn.addEventListener("pointercancel", release);
-
-      orbs.push(orb);
     });
 
-    if (prefersReducedMotion()) {
-      orbs.forEach((o) => {
-        o.el.style.transform = `translate3d(${o.x - o.r}px, ${o.y - o.r}px, 0)`;
-      });
-      return;
-    }
+    let enabled = !prefersReducedMotion();
+    let mouse = { x: -999, y: -999 };
 
-    let pointer = { x: -999, y: -999 };
-    stage.addEventListener(
+    window.addEventListener(
       "pointermove",
       (e) => {
-        const rect = stageRect();
-        pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        mouse = { x: e.clientX, y: e.clientY };
       },
       { passive: true }
     );
-    stage.addEventListener("pointerleave", () => {
-      pointer = { x: -999, y: -999 };
-    });
 
-    function step() {
-      const rect = stageRect();
-      const w = rect.width || 700;
-      const h = rect.height || 230;
+    if (toggleBtn) {
+      const syncUi = () => {
+        toggleBtn.textContent = enabled ? "CURSORS ON" : "CURSORS OFF";
+        toggleBtn.setAttribute("aria-pressed", String(enabled));
+        layer.classList.toggle("is-paused", !enabled);
+        if (statusLabel) {
+          statusLabel.textContent = enabled
+            ? `${cursorSpecs.length} CURSORS LIVE`
+            : "CURSORS PAUSED";
+        }
+      };
+      syncUi();
+      toggleBtn.addEventListener("click", () => {
+        enabled = !enabled;
+        syncUi();
+      });
+    }
 
-      for (let i = 0; i < orbs.length; i++) {
-        const a = orbs[i];
-        if (!a.dragging) {
-          // Gentle pointer repulsion
-          const dxp = a.x - pointer.x;
-          const dyp = a.y - pointer.y;
-          const distP = Math.hypot(dxp, dyp);
-          if (distP > 0 && distP < a.r + 58) {
-            const push = ((a.r + 58 - distP) / (a.r + 58)) * 0.55;
-            a.vx += (dxp / distP) * push;
-            a.vy += (dyp / distP) * push;
+    if (prefersReducedMotion()) return;
+
+    function tick(time) {
+      if (enabled) {
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 800;
+
+        agents.forEach((a) => {
+          // Gentle autonomous drift
+          a.vx += Math.sin(time * 0.0007 + a.phase) * 0.012;
+          a.vy += Math.cos(time * 0.0006 + a.phase) * 0.012;
+
+          // Repel smoothly from user's moving cursor
+          const dx = a.x - mouse.x;
+          const dy = a.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < 130) {
+            const force = ((130 - dist) / 130) * 0.85;
+            a.vx += (dx / dist) * force;
+            a.vy += (dy / dist) * force;
           }
 
-          a.vx *= 0.992;
-          a.vy *= 0.992;
-          if (Math.hypot(a.vx, a.vy) < 0.25) {
-            a.vx += (Math.random() - 0.5) * 0.08;
-            a.vy += (Math.random() - 0.5) * 0.08;
+          // Speed cap & damping
+          const speed = Math.hypot(a.vx, a.vy);
+          if (speed > 2.4) {
+            a.vx = (a.vx / speed) * 2.4;
+            a.vy = (a.vy / speed) * 2.4;
+          } else if (speed > 0.85) {
+            a.vx *= 0.985;
+            a.vy *= 0.985;
           }
 
           a.x += a.vx;
           a.y += a.vy;
-        }
 
-        if (a.x < a.r + 8) {
-          a.x = a.r + 8;
-          a.vx = Math.abs(a.vx) * 0.9;
-        } else if (a.x > w - a.r - 8) {
-          a.x = w - a.r - 8;
-          a.vx = -Math.abs(a.vx) * 0.9;
-        }
-        if (a.y < a.r + 8) {
-          a.y = a.r + 8;
-          a.vy = Math.abs(a.vy) * 0.9;
-        } else if (a.y > h - a.r - 8) {
-          a.y = h - a.r - 8;
-          a.vy = -Math.abs(a.vy) * 0.9;
-        }
-
-        for (let j = i + 1; j < orbs.length; j++) {
-          const b = orbs[j];
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const dist = Math.hypot(dx, dy);
-          const minDist = a.r + b.r + 6;
-          if (dist > 0 && dist < minDist) {
-            const nx = dx / dist;
-            const ny = dy / dist;
-            const overlap = (minDist - dist) * 0.5;
-            if (!a.dragging) {
-              a.x -= nx * overlap;
-              a.y -= ny * overlap;
-              a.vx -= nx * 0.28;
-              a.vy -= ny * 0.28;
-            }
-            if (!b.dragging) {
-              b.x += nx * overlap;
-              b.y += ny * overlap;
-              b.vx += nx * 0.28;
-              b.vy += ny * 0.28;
-            }
+          if (a.x < 24) {
+            a.x = 24;
+            a.vx = Math.abs(a.vx);
+          } else if (a.x > vw - 110) {
+            a.x = vw - 110;
+            a.vx = -Math.abs(a.vx);
           }
-        }
+          if (a.y < 70) {
+            a.y = 70;
+            a.vy = Math.abs(a.vy);
+          } else if (a.y > vh - 76) {
+            a.y = vh - 76;
+            a.vy = -Math.abs(a.vy);
+          }
 
-        a.el.style.transform = `translate3d(${(a.x - a.r).toFixed(1)}px, ${(a.y - a.r).toFixed(1)}px, 0)`;
+          a.el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0)`;
+        });
       }
-
-      window.requestAnimationFrame(step);
+      window.requestAnimationFrame(tick);
     }
 
-    window.requestAnimationFrame(step);
+    window.requestAnimationFrame(tick);
   }
 
   /* ----------------------------------------------------------------------
      Initialize
      ---------------------------------------------------------------------- */
   renderHero();
-  renderAbout();
-  renderSkills();
-  renderExperience();
   renderProjects();
-  renderEducation();
-  renderCertifications();
-  renderContact();
-  renderFooter();
+  renderExperienceAndEducation();
+  renderAboutSkillsCerts();
+  renderContactAndFooter();
 
   initTheme();
   initMobileNav();
@@ -1034,8 +907,8 @@
   initScrollProgress();
   initRevealAnimations();
   initLetterReveal();
-  initPointerMotion();
+  initPointerAnd3DEffects();
   initHero3DCanvas();
-  initSkillPhysics();
+  initFloatingCursors();
   initContactForm();
 })();

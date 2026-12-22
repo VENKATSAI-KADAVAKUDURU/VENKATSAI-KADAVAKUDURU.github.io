@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal portfolio of Venkat Sai Kadavakuduru, Computer Science and Engineering student and aspiring web developer based in Ongole."
+      content="Personal portfolio of Venkat Sai Kadavakuduru, Computer Science student and aspiring web developer based in Ongole."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Venkat Sai Kadavakuduru | Portfolio" />
     <meta
       property="og:description"
-      content="Computer Science and Engineering student and aspiring web developer based in Ongole."
+      content="Computer Science student and aspiring web developer based in Ongole."
     />
     <meta property="og:image" content="images/portrait-cutout.png" />
     <title>Venkat Sai Kadavakuduru | Portfolio</title>
     <link rel="icon" type="image/png" href="images/portrait-cutout.png" />
 
-    <!-- Typography: Bebas Neue (Netflix-inspired display), Plus Jakarta Sans, Space Grotesk, JetBrains Mono -->
+    <!-- Fonts: Anton (condensed display), Playfair Display (italic kicker), Plus Jakarta Sans, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -30,33 +30,31 @@
     <script defer src="js/main.js"></script>
   </head>
   <body>
+    <!-- Ambient VFX & Cursor Layers -->
     <div class="page-vfx-layer" aria-hidden="true">
       <div class="page-vfx-img" id="page-vfx-bg"></div>
       <div class="page-vfx-grid"></div>
-      <div class="page-vfx-glow"></div>
     </div>
     <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+    <div class="floating-cursors-layer" id="floating-cursors-layer" aria-hidden="true"></div>
+    <div class="custom-pointer-ring" id="custom-pointer-ring" aria-hidden="true"></div>
 
     <a class="skip-link" href="#home">Skip to main content</a>
 
-    <!-- Top Navigation -->
+    <!-- Floating Centered Pill Navigation -->
     <header class="site-header" id="top">
       <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-      <div class="container header-inner">
+      <div class="nav-pill-wrap">
         <a href="#home" class="brand" aria-label="Venkat Sai Kadavakuduru Home">
-          <span class="brand-mark" id="brand-mark">VSK</span>
-          <span class="brand-text" id="brand-name">Venkat Sai</span>
+          <span class="brand-mark" id="brand-mark">V</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
           <ul class="nav-list">
             <li><a class="nav-link active" href="#home">Home</a></li>
+            <li><a class="nav-link" href="#projects">Work</a></li>
+            <li><a class="nav-link" href="#experience">Timeline</a></li>
             <li><a class="nav-link" href="#about">About</a></li>
-            <li><a class="nav-link" href="#skills">Skills</a></li>
-            <li><a class="nav-link" href="#experience">Experience</a></li>
-            <li><a class="nav-link" href="#projects">Projects</a></li>
-            <li><a class="nav-link" href="#education">Education</a></li>
-            <li><a class="nav-link" href="#certifications">Certifications</a></li>
             <li><a class="nav-link" href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -67,13 +65,13 @@
             class="icon-btn"
             id="theme-toggle"
             aria-label="Toggle color theme"
-            aria-pressed="false"
-            title="Switch light/dark theme"
+            aria-pressed="true"
+            title="Switch dark/light theme"
           >
             <svg
               class="icon-sun"
-              width="20"
-              height="20"
+              width="17"
+              height="17"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -94,8 +92,8 @@
             </svg>
             <svg
               class="icon-moon"
-              width="20"
-              height="20"
+              width="17"
+              height="17"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -117,8 +115,8 @@
             aria-controls="mobile-nav"
           >
             <svg
-              width="22"
-              height="22"
+              width="19"
+              height="19"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -140,12 +138,9 @@
         <nav aria-label="Mobile navigation">
           <ul class="mobile-nav-list">
             <li><a class="mobile-nav-link" href="#home">Home</a></li>
+            <li><a class="mobile-nav-link" href="#projects">Work</a></li>
+            <li><a class="mobile-nav-link" href="#experience">Timeline</a></li>
             <li><a class="mobile-nav-link" href="#about">About</a></li>
-            <li><a class="mobile-nav-link" href="#skills">Skills</a></li>
-            <li><a class="mobile-nav-link" href="#experience">Experience</a></li>
-            <li><a class="mobile-nav-link" href="#projects">Projects</a></li>
-            <li><a class="mobile-nav-link" href="#education">Education</a></li>
-            <li><a class="mobile-nav-link" href="#certifications">Certifications</a></li>
             <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -153,10 +148,14 @@
     </header>
 
     <main>
-      <!-- Home / Hero Section -->
+      <!-- ==============================================================
+           HERO / BILLBOARD SECTION
+           ============================================================== -->
       <section id="home" class="section hero-section">
-        <div class="hero-glass-logo-backdrop" aria-hidden="true">
-          <div class="hero-glass-pane">
+        <!-- Giant PORTFOLIO Background Display + Glassy Logo -->
+        <div class="hero-backdrop-stage" aria-hidden="true">
+          <div class="hero-giant-word" data-parallax="0.03">PORTFOLIO</div>
+          <div class="hero-glass-pane" data-parallax="0.05">
             <img
               class="hero-glass-logo-img"
               id="hero-glass-logo-img"
@@ -165,257 +164,256 @@
             />
           </div>
         </div>
+
         <div class="container hero-container">
-          <div class="hero-grid">
+          <div class="hero-billboard">
+            <!-- Left Editorial Info -->
             <div class="hero-content reveal">
-              <p class="hero-kicker">Hello! I'm</p>
+              <p class="hero-kicker">Hello, I'm</p>
               <h1 class="hero-title" id="hero-name">Venkat Sai Kadavakuduru</h1>
               <p class="hero-role" id="hero-role">
-                Computer Science and Engineering Student · Aspiring Web Developer
+                Computer Science Student · Aspiring Web Developer
               </p>
               <p class="hero-intro" id="hero-intro"></p>
 
-              <div class="hero-meta-row" id="hero-meta-row">
-                <span class="meta-chip">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  <span id="hero-location">Ongole</span>
-                </span>
-                <div class="hero-social-links" id="hero-social-links"></div>
+              <div class="hero-actions">
+                <a class="btn btn-vermilion figma-hover" id="hero-primary-cta" href="#projects">
+                  <span id="hero-primary-label">VIEW PROJECTS</span>
+                  <span class="btn-arrow" aria-hidden="true">&gt;</span>
+                </a>
+                <a class="btn btn-ghost-line figma-hover" id="hero-secondary-cta" href="#contact">
+                  <span id="hero-secondary-label">CONTACT ME</span>
+                </a>
               </div>
 
-              <div class="hero-actions">
-                <a class="btn btn-primary btn-netflix-play" id="hero-primary-cta" href="#projects">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
-                  </svg>
-                  <span id="hero-primary-label">View Projects</span>
-                </a>
-                <a class="btn btn-secondary btn-hero-ghost btn-netflix-info" id="hero-secondary-cta" href="#contact">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 16v-4"></path>
-                    <path d="M12 8h.01"></path>
-                  </svg>
-                  <span id="hero-secondary-label">Contact Me</span>
-                </a>
+              <div class="hero-meta-line">
+                <span>BASED IN <strong id="hero-location">ONGOLE</strong></span>
+                <span aria-hidden="true">·</span>
+                <div class="hero-social-links" id="hero-social-links"></div>
               </div>
             </div>
 
+            <!-- Center 3D Parallax Portrait Stage -->
             <div class="hero-visual reveal">
               <div class="hero-3d-stage" id="hero-3d-stage">
                 <canvas class="hero-3d-canvas" id="hero-3d-canvas" aria-hidden="true"></canvas>
-                <div class="portrait-frame" id="hero-portrait-slot">
-                  <!-- Populated by js/main.js with recently updated standing portrait -->
+                <div class="portrait-frame" id="hero-portrait-slot"></div>
+              </div>
+            </div>
+
+            <!-- Right Side Real Resume Metrics -->
+            <aside class="hero-side-metrics reveal" aria-label="Portfolio highlights">
+              <div class="side-metric">
+                <span class="side-metric-num">02</span>
+                <span class="side-metric-label">PROJECTS<br />LISTED</span>
+              </div>
+              <div class="side-metric">
+                <span class="side-metric-num">03</span>
+                <span class="side-metric-label">VERIFIED<br />CERTIFICATES</span>
+              </div>
+              <div class="side-metric">
+                <span class="side-metric-num">7.7</span>
+                <span class="side-metric-label">B.TECH CSE<br />CGPA</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           SELECTED WORK / PROJECTS SECTION
+           ============================================================== -->
+      <section id="projects" class="section section-divider">
+        <div class="container">
+          <div class="split-header reveal">
+            <div>
+              <span class="section-eyebrow">SELECTED WORK</span>
+              <h2 class="display-headline" id="projects-heading">
+                WORK THAT <span class="text-vermilion">SHIPS.</span>
+              </h2>
+            </div>
+            <div class="split-header-right">
+              <p class="section-subtitle" id="projects-subheading"></p>
+              <div class="mini-stats-row">
+                <div class="mini-stat">
+                  <span class="mini-stat-val">02.</span>
+                  <span class="mini-stat-lbl">PROJECTS</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-val">01.</span>
+                  <span class="mini-stat-lbl">INTERNSHIP</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-val">03.</span>
+                  <span class="mini-stat-lbl">CERTIFICATES</span>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div class="hero-quick-stats reveal" id="hero-quick-stats"></div>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="section section-alt">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">01 / Profile</span>
-            <h2 class="section-title" id="about-heading">About Me</h2>
-            <p class="section-subtitle" id="about-subheading"></p>
-          </div>
-
-          <div class="about-grid">
-            <div class="card about-copy reveal" id="about-paragraphs"></div>
-            <div class="about-highlights reveal" id="about-highlights"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills Section -->
-      <section id="skills" class="section">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">02 / Capabilities</span>
-            <h2 class="section-title" id="skills-heading">Technical Skills</h2>
-            <p class="section-subtitle" id="skills-subheading"></p>
-          </div>
-
-          <div class="skills-physics-stage card reveal" id="skills-physics-stage" aria-label="Interactive physics tech stack">
-            <span class="physics-hint">Drag or hover the tech orbs</span>
-          </div>
-          <div class="skills-grid" id="skills-grid"></div>
-        </div>
-      </section>
-
-      <!-- Experience Section -->
-      <section id="experience" class="section section-alt">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">03 / Internship</span>
-            <h2 class="section-title" id="experience-heading">Experience</h2>
-            <p class="section-subtitle" id="experience-subheading"></p>
-          </div>
-
-          <div class="experience-list" id="experience-list"></div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">04 / Work</span>
-            <h2 class="section-title" id="projects-heading">Projects</h2>
-            <p class="section-subtitle" id="projects-subheading"></p>
           </div>
 
           <div class="projects-grid" id="projects-grid"></div>
         </div>
       </section>
 
-      <!-- Education Section -->
-      <section id="education" class="section section-alt">
+      <!-- ==============================================================
+           TRACK RECORD / EXPERIENCE & EDUCATION TIMELINE
+           ============================================================== -->
+      <section id="experience" class="section section-divider">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">05 / Academics</span>
-            <h2 class="section-title" id="education-heading">Education</h2>
-            <p class="section-subtitle" id="education-subheading"></p>
-          </div>
+          <div class="track-grid">
+            <div class="track-left reveal">
+              <span class="section-eyebrow">TRACK RECORD</span>
+              <h2 class="display-headline">
+                BUILT FAST.<br />
+                <span class="text-vermilion">LEARNED REAL.</span>
+              </h2>
+              <div class="giant-stat-block">
+                <span class="giant-stat-num">7.7<span class="giant-stat-dot">.</span></span>
+                <p class="giant-stat-note" id="experience-subheading"></p>
+              </div>
+            </div>
 
-          <div class="education-grid" id="education-grid"></div>
+            <div class="track-right reveal">
+              <div class="timeline-feed" id="experience-list"></div>
+              <div class="education-cards-strip" id="education-grid"></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Certifications Section -->
-      <section id="certifications" class="section">
+      <!-- ==============================================================
+           ABOUT, SKILLS & CERTIFICATIONS SECTION
+           ============================================================== -->
+      <section id="about" class="section section-divider">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">06 / Credentials</span>
-            <h2 class="section-title" id="certifications-heading">Certifications</h2>
-            <p class="section-subtitle" id="certifications-subheading"></p>
+          <div class="about-top-header reveal">
+            <span class="section-eyebrow">ABOUT</span>
+            <h2 class="display-headline" id="about-heading">
+              NOT JUST CODE.<br />
+              <span class="text-vermilion">CODE THAT SHIPS.</span>
+            </h2>
           </div>
 
-          <div class="certifications-grid" id="certifications-grid"></div>
-        </div>
-      </section>
+          <div class="about-columns reveal" id="about-paragraphs"></div>
 
-      <!-- Contact Section -->
-      <section id="contact" class="section section-alt">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-eyebrow">07 / Reach Out</span>
-            <h2 class="section-title" id="contact-heading">Contact</h2>
-            <p class="section-subtitle" id="contact-subheading"></p>
-          </div>
+          <div class="about-bottom-grid">
+            <!-- Left: Tabular Skills & Certifications -->
+            <div class="skills-table-col reveal">
+              <h3 class="mono-block-heading">SKILLS &amp; CERTIFICATIONS</h3>
+              <div class="skills-spec-list" id="skills-grid"></div>
 
-          <div class="contact-grid">
-            <div class="contact-cards reveal" id="contact-details"></div>
+              <h3 class="mono-block-heading certs-subhead" id="certifications-heading">
+                CERTIFICATIONS
+              </h3>
+              <div class="certs-list" id="certifications-grid"></div>
+            </div>
 
-            <form class="card contact-form reveal" id="contact-form">
-              <h3 class="form-title">Compose an Email</h3>
-              <p class="form-note">
-                This form opens your default email client addressed to
-                <span class="mono-inline" id="form-recipient-email"></span>.
+            <!-- Right: Bold Vermilion Callout Card -->
+            <div class="vermilion-quote-card figma-hover reveal">
+              <p class="quote-display">
+                LEARN THE FUNDAMENTALS. BUILD REAL PROJECTS. KEEP IMPROVING EVERY DAY.
               </p>
+              <span class="quote-sign">— VENKAT SAI</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <!-- ==============================================================
+           CONTACT & FOOTER SHOWCASE SECTION
+           ============================================================== -->
+      <section id="contact" class="section section-divider">
+        <div class="container">
+          <div class="contact-hero-grid">
+            <div class="contact-left reveal">
+              <span class="section-eyebrow">CONTACT</span>
+              <h2 class="display-headline" id="contact-heading">
+                LET'S WORK<br />
+                <span class="text-vermilion">TOGETHER.</span>
+              </h2>
+              <p class="section-subtitle" id="contact-subheading"></p>
+
+              <div class="contact-cta-row">
+                <a
+                  class="btn btn-vermilion figma-hover"
+                  id="contact-email-cta"
+                  href="mailto:kadavakuduruvenkatsai@gmail.com"
+                >
+                  EMAIL ME &gt;
+                </a>
+                <button type="button" class="btn btn-ghost-line figma-hover" id="copy-email-btn">
+                  COPY EMAIL
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-details-col reveal" id="contact-details"></div>
+
+            <!-- Right: Updated Standing Portrait Card -->
+            <div class="contact-portrait-col reveal">
+              <h3 class="contact-right-title">
+                SHIP IT<br />
+                <span class="text-vermilion">FOR REAL.</span>
+              </h3>
+              <div class="footer-portrait-stage" id="footer-portrait-slot"></div>
+            </div>
+          </div>
+
+          <form class="card contact-form reveal" id="contact-form">
+            <div class="form-header-row">
+              <div>
+                <h3 class="form-title">Send a Direct Email</h3>
+                <p class="form-note">
+                  Opens your email app addressed to
+                  <span class="mono-inline" id="form-recipient-email"></span>.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-row-3">
               <div class="form-field">
                 <label for="sender-name">Your Name</label>
-                <input
-                  id="sender-name"
-                  name="name"
-                  type="text"
-                  placeholder="Enter your name"
-                  required
-                />
+                <input id="sender-name" name="name" type="text" placeholder="Enter your name" required />
               </div>
-
               <div class="form-field">
                 <label for="email-subject">Subject</label>
-                <input
-                  id="email-subject"
-                  name="subject"
-                  type="text"
-                  placeholder="Portfolio inquiry"
-                  required
-                />
+                <input id="email-subject" name="subject" type="text" placeholder="Portfolio inquiry" required />
               </div>
-
               <div class="form-field">
                 <label for="email-message">Message</label>
-                <textarea
-                  id="email-message"
-                  name="message"
-                  rows="4"
-                  placeholder="Write your message..."
-                  required
-                ></textarea>
+                <input id="email-message" name="message" type="text" placeholder="Write a quick message..." required />
               </div>
+            </div>
 
-              <button type="submit" class="btn btn-primary btn-full">
-                Open in Email App
-              </button>
-            </form>
-          </div>
+            <button type="submit" class="btn btn-vermilion">Open in Email App &gt;</button>
+          </form>
         </div>
       </section>
     </main>
 
+    <!-- Bottom Footer -->
     <footer class="site-footer">
-      <div class="container">
-        <div class="footer-showcase reveal">
-          <div class="footer-identity">
-            <div class="footer-portrait-frame" id="footer-portrait-slot">
-              <!-- Populated by js/main.js with recently updated standing portrait -->
-            </div>
-            <div class="footer-bio">
-              <h3 class="footer-name" id="footer-name">Venkat Sai Kadavakuduru</h3>
-              <p class="footer-role" id="footer-role"></p>
-              <div class="footer-links-row" id="footer-social-links"></div>
-            </div>
-          </div>
-
-          <div class="footer-meta-col">
-            <a class="footer-contact-link" id="footer-email-link" href="#"></a>
-            <a class="footer-contact-link" id="footer-phone-link" href="#"></a>
-            <span class="footer-location" id="footer-location"></span>
-          </div>
-        </div>
-
-        <div class="footer-inner">
+      <div class="container footer-inner">
+        <div class="footer-brand-mini">
+          <div class="footer-mini-avatar" id="footer-mini-portrait"></div>
           <p class="footer-copy" id="footer-copy"></p>
-          <a href="#top" class="back-to-top">Back to top ↑</a>
         </div>
+        <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
       </div>
     </footer>
+
+    <!-- Floating Bottom Interactive Controls Dock (like 12 AGENTS LIVE bar) -->
+    <div class="cursors-dock" id="cursors-dock">
+      <span class="dock-status">
+        <span class="dock-dot" aria-hidden="true"></span>
+        <span id="dock-count-label">12 CURSORS LIVE</span>
+      </span>
+      <span class="dock-sep" aria-hidden="true">|</span>
+      <button type="button" class="dock-btn" id="toggle-cursors-btn" aria-pressed="true">
+        CURSORS ON
+      </button>
+      <a href="#contact" class="dock-cta">HIRE &gt;</a>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </body>
