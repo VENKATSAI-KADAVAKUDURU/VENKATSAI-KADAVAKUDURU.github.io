@@ -737,14 +737,14 @@
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-0.26);
-      ctx.strokeStyle = "rgba(232, 76, 43, 0.28)";
+      ctx.strokeStyle = "rgba(200, 184, 158, 0.34)";
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.ellipse(0, 0, radius * 1.12, radius * 0.34, 0, 0, Math.PI * 2);
       ctx.stroke();
 
       ctx.rotate(0.62);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.strokeStyle = "rgba(250, 245, 236, 0.16)";
       ctx.beginPath();
       ctx.ellipse(0, 0, radius * 1.04, radius * 0.28, 0, 0, Math.PI * 2);
       ctx.stroke();
@@ -758,11 +758,11 @@
         const scale = 1.8 / (2.8 - z2);
         const sx = cx + x1 * radius * scale;
         const sy = cy + y2 * radius * scale;
-        const alpha = Math.max(0.14, Math.min(0.85, (z2 + 1.2) * 0.38));
+        const alpha = Math.max(0.16, Math.min(0.88, (z2 + 1.2) * 0.4));
 
         ctx.fillStyle = idx % 2 === 0
-          ? `rgba(232, 76, 43, ${alpha.toFixed(2)})`
-          : `rgba(255, 255, 255, ${(alpha * 0.7).toFixed(2)})`;
+          ? `rgba(200, 184, 158, ${alpha.toFixed(2)})`
+          : `rgba(250, 245, 236, ${(alpha * 0.78).toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, z2 > 0 ? 2.4 : 1.4, 0, Math.PI * 2);
         ctx.fill();
@@ -781,18 +781,18 @@
     if (!layer) return;
 
     const cursorSpecs = [
-      { label: "Java", color: "#fbbf24", icon: "code" },
-      { label: "SQL", color: "#38bdf8", icon: "db" },
-      { label: "HTML", color: "#f97316", icon: "code" },
-      { label: "CSS", color: "#60a5fa", icon: "layers" },
-      { label: "JavaScript", color: "#fde047", icon: "zap" },
-      { label: "PostgreSQL", color: "#a78bfa", icon: "db" },
-      { label: "VS Code", color: "#22d3ee", icon: "terminal" },
-      { label: "React.js", color: "#67e8f9", icon: "layers" },
-      { label: "Node.js", color: "#4ade80", icon: "terminal" },
-      { label: "MongoDB", color: "#34d399", icon: "db" },
-      { label: "Git", color: "#fb7185", icon: "git" },
-      { label: "Python", color: "#f472b6", icon: "code" }
+      { label: "Java", color: "#d8c8ae", icon: "code" },
+      { label: "SQL", color: "#9db4d8", icon: "db" },
+      { label: "HTML", color: "#e0c097", icon: "code" },
+      { label: "CSS", color: "#8fa8d6", icon: "layers" },
+      { label: "JavaScript", color: "#f3e5cb", icon: "zap" },
+      { label: "PostgreSQL", color: "#b6c4e2", icon: "db" },
+      { label: "VS Code", color: "#cbb799", icon: "terminal" },
+      { label: "React.js", color: "#a5bddf", icon: "layers" },
+      { label: "Node.js", color: "#c2cfb8", icon: "terminal" },
+      { label: "MongoDB", color: "#b5c9b8", icon: "db" },
+      { label: "Git", color: "#dfc4b2", icon: "git" },
+      { label: "Python", color: "#f6efe2", icon: "code" }
     ];
 
     const iconMap = {
