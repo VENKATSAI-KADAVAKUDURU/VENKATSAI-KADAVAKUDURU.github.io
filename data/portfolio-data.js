@@ -187,7 +187,7 @@ window.PORTFOLIO_DATA = {
         scoreValue: "7.7",
         image: {
           src: "images/mohan-babu-university.jpg",
-          alt: "Campus photograph of Mohan Babu University",
+          alt: "Graduation poster featuring Mohan Babu University",
           placeholderTitle: "University Photo Placeholder",
           placeholderHint:
             "Add your photo at portfolio/images/mohan-babu-university.jpg"
@@ -200,12 +200,11 @@ window.PORTFOLIO_DATA = {
         scoreLabel: "Percentage",
         scoreValue: "48%",
         image: {
-          src: "images/sri-sarswati-jr-college.png",
-          alt: "Logo and banner for Sri Sarswati Jr College",
-          fit: "contain",
+          src: "images/sri-sarswati-jr-college.jpg",
+          alt: "Intermediate poster featuring Sri Sarswathi Junior College Ongole",
           placeholderTitle: "College Photo Placeholder",
           placeholderHint:
-            "Add your photo at portfolio/images/sri-sarswati-jr-college.png"
+            "Add your photo at portfolio/images/sri-sarswati-jr-college.jpg"
         }
       },
       {
@@ -215,12 +214,11 @@ window.PORTFOLIO_DATA = {
         scoreLabel: "Percentage",
         scoreValue: "75%",
         image: {
-          src: "images/ongole-public-school.png",
-          alt: "Emblem for Ongole Public School",
-          fit: "contain",
+          src: "images/ongole-public-school.jpg",
+          alt: "Schooling poster featuring Ongole Public School",
           placeholderTitle: "School Photo Placeholder",
           placeholderHint:
-            "Add your photo at portfolio/images/ongole-public-school.png"
+            "Add your photo at portfolio/images/ongole-public-school.jpg"
         }
       }
     ]

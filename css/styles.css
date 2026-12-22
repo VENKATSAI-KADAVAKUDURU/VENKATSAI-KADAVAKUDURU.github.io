@@ -1102,11 +1102,35 @@ main {
 
 .education-media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   width: 100%;
-  background-color: var(--placeholder-bg);
+  background-color: #0e1324;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
+}
+
+.education-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 19, 36, 0.22) 0%,
+    transparent 18%,
+    transparent 76%,
+    rgba(14, 19, 36, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+:root:not([data-theme="dark"]) .education-media::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(29, 37, 66, 0.14) 0%,
+    transparent 18%,
+    transparent 82%,
+    rgba(247, 241, 229, 0.45) 100%
+  );
 }
 
 .education-media img {
@@ -1114,6 +1138,11 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.education-card:hover .education-media img {
+  transform: scale(1.03);
 }
 
 .education-body {
