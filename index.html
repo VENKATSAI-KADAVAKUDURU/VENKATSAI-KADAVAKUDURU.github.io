@@ -17,11 +17,11 @@
     <title>Venkat Sai Kadavakuduru | Portfolio</title>
     <link rel="icon" type="image/png" href="images/portrait-cutout.png" />
 
-    <!-- Fonts: Cormorant Garamond & Playfair Display (rich editorial serif), Plus Jakarta Sans, JetBrains Mono -->
+    <!-- Font: Urbanist -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
       rel="stylesheet"
     />
 
@@ -153,7 +153,7 @@
       <section id="home" class="section hero-section">
         <div class="container hero-container">
           <div class="hero-billboard">
-            <!-- Left Editorial Info -->
+            <!-- Left Column: About Me (Small Typography) -->
             <div class="hero-content reveal">
               <p class="hero-kicker">Hello, I'm</p>
               <h1 class="hero-role" id="hero-role">
@@ -176,39 +176,43 @@
                 <span aria-hidden="true">·</span>
                 <div class="hero-social-links" id="hero-social-links"></div>
               </div>
+
+              <!-- Compact Resume Highlights -->
+              <aside class="hero-side-metrics" aria-label="Portfolio highlights">
+                <div class="side-metric">
+                  <span class="side-metric-num">02</span>
+                  <span class="side-metric-label">PROJECTS<br />LISTED</span>
+                </div>
+                <div class="side-metric">
+                  <span class="side-metric-num">03</span>
+                  <span class="side-metric-label">VERIFIED<br />CERTIFICATES</span>
+                </div>
+                <div class="side-metric">
+                  <span class="side-metric-num">7.7</span>
+                  <span class="side-metric-label">B.TECH CSE<br />CGPA</span>
+                </div>
+              </aside>
             </div>
 
-            <!-- Center 3D Parallax Portrait & Main Logo Stage -->
+            <!-- Middle Column: Header Brand Logo -->
+            <div class="hero-middle-logo reveal">
+              <div class="hero-glass-pane" data-parallax="0.03">
+                <img
+                  class="hero-glass-logo-img"
+                  id="hero-glass-logo-img"
+                  src="images/venkat-logo-glass.png"
+                  alt="Venkat Sai brand logo"
+                />
+              </div>
+            </div>
+
+            <!-- Right Column: 3D Parallax Standing Portrait -->
             <div class="hero-visual reveal">
               <div class="hero-3d-stage" id="hero-3d-stage">
-                <div class="hero-glass-pane" data-parallax="0.03" aria-hidden="true">
-                  <img
-                    class="hero-glass-logo-img"
-                    id="hero-glass-logo-img"
-                    src="images/venkat-logo-glass.png"
-                    alt=""
-                  />
-                </div>
                 <canvas class="hero-3d-canvas" id="hero-3d-canvas" aria-hidden="true"></canvas>
                 <div class="portrait-frame" id="hero-portrait-slot"></div>
               </div>
             </div>
-
-            <!-- Right Side Real Resume Metrics -->
-            <aside class="hero-side-metrics reveal" aria-label="Portfolio highlights">
-              <div class="side-metric">
-                <span class="side-metric-num">02</span>
-                <span class="side-metric-label">PROJECTS<br />LISTED</span>
-              </div>
-              <div class="side-metric">
-                <span class="side-metric-num">03</span>
-                <span class="side-metric-label">VERIFIED<br />CERTIFICATES</span>
-              </div>
-              <div class="side-metric">
-                <span class="side-metric-num">7.7</span>
-                <span class="side-metric-label">B.TECH CSE<br />CGPA</span>
-              </div>
-            </aside>
           </div>
         </div>
       </section>
