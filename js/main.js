@@ -164,9 +164,20 @@
 
       const body = createEl("div", "project-body");
       const topMeta = createEl("div", "project-top-meta");
+      const techLabel = createEl("span", "project-tech-label");
+      techLabel.append(
+        createSvgIcon(
+          [
+            { tag: "polyline", attrs: { points: "16 18 22 12 16 6" } },
+            { tag: "polyline", attrs: { points: "8 6 2 12 8 18" } }
+          ],
+          12
+        ),
+        createEl("span", "", project.technologies.join(" · "))
+      );
       topMeta.append(
         createEl("span", "project-index", String(idx + 1).padStart(2, "0")),
-        createEl("span", "project-tech-label", project.technologies.join(" · "))
+        techLabel
       );
       body.appendChild(topMeta);
       body.appendChild(createEl("h3", "project-title", project.title));
@@ -192,7 +203,19 @@
 
       const actions = createEl("div", "project-actions");
       if (project.links.repoUrl && project.links.repoUrl.trim()) {
-        const repoLink = createEl("a", "btn btn-vermilion btn-sm", `${project.links.repoLabel} >`);
+        const repoLink = createEl("a", "btn btn-vermilion btn-sm");
+        repoLink.append(
+          createSvgIcon(
+            [
+              { tag: "line", attrs: { x1: "6", y1: "3", x2: "6", y2: "15" } },
+              { tag: "circle", attrs: { cx: "18", cy: "6", r: "3" } },
+              { tag: "circle", attrs: { cx: "6", cy: "18", r: "3" } },
+              { tag: "path", attrs: { d: "M18 9a9 9 0 0 1-9 9" } }
+            ],
+            12
+          ),
+          createEl("span", "", `${project.links.repoLabel} >`)
+        );
         repoLink.href = project.links.repoUrl.trim();
         repoLink.target = "_blank";
         repoLink.rel = "noopener noreferrer";
@@ -758,19 +781,45 @@
     if (!layer) return;
 
     const cursorSpecs = [
-      { label: "Java", color: "#fbbf24" },
-      { label: "SQL", color: "#38bdf8" },
-      { label: "HTML", color: "#f97316" },
-      { label: "CSS", color: "#60a5fa" },
-      { label: "JavaScript", color: "#fde047" },
-      { label: "PostgreSQL", color: "#a78bfa" },
-      { label: "VS Code", color: "#22d3ee" },
-      { label: "React.js", color: "#67e8f9" },
-      { label: "Node.js", color: "#4ade80" },
-      { label: "MongoDB", color: "#34d399" },
-      { label: "Git", color: "#fb7185" },
-      { label: "Python", color: "#f472b6" }
+      { label: "Java", color: "#fbbf24", icon: "code" },
+      { label: "SQL", color: "#38bdf8", icon: "db" },
+      { label: "HTML", color: "#f97316", icon: "code" },
+      { label: "CSS", color: "#60a5fa", icon: "layers" },
+      { label: "JavaScript", color: "#fde047", icon: "zap" },
+      { label: "PostgreSQL", color: "#a78bfa", icon: "db" },
+      { label: "VS Code", color: "#22d3ee", icon: "terminal" },
+      { label: "React.js", color: "#67e8f9", icon: "layers" },
+      { label: "Node.js", color: "#4ade80", icon: "terminal" },
+      { label: "MongoDB", color: "#34d399", icon: "db" },
+      { label: "Git", color: "#fb7185", icon: "git" },
+      { label: "Python", color: "#f472b6", icon: "code" }
     ];
+
+    const iconMap = {
+      code: [
+        { tag: "polyline", attrs: { points: "16 18 22 12 16 6" } },
+        { tag: "polyline", attrs: { points: "8 6 2 12 8 18" } }
+      ],
+      db: [
+        { tag: "ellipse", attrs: { cx: "12", cy: "5", rx: "9", ry: "3" } },
+        { tag: "path", attrs: { d: "M3 5v14a9 3 0 0 0 18 0V5" } }
+      ],
+      terminal: [
+        { tag: "polyline", attrs: { points: "4 17 10 11 4 5" } },
+        { tag: "line", attrs: { x1: "12", y1: "19", x2: "20", y2: "19" } }
+      ],
+      git: [
+        { tag: "line", attrs: { x1: "6", y1: "3", x2: "6", y2: "15" } },
+        { tag: "circle", attrs: { cx: "18", cy: "6", r: "3" } },
+        { tag: "circle", attrs: { cx: "6", cy: "18", r: "3" } },
+        { tag: "path", attrs: { d: "M18 9a9 9 0 0 1-9 9" } }
+      ],
+      layers: [
+        { tag: "polygon", attrs: { points: "12 2 2 7 12 12 22 7 12 2" } },
+        { tag: "polyline", attrs: { points: "2 17 12 22 22 17" } }
+      ],
+      zap: [{ tag: "polygon", attrs: { points: "13 2 3 14 12 14 11 22 21 10 12 10 13 2" } }]
+    };
 
     const svgNS = "http://www.w3.org/2000/svg";
     const agents = cursorSpecs.map((spec, idx) => {
@@ -786,8 +835,11 @@
       path.setAttribute("stroke-width", "1.4");
       svg.appendChild(path);
 
-      const tag = createEl("span", "floating-cursor-tag", spec.label);
+      const tag = createEl("span", "floating-cursor-tag");
       tag.style.backgroundColor = spec.color;
+      const smallIcon = createSvgIcon(iconMap[spec.icon] || iconMap.code, 10);
+      smallIcon.setAttribute("class", "floating-cursor-icon");
+      tag.append(smallIcon, createEl("span", "", spec.label));
 
       node.append(svg, tag);
       layer.appendChild(node);
