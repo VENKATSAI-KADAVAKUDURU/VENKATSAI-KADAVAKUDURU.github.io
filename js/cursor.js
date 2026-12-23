@@ -171,8 +171,8 @@
           continue;
         }
         ctx.fillStyle = p.warm
-          ? `rgba(71, 168, 114, ${(p.alpha * 0.88).toFixed(3)})`
-          : `rgba(220, 235, 226, ${(p.alpha * 0.45).toFixed(3)})`;
+          ? `rgba(223, 255, 112, ${(p.alpha * 0.72).toFixed(3)})`
+          : `rgba(165, 168, 159, ${(p.alpha * 0.45).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();

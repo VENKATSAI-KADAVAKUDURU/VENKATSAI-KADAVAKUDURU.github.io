@@ -44,37 +44,37 @@ import * as THREE from "./vendor/three.module.min.js";
   }
 
   function addWarmStudioLights(scene) {
-    const hemi = new THREE.HemisphereLight(0xdcebe2, 0x0a140e, 1.15);
+    const hemi = new THREE.HemisphereLight(0xf5f5f2, 0x101b13, 1.15);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xeef6f1, 1.35);
+    const key = new THREE.DirectionalLight(0xf5f5f2, 1.3);
     key.position.set(6, 9, 8);
     scene.add(key);
 
-    const forestRim = new THREE.PointLight(0x47a872, 2.8, 28, 1.6);
+    const forestRim = new THREE.PointLight(0x285a32, 3.0, 28, 1.6);
     forestRim.position.set(-5, 3, 4);
     scene.add(forestRim);
 
-    const sageFill = new THREE.PointLight(0x1f5939, 2.4, 24, 1.5);
-    sageFill.position.set(5, -4, 5);
-    scene.add(sageFill);
+    const oliveLimeFill = new THREE.PointLight(0xdfff70, 1.35, 24, 1.7);
+    oliveLimeFill.position.set(5, -4, 5);
+    scene.add(oliveLimeFill);
   }
 
-  function createGlassMaterial(tint = 0xdcebe2, opacity = 0.28) {
+  function createGlassMaterial(tint = 0x101b13, opacity = 0.28) {
     return new THREE.MeshPhysicalMaterial({
       color: tint,
       metalness: 0.08,
-      roughness: 0.18,
+      roughness: 0.2,
       transparent: true,
       opacity,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
-      reflectivity: 0.88,
-      ior: 1.48
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.14,
+      reflectivity: 0.82,
+      ior: 1.46
     });
   }
 
-  function createWireOverlay(geometry, color = 0x47a872, opacity = 0.22) {
+  function createWireOverlay(geometry, color = 0xdfff70, opacity = 0.16) {
     const edges = new THREE.EdgesGeometry(geometry, 24);
     const mat = new THREE.LineBasicMaterial({
       color,
@@ -113,8 +113,8 @@ import * as THREE from "./vendor/three.module.min.js";
         rotSpeed: [0.16, 0.22],
         floatAmp: 0.24,
         floatSpeed: 0.65,
-        glassTint: 0xdcebe2,
-        wireOpacity: 0.22
+        glassTint: 0x162619,
+        wireOpacity: 0.16
       },
       {
         geo: new THREE.TorusKnotGeometry(0.78, 0.22, 84, 14),
@@ -122,8 +122,8 @@ import * as THREE from "./vendor/three.module.min.js";
         rotSpeed: [-0.14, 0.19],
         floatAmp: 0.28,
         floatSpeed: 0.55,
-        glassTint: 0xc5dfd0,
-        wireOpacity: 0.15
+        glassTint: 0x1b2c1e,
+        wireOpacity: 0.14
       },
       {
         geo: new THREE.OctahedronGeometry(0.95, 0),
@@ -131,8 +131,8 @@ import * as THREE from "./vendor/three.module.min.js";
         rotSpeed: [0.2, -0.17],
         floatAmp: 0.22,
         floatSpeed: 0.72,
-        glassTint: 0xdcebe2,
-        wireOpacity: 0.24
+        glassTint: 0x162619,
+        wireOpacity: 0.18
       },
       {
         geo: new THREE.TorusGeometry(0.92, 0.12, 18, 56),
@@ -140,8 +140,8 @@ import * as THREE from "./vendor/three.module.min.js";
         rotSpeed: [0.12, 0.15],
         floatAmp: 0.2,
         floatSpeed: 0.5,
-        glassTint: 0xbcd8c7,
-        wireOpacity: 0.16
+        glassTint: 0x1b2c1e,
+        wireOpacity: 0.14
       }
     ];
 
@@ -152,12 +152,12 @@ import * as THREE from "./vendor/three.module.min.js";
 
       const glassMesh = new THREE.Mesh(
         cfg.geo,
-        createGlassMaterial(cfg.glassTint, 0.26)
+        createGlassMaterial(cfg.glassTint, 0.34)
       );
       holder.add(glassMesh);
 
       if (cfg.geo.type !== "TorusKnotGeometry" && cfg.geo.type !== "TorusGeometry") {
-        holder.add(createWireOverlay(cfg.geo, 0x47a872, cfg.wireOpacity));
+        holder.add(createWireOverlay(cfg.geo, 0xdfff70, cfg.wireOpacity));
       }
 
       parallaxGroup.add(holder);
@@ -181,8 +181,8 @@ import * as THREE from "./vendor/three.module.min.js";
           new THREE.Vector3(9, 0.4, -7)
         ],
         radius: 0.032,
-        color: 0x47a872,
-        opacity: 0.16
+        color: 0x3b6328,
+        opacity: 0.22
       },
       {
         pts: [
@@ -192,8 +192,8 @@ import * as THREE from "./vendor/three.module.min.js";
           new THREE.Vector3(9.5, -1.4, -6.8)
         ],
         radius: 0.026,
-        color: 0x62c48d,
-        opacity: 0.12
+        color: 0xdfff70,
+        opacity: 0.1
       }
     ];
 
@@ -235,15 +235,15 @@ import * as THREE from "./vendor/three.module.min.js";
     const inkCount = isSmallScreen ? 18 : 42;
     const coralParticles = buildParticles(
       coralCount,
-      0x47a872,
-      "rgba(71, 168, 114, 0.85)",
-      0.16,
+      0xdfff70,
+      "rgba(223, 255, 112, 0.72)",
+      0.15,
       8
     );
     const inkParticles = buildParticles(
       inkCount,
-      0xdcebe2,
-      "rgba(220, 235, 226, 0.55)",
+      0xa5a89f,
+      "rgba(165, 168, 159, 0.45)",
       0.11,
       10
     );
@@ -339,11 +339,11 @@ import * as THREE from "./vendor/three.module.min.js";
     const haloRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.1, 0.014, 18, 96),
       new THREE.MeshStandardMaterial({
-        color: 0x47a872,
-        metalness: 0.25,
-        roughness: 0.38,
+        color: 0xdfff70,
+        metalness: 0.2,
+        roughness: 0.42,
         transparent: true,
-        opacity: 0.22
+        opacity: 0.16
       })
     );
     haloRing.position.set(0, -0.38, -0.6);
@@ -353,11 +353,11 @@ import * as THREE from "./vendor/three.module.min.js";
     const secondaryRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.75, 0.01, 16, 84),
       new THREE.MeshStandardMaterial({
-        color: 0x62c48d,
+        color: 0x3b6328,
         metalness: 0.2,
-        roughness: 0.42,
+        roughness: 0.45,
         transparent: true,
-        opacity: 0.14
+        opacity: 0.26
       })
     );
     secondaryRing.position.set(0, -0.42, -0.8);
@@ -374,9 +374,9 @@ import * as THREE from "./vendor/three.module.min.js";
     const ribbonMesh = new THREE.Mesh(
       new THREE.TubeGeometry(curve, 56, 0.016, 8, false),
       new THREE.MeshBasicMaterial({
-        color: 0x47a872,
+        color: 0xdfff70,
         transparent: true,
-        opacity: 0.18
+        opacity: 0.14
       })
     );
     rig.add(ribbonMesh);
@@ -386,32 +386,32 @@ import * as THREE from "./vendor/three.module.min.js";
       {
         geo: new THREE.IcosahedronGeometry(0.68, 0),
         pos: [-1.95, -0.65, -1.5],
-        wireOpacity: 0.16,
-        glassOpacity: 0.22,
+        wireOpacity: 0.14,
+        glassOpacity: 0.28,
         floatAmp: 0.14,
         speed: 0.22
       },
       {
         geo: new THREE.OctahedronGeometry(0.46, 0),
         pos: [2.05, -0.15, -1.0],
-        wireOpacity: 0.2,
-        glassOpacity: 0.28,
+        wireOpacity: 0.18,
+        glassOpacity: 0.34,
         floatAmp: 0.16,
         speed: -0.26
       },
       {
         geo: new THREE.IcosahedronGeometry(0.32, 0),
         pos: [1.88, 1.32, -2.1],
-        wireOpacity: 0.18,
-        glassOpacity: 0.2,
+        wireOpacity: 0.15,
+        glassOpacity: 0.26,
         floatAmp: 0.12,
         speed: 0.18
       },
       {
         geo: new THREE.DodecahedronGeometry(0.28, 0),
         pos: [-1.82, 1.15, -2.2],
-        wireOpacity: 0.14,
-        glassOpacity: 0.18,
+        wireOpacity: 0.12,
+        glassOpacity: 0.24,
         floatAmp: 0.11,
         speed: -0.19
       }
@@ -422,8 +422,8 @@ import * as THREE from "./vendor/three.module.min.js";
       const grp = new THREE.Group();
       grp.position.set(...cfg.pos);
       grp.add(
-        new THREE.Mesh(cfg.geo, createGlassMaterial(0xdcebe2, cfg.glassOpacity)),
-        createWireOverlay(cfg.geo, 0x47a872, cfg.wireOpacity)
+        new THREE.Mesh(cfg.geo, createGlassMaterial(0x162619, cfg.glassOpacity)),
+        createWireOverlay(cfg.geo, 0xdfff70, cfg.wireOpacity)
       );
       rig.add(grp);
       return {
@@ -437,7 +437,7 @@ import * as THREE from "./vendor/three.module.min.js";
 
     // Subtle soft glowing halo particles drifting outside the portrait center
     const orbitSatGeo = new THREE.SphereGeometry(0.055, 12, 12);
-    const orbitSatMat = createGlassMaterial(0x62c48d, 0.45);
+    const orbitSatMat = createGlassMaterial(0xdfff70, 0.42);
     const satellites = Array.from({ length: isSmallScreen ? 4 : 7 }, (_, i) => {
       const sat = new THREE.Mesh(orbitSatGeo, orbitSatMat);
       rig.add(sat);
