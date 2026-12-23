@@ -1,8 +1,8 @@
 /**
  * PORTFOLIO CONTENT CONFIGURATION
  * -------------------------------------------------------------------------
- * Edit this file to update any text, project, skill, education entry, or
- * contact link on the portfolio website.
+ * Edit this file to update any text, image, project, skill, education entry,
+ * or contact link on the portfolio website.
  */
 
 window.PORTFOLIO_DATA = {
@@ -20,6 +20,12 @@ window.PORTFOLIO_DATA = {
     subtitle: "Computer Science & Engineering Graduate",
     tagline:
       "Interested in building intelligent software and AI-powered experiences.",
+    vfxBackground: "images/hero-vfx-bg.jpg",
+    glassLogo: "images/venkat-logo-glass.png",
+    portrait: {
+      src: "images/portrait-cutout.png",
+      alt: "Portrait photograph of Venkat Sai Kadavakuduru"
+    },
     primaryCta: {
       label: "View Projects",
       href: "#projects"
@@ -42,7 +48,29 @@ window.PORTFOLIO_DATA = {
       {
         institution: "Mohan Babu University",
         degree: "B.Tech – Computer Science and Engineering",
-        meta: "2026 | CGPA: 7.89"
+        meta: "2026 | CGPA: 7.89",
+        image: {
+          src: "images/mohan-babu-university.jpg",
+          alt: "Graduation visual featuring Mohan Babu University"
+        }
+      },
+      {
+        institution: "Sri Sarswati Jr College",
+        degree: "Intermediate, MPC",
+        meta: "2020 – 2022 | 48%",
+        image: {
+          src: "images/sri-sarswati-jr-college.jpg",
+          alt: "Intermediate visual featuring Sri Sarswathi Junior College Ongole"
+        }
+      },
+      {
+        institution: "Ongole Public School",
+        degree: "SSC",
+        meta: "2019 – 2020 | 75%",
+        image: {
+          src: "images/ongole-public-school.jpg",
+          alt: "Schooling visual featuring Ongole Public School"
+        }
       }
     ]
   },
@@ -78,6 +106,10 @@ window.PORTFOLIO_DATA = {
         description:
           "Credit card fraud detection system implemented in Jupyter Notebook.",
         technologies: ["Jupyter Notebook"],
+        image: {
+          src: "images/project-credit-card-fraud.jpg",
+          alt: "Project visual for Credit-Card-Fraud-Detection-System"
+        },
         repoUrl:
           "https://github.com/VENKATSAI-KADAVAKUDURU/Credit-Card-Fraud-Detection-System.git"
       },
@@ -86,6 +118,10 @@ window.PORTFOLIO_DATA = {
         title: "Talk-Translate",
         description: "Language translation application built with Python.",
         technologies: ["Python"],
+        image: {
+          src: "images/project-talk-translate.png",
+          alt: "Project visual for Talk-Translate"
+        },
         repoUrl: "https://github.com/VENKATSAI-KADAVAKUDURU/Talk-Translate.git"
       }
     ]

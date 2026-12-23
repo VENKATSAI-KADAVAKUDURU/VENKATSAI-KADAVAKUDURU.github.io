@@ -9,7 +9,7 @@
       content="Portfolio of Venkat Sai Kadavakuduru — Computer Science & Engineering Graduate from Mohan Babu University interested in AI, LLMs, and Software Development."
     />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="theme-color" content="#0e1324" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="Venkat Sai Kadavakuduru" />
@@ -33,6 +33,16 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Subtle Atmospheric VFX Layer -->
+    <div class="ambient-backdrop" aria-hidden="true">
+      <img
+        class="ambient-bg-img"
+        id="ambient-bg-img"
+        src="images/hero-vfx-bg.jpg"
+        alt=""
+      />
+    </div>
 
     <!-- Minimal Sticky Header -->
     <header class="site-header">
@@ -71,20 +81,40 @@
     <main id="main">
       <!-- 1. Hero Section -->
       <section id="home" class="hero-section">
-        <div class="container">
-          <h1 class="hero-name" id="hero-name">
-            <span id="hero-first-name">VENKAT SAI</span>
-            <span id="hero-last-name">KADAVAKUDURU</span>
-          </h1>
-          <p class="hero-subtitle" id="hero-subtitle">
-            Computer Science &amp; Engineering Graduate
-          </p>
-          <p class="hero-tagline" id="hero-tagline">
-            Interested in building intelligent software and AI-powered experiences.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" id="hero-primary-cta" href="#projects">View Projects</a>
-            <a class="btn btn-secondary" id="hero-secondary-cta" href="#contact">Contact Me</a>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-name" id="hero-name">
+              <span id="hero-first-name">VENKAT SAI</span>
+              <span id="hero-last-name">KADAVAKUDURU</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              Computer Science &amp; Engineering Graduate
+            </p>
+            <p class="hero-tagline" id="hero-tagline">
+              Interested in building intelligent software and AI-powered experiences.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="hero-primary-cta" href="#projects">View Projects</a>
+              <a class="btn btn-secondary" id="hero-secondary-cta" href="#contact">Contact Me</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              class="hero-logo-watermark"
+              id="hero-logo-img"
+              src="images/venkat-logo-glass.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <div class="hero-portrait-wrap">
+              <img
+                class="hero-portrait-img"
+                id="hero-portrait-img"
+                src="images/portrait-cutout.png"
+                alt="Portrait photograph of Venkat Sai Kadavakuduru"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -99,7 +129,7 @@
 
           <div class="section-subblock reveal" id="education">
             <h2 class="section-label" id="education-heading">Education</h2>
-            <div class="education-list" id="education-list"></div>
+            <div class="education-grid" id="education-list"></div>
           </div>
         </div>
       </section>
@@ -116,7 +146,7 @@
       <section id="projects" class="section">
         <div class="container reveal">
           <h2 class="section-label" id="projects-heading">Projects</h2>
-          <div class="projects-list" id="projects-list"></div>
+          <div class="projects-grid" id="projects-list"></div>
         </div>
       </section>
 

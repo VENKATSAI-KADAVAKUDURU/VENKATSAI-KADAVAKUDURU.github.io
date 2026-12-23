@@ -11,20 +11,16 @@
     return el;
   }
 
-  function createSvgIcon(paths, viewBox = "0 0 24 24", isFill = false) {
+  function createSvgIcon(paths, viewBox = "0 0 24 24") {
     const svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "contact-icon");
     svg.setAttribute("viewBox", viewBox);
     svg.setAttribute("aria-hidden", "true");
-    if (isFill) {
-      svg.setAttribute("fill", "currentColor");
-    } else {
-      svg.setAttribute("fill", "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "1.6");
-      svg.setAttribute("stroke-linecap", "round");
-      svg.setAttribute("stroke-linejoin", "round");
-    }
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.6");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
 
     paths.forEach((def) => {
       const node = document.createElementNS(SVG_NS, def.tag || "path");
@@ -52,6 +48,22 @@
     const secondaryCta = document.getElementById("hero-secondary-cta");
     secondaryCta.textContent = data.hero.secondaryCta.label;
     secondaryCta.href = data.hero.secondaryCta.href;
+
+    const bgImg = document.getElementById("ambient-bg-img");
+    if (bgImg && data.hero.vfxBackground) {
+      bgImg.src = data.hero.vfxBackground;
+    }
+
+    const logoImg = document.getElementById("hero-logo-img");
+    if (logoImg && data.hero.glassLogo) {
+      logoImg.src = data.hero.glassLogo;
+    }
+
+    const portraitImg = document.getElementById("hero-portrait-img");
+    if (portraitImg && data.hero.portrait) {
+      portraitImg.src = data.hero.portrait.src;
+      portraitImg.alt = data.hero.portrait.alt;
+    }
   }
 
   function renderAboutAndEducation() {
@@ -64,13 +76,26 @@
     eduList.textContent = "";
 
     data.education.items.forEach((item) => {
-      const entry = createEl("div", "education-entry");
-      entry.append(
+      const card = createEl("article", "education-card");
+
+      if (item.image && item.image.src) {
+        const media = createEl("div", "education-media");
+        const img = createEl("img");
+        img.src = item.image.src;
+        img.alt = item.image.alt || item.institution;
+        img.loading = "lazy";
+        media.appendChild(img);
+        card.appendChild(media);
+      }
+
+      const body = createEl("div", "education-body");
+      body.append(
         createEl("p", "education-institution", item.institution),
         createEl("p", "education-degree", item.degree),
         createEl("p", "education-meta", item.meta)
       );
-      eduList.appendChild(entry);
+      card.appendChild(body);
+      eduList.appendChild(card);
     });
   }
 
@@ -105,6 +130,17 @@
     data.projects.items.forEach((proj) => {
       const card = createEl("article", "project-card");
 
+      if (proj.image && proj.image.src) {
+        const media = createEl("div", "project-media");
+        const img = createEl("img");
+        img.src = proj.image.src;
+        img.alt = proj.image.alt || proj.title;
+        img.loading = "lazy";
+        media.appendChild(img);
+        card.appendChild(media);
+      }
+
+      const body = createEl("div", "project-body");
       const top = createEl("div", "project-top");
       const title = createEl("h3", "project-title", proj.title);
 
@@ -116,12 +152,13 @@
       link.textContent = "GitHub ↗";
 
       top.append(title, link);
-      card.append(
+      body.append(
         top,
         createEl("p", "project-desc", proj.description),
         createEl("p", "project-tech", proj.technologies.join(" · "))
       );
 
+      card.appendChild(body);
       list.appendChild(card);
     });
   }

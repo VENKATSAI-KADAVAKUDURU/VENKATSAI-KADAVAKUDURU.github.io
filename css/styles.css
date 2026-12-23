@@ -1,26 +1,27 @@
 /* ==========================================================================
-   VENKAT SAI KADAVAKUDURU — SWISS MINIMALIST DARK PORTFOLIO
-   Inspired by Apple, Linear, and Swiss Typography ("Less, but better").
+   VENKAT SAI KADAVAKUDURU — MINIMALIST NAVY, TAN & CREAM PORTFOLIO
+   Swiss editorial structure paired with rich Navy, Champagne Tan, and Cream.
    ========================================================================== */
 
 :root {
-  --bg: #0a0a0c;
-  --surface: #111114;
-  --surface-hover: #17171b;
-  --text: #ededef;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.2);
-  --silver: #d4d4d8;
+  --bg: #0e1324;
+  --surface: rgba(23, 30, 56, 0.72);
+  --surface-hover: rgba(31, 41, 74, 0.86);
+  --text: #faf5ec;
+  --text-secondary: #d6c6ae;
+  --text-muted: #9f927d;
+  --accent: #c8b89e;
+  --accent-hover: #dccbb0;
+  --border: rgba(200, 184, 158, 0.16);
+  --border-hover: rgba(200, 184, 158, 0.36);
 
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
     Roboto, sans-serif;
 
-  --container-width: 44rem;
+  --container-width: 54rem;
   --header-height: 3.5rem;
-  --radius: 0.5rem;
-  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 0.55rem;
+  --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -39,6 +40,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--font-sans);
   font-weight: 400;
@@ -46,6 +48,7 @@ body {
   line-height: 1.65;
   background-color: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 a {
@@ -61,8 +64,13 @@ button {
   cursor: pointer;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
 :focus-visible {
-  outline: 1.5px solid var(--silver);
+  outline: 1.5px solid var(--accent);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -86,6 +94,40 @@ button {
 .container {
   width: min(100% - 2.5rem, var(--container-width));
   margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   SUBTLE ATMOSPHERIC BACKDROP
+   ========================================================================== */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.ambient-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+  filter: saturate(0.75) contrast(1.05);
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 65% at 65% 20%,
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 90%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 65% at 65% 20%,
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 90%
+  );
 }
 
 /* ==========================================================================
@@ -95,7 +137,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(10, 10, 12, 0.82);
+  background: rgba(14, 19, 36, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -112,19 +154,19 @@ button {
 .brand {
   font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  letter-spacing: 0.02em;
+  color: var(--accent);
   transition: opacity var(--transition);
 }
 
 .brand:hover {
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.65rem;
 }
 
 .desktop-nav a {
@@ -141,7 +183,7 @@ button {
 .mobile-menu-btn {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 9999px;
   font-size: 0.75rem;
@@ -156,7 +198,7 @@ button {
 
 .mobile-nav {
   border-top: 1px solid var(--border);
-  background: var(--bg);
+  background: rgba(14, 19, 36, 0.96);
 }
 
 .mobile-nav-inner {
@@ -181,31 +223,43 @@ button {
    HERO
    ========================================================================== */
 .hero-section {
-  padding-block: clamp(4.5rem, 11vw, 7.5rem) clamp(3.25rem, 8vw, 5rem);
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero-name {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.8rem;
   display: flex;
   flex-direction: column;
-  font-size: clamp(1.75rem, 3.8vw, 2.375rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
   font-weight: 300;
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
 .hero-subtitle {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.5rem;
   font-size: 0.9375rem;
   font-weight: 400;
-  color: var(--silver);
-  letter-spacing: -0.01em;
+  color: var(--accent);
+  letter-spacing: -0.005em;
 }
 
 .hero-tagline {
-  margin: 0 0 2rem;
-  max-width: 34rem;
+  margin: 0 0 1.85rem;
+  max-width: 30rem;
   font-size: 0.9375rem;
   font-weight: 300;
   color: var(--text-secondary);
@@ -222,28 +276,29 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.55rem 1.05rem;
+  padding: 0.55rem 1.1rem;
   border-radius: 9999px;
   font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: -0.005em;
   transition: background-color var(--transition), border-color var(--transition),
     color var(--transition), transform var(--transition);
 }
 
 .btn-primary {
-  background-color: var(--text);
+  background-color: var(--accent);
   color: var(--bg);
-  border: 1px solid var(--text);
+  border: 1px solid var(--accent);
+  font-weight: 500;
 }
 
 .btn-primary:hover {
-  background-color: #ffffff;
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
   transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background-color: transparent;
+  background-color: rgba(29, 37, 66, 0.4);
   color: var(--text-secondary);
   border: 1px solid var(--border);
 }
@@ -254,10 +309,61 @@ button {
   transform: translateY(-1px);
 }
 
+/* Right Minimal Visual (Portrait + Faint Logo Mark) */
+.hero-media {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 15.5rem;
+}
+
+.hero-logo-watermark {
+  position: absolute;
+  top: 6%;
+  width: min(100%, 16rem);
+  height: auto;
+  opacity: 0.22;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 28px rgba(8, 12, 26, 0.5));
+}
+
+.hero-portrait-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 15.5rem);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 34px rgba(7, 10, 22, 0.72));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
 /* ==========================================================================
    SECTIONS SHARED
    ========================================================================== */
 .section {
+  position: relative;
+  z-index: 1;
   padding-block: clamp(2.5rem, 5vw, 3.5rem);
   border-top: 1px solid var(--border);
 }
@@ -268,7 +374,7 @@ button {
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 .section-subblock {
@@ -285,15 +391,67 @@ button {
   font-size: 0.9375rem;
   font-weight: 300;
   color: var(--text-secondary);
-  max-width: 38rem;
+  max-width: 42rem;
 }
 
-.education-list {
+.education-grid {
   display: grid;
   gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
 }
 
-.education-entry {
+.education-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.education-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.education-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background-color: var(--bg);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.education-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 19, 36, 0.14) 0%,
+    transparent 20%,
+    transparent 76%,
+    rgba(14, 19, 36, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.education-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.education-card:hover .education-media img {
+  transform: scale(1.025);
+}
+
+.education-body {
+  padding: 0.9rem 1rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -301,38 +459,38 @@ button {
 
 .education-institution {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   font-weight: 400;
   color: var(--text);
 }
 
 .education-degree {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 300;
   color: var(--text-secondary);
 }
 
 .education-meta {
-  margin: 0.1rem 0 0;
-  font-size: 0.8125rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
   font-weight: 300;
-  color: var(--text-muted);
+  color: var(--accent);
 }
 
 /* ==========================================================================
-   SKILLS (Minimal Inline Text Labels)
+   SKILLS (Minimal Text Labels)
    ========================================================================== */
 .skills-list {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .skill-row {
   display: grid;
   gap: 0.25rem;
   padding-block: 0.45rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(200, 184, 158, 0.08);
 }
 
 .skill-row:last-child {
@@ -342,7 +500,7 @@ button {
 .skill-category {
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--text);
+  color: var(--accent);
 }
 
 .skill-items {
@@ -356,26 +514,26 @@ button {
 }
 
 .skill-sep {
-  color: #3f3f46;
+  color: rgba(200, 184, 158, 0.35);
   user-select: none;
 }
 
 /* ==========================================================================
-   PROJECTS (Compact Minimal Cards)
+   PROJECTS (Compact Cards with Clean Thumbnails)
    ========================================================================== */
-.projects-list {
+.projects-grid {
   display: grid;
-  gap: 0.85rem;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
 
 .project-card {
-  padding: 1.15rem 1.25rem;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
   transition: border-color var(--transition), background-color var(--transition),
     transform var(--transition);
 }
@@ -383,14 +541,55 @@ button {
 .project-card:hover {
   border-color: var(--border-hover);
   background-color: var(--surface-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+
+.project-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 55%,
+    rgba(14, 19, 36, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.025);
+}
+
+.project-body {
+  padding: 1rem 1.15rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
 }
 
 .project-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .project-title {
@@ -404,11 +603,10 @@ button {
 .project-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
   flex-shrink: 0;
   font-size: 0.75rem;
   font-weight: 400;
-  color: var(--text-muted);
+  color: var(--accent);
   transition: color var(--transition);
 }
 
@@ -418,13 +616,14 @@ button {
 
 .project-desc {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 300;
   color: var(--text-secondary);
 }
 
 .project-tech {
-  margin: 0.15rem 0 0;
+  margin: auto 0 0;
+  padding-top: 0.35rem;
   font-size: 0.75rem;
   font-weight: 300;
   color: var(--text-muted);
@@ -434,7 +633,7 @@ button {
    CONTACT SECTION
    ========================================================================== */
 .contact-heading {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.4rem;
   font-size: clamp(1.25rem, 2.5vw, 1.5rem);
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -457,7 +656,7 @@ button {
   border-radius: var(--radius);
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--silver);
+  color: var(--text-secondary);
   transition: border-color var(--transition), background-color var(--transition),
     color var(--transition), transform var(--transition);
 }
@@ -473,7 +672,7 @@ button {
   width: 0.95rem;
   height: 0.95rem;
   flex-shrink: 0;
-  color: var(--text-muted);
+  color: var(--accent);
   transition: color var(--transition);
 }
 
@@ -485,8 +684,10 @@ button {
    FOOTER
    ========================================================================== */
 .site-footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid var(--border);
-  padding-block: 1.75rem;
+  padding-block: 1.65rem;
 }
 
 .footer-inner {
@@ -501,7 +702,7 @@ button {
 }
 
 .footer-link {
-  color: var(--text-muted);
+  color: var(--accent);
   transition: color var(--transition);
 }
 
@@ -537,6 +738,17 @@ button {
   .skill-row {
     grid-template-columns: 9.5rem 1fr;
     align-items: baseline;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 2.5rem;
+  }
+
+  .hero-media {
+    justify-content: flex-end;
   }
 }
 
