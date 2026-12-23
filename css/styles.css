@@ -22,7 +22,7 @@
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
     Roboto, sans-serif;
 
-  --container-width: 54rem;
+  --container-width: 64rem;
   --header-height: 3.5rem;
   --radius: 0.55rem;
   --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -118,8 +118,8 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.14;
-  filter: saturate(0.78) contrast(1.06);
+  opacity: 0.24;
+  filter: saturate(0.88) contrast(1.08);
   -webkit-mask-image: radial-gradient(
     ellipse 85% 65% at 65% 20%,
     #000 0%,
@@ -139,7 +139,7 @@ img {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.72;
+  opacity: 0.92;
 }
 
 /* ==========================================================================
@@ -293,12 +293,12 @@ img {
 }
 
 .hero-name {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.95rem;
   display: flex;
   flex-direction: column;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.8vw, 2.5rem);
-  line-height: 1.08;
+  font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
   color: var(--white);
 }
@@ -387,7 +387,7 @@ img {
 
 .hero-3d-stage {
   position: relative;
-  width: min(100%, 19.5rem);
+  width: min(100%, 26rem);
   aspect-ratio: 4 / 5;
   display: flex;
   align-items: flex-end;
@@ -399,9 +399,9 @@ img {
 
 .hero-3d-canvas {
   position: absolute;
-  inset: -10%;
-  width: 120%;
-  height: 120%;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
   z-index: 0;
   pointer-events: none;
   transform: translateZ(-28px);
@@ -415,38 +415,40 @@ img {
 }
 
 .hero-3d-ring--outer {
-  width: 92%;
+  width: 98%;
   aspect-ratio: 1;
-  top: 10%;
-  border: 1px solid rgba(245, 235, 214, 0.16);
-  box-shadow: 0 0 36px rgba(200, 184, 158, 0.08);
+  top: 6%;
+  border: 2px solid rgba(245, 235, 214, 0.45);
+  box-shadow: 0 0 42px rgba(245, 235, 214, 0.24),
+    inset 0 0 26px rgba(200, 184, 158, 0.16);
   transform: rotateX(68deg) rotateZ(-14deg) translateZ(-22px);
 }
 
 .hero-3d-ring--inner {
-  width: 72%;
+  width: 78%;
   aspect-ratio: 1;
-  top: 20%;
-  border: 1px dashed rgba(200, 184, 158, 0.24);
+  top: 16%;
+  border: 1.5px dashed rgba(245, 235, 214, 0.56);
+  box-shadow: 0 0 28px rgba(245, 235, 214, 0.18);
   transform: rotateX(68deg) rotateZ(20deg) translateZ(-10px);
 }
 
 .hero-logo-watermark {
   position: absolute;
-  top: 6%;
-  width: min(92%, 16rem);
+  top: -2%;
+  width: min(96%, 22.5rem);
   height: auto;
-  opacity: 0.28;
+  opacity: 0.88;
   pointer-events: none;
-  z-index: 0;
-  transform: translateZ(-16px);
-  filter: drop-shadow(0 14px 28px rgba(8, 12, 26, 0.6));
+  z-index: 1;
+  transform: translateZ(-14px);
+  filter: brightness(1.14) drop-shadow(0 16px 38px rgba(245, 235, 214, 0.22));
 }
 
 .hero-portrait-wrap {
   position: relative;
   z-index: 2;
-  width: min(90%, 16.25rem);
+  width: min(92%, 21.5rem);
   aspect-ratio: 4 / 5;
   display: flex;
   align-items: flex-end;
@@ -457,15 +459,15 @@ img {
 .hero-portrait-wrap::before {
   content: "";
   position: absolute;
-  inset: 14% 10% 18% 10%;
+  inset: 10% 8% 14% 8%;
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 45%,
-    rgba(245, 235, 214, 0.16) 0%,
-    rgba(29, 37, 66, 0.34) 52%,
+    rgba(245, 235, 214, 0.34) 0%,
+    rgba(200, 184, 158, 0.16) 44%,
     transparent 74%
   );
-  filter: blur(28px);
+  filter: blur(32px);
   z-index: 0;
   pointer-events: none;
 }
@@ -504,13 +506,21 @@ img {
 
 .section-label {
   display: inline-block;
-  margin: 0 0 1.35rem;
-  padding-bottom: 0.28rem;
-  border-bottom: 1.5px solid var(--cream);
+  margin: 0 0 1.45rem;
+  padding: 0.38rem 0.95rem 0.38rem 0.85rem;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 235, 214, 0.16) 0%,
+    rgba(23, 30, 56, 0.65) 100%
+  );
+  border: 1px solid rgba(245, 235, 214, 0.28);
+  border-left: 3.5px solid var(--cream);
+  border-radius: 0.4rem;
+  box-shadow: 0 0 26px rgba(245, 235, 214, 0.14);
   font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--white);
 }
@@ -599,23 +609,29 @@ img {
 .education-institution {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.94rem;
+  font-size: 1.02rem;
   font-weight: 600;
   color: var(--white);
 }
 
 .education-degree {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   font-weight: 300;
   color: var(--text-secondary);
 }
 
 .education-meta {
-  margin: 0.15rem 0 0;
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0.3rem 0 0;
+  padding: 0.16rem 0.6rem;
+  background: rgba(245, 235, 214, 0.13);
+  border: 1px solid rgba(245, 235, 214, 0.28);
+  border-radius: 9999px;
   font-family: var(--font-display);
   font-size: 0.76rem;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--cream);
 }
 
@@ -672,10 +688,23 @@ img {
 }
 
 .skill-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--white);
+}
+
+.skill-category::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 10px rgba(245, 235, 214, 0.8);
+  flex-shrink: 0;
 }
 
 .skill-items {
@@ -739,7 +768,7 @@ img {
 .project-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.04rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--white);
@@ -749,15 +778,22 @@ img {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  padding: 0.22rem 0.68rem;
+  background: rgba(245, 235, 214, 0.12);
+  border: 1px solid rgba(245, 235, 214, 0.28);
+  border-radius: 9999px;
   font-family: var(--font-display);
   font-size: 0.76rem;
-  font-weight: 400;
-  color: var(--cream);
-  transition: color var(--transition);
+  font-weight: 500;
+  color: var(--white);
+  transition: color var(--transition), background-color var(--transition),
+    border-color var(--transition);
 }
 
 .project-link:hover {
-  color: var(--white);
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--bg);
 }
 
 .project-desc {
@@ -893,7 +929,7 @@ img {
 
 @media (min-width: 768px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 2.5rem;
   }
 

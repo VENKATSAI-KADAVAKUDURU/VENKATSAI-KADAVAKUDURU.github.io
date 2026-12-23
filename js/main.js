@@ -418,14 +418,17 @@
         };
       });
 
-      // Draw faceted wireframe edges in Cream/Tan depth alpha
+      // Draw faceted wireframe edges with luminous Cream/White highlight
+      ctx.save();
+      ctx.shadowColor = "rgba(245, 235, 214, 0.58)";
+      ctx.shadowBlur = 10;
       edges.forEach(([a, b]) => {
         const pa = projected[a];
         const pb = projected[b];
         const avgZ = (pa.z + pb.z) * 0.5;
-        const alpha = Math.max(0.08, Math.min(0.42, 0.25 - avgZ * 0.14));
+        const alpha = Math.max(0.28, Math.min(0.86, 0.58 - avgZ * 0.25));
         ctx.strokeStyle = `rgba(245, 235, 214, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = avgZ < 0 ? 1.15 : 0.75;
+        ctx.lineWidth = avgZ < 0 ? 1.8 : 1.15;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
@@ -434,14 +437,14 @@
 
       // Draw 3D polyhedron vertices
       projected.forEach((p) => {
-        const alpha = p.z < 0 ? 0.8 : 0.32;
+        const alpha = p.z < 0 ? 0.98 : 0.56;
         ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.z < 0 ? 2 : 1.2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.z < 0 ? 3.2 : 2.0, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // Draw orbiting cream/tan spatial nodes
+      // Draw orbiting cream/white spatial nodes
       orbitNodes.forEach((node) => {
         const theta = node.angle + angle * node.speed;
         const ox = Math.cos(theta) * node.radius;
@@ -451,12 +454,13 @@
         const depth = fov / (fov + rz + 1.4);
         const px = cx + rx * scale * depth;
         const py = cy + ry * scale * depth;
-        const alpha = Math.max(0.14, Math.min(0.75, 0.45 - rz * 0.2));
-        ctx.fillStyle = `rgba(245, 235, 214, ${alpha.toFixed(3)})`;
+        const alpha = Math.max(0.42, Math.min(0.95, 0.72 - rz * 0.22));
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(px, py, node.size * depth, 0, Math.PI * 2);
+        ctx.arc(px, py, (node.size + 0.8) * depth, 0, Math.PI * 2);
         ctx.fill();
       });
+      ctx.restore();
 
       if (!reduced && typeof window.requestAnimationFrame === "function") {
         window.requestAnimationFrame(draw);
@@ -522,10 +526,10 @@
         grid.push(rowPts);
       }
 
-      ctx.lineWidth = 0.8;
+      ctx.lineWidth = 1.05;
       for (let r = 0; r < rows; r++) {
-        const fade = Math.max(0.03, (1 - r / rows) * 0.14);
-        ctx.strokeStyle = `rgba(200, 184, 158, ${fade.toFixed(3)})`;
+        const fade = Math.max(0.08, (1 - r / rows) * 0.3);
+        ctx.strokeStyle = `rgba(245, 235, 214, ${fade.toFixed(3)})`;
         ctx.beginPath();
         for (let c = 0; c < cols; c++) {
           const pt = grid[r][c];
@@ -542,6 +546,11 @@
             ctx.moveTo(ptA.x, ptA.y);
             ctx.lineTo(ptB.x, ptB.y);
             ctx.stroke();
+
+            ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.9).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(ptA.x, ptA.y, 1.35, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
       }
