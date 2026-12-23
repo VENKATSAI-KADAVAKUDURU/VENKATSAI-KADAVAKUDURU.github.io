@@ -1,21 +1,21 @@
 /* ==========================================================================
-   VENKAT SAI KADAVAKUDURU — WARM ALABASTER, CHARCOAL & TERRACOTTA PORTFOLIO
-   Clean light editorial aesthetic with 3D spatial depth & Lexend highlights.
+   VENKAT SAI KADAVAKUDURU — DEEP BLACK & FOREST-GREEN AMBIENT PORTFOLIO
+   Preserves existing fonts, layout, and content with dark glassmorphic polish.
    ========================================================================== */
 
 :root {
-  --bg: #faf7f5;
-  --surface: #ffffff;
-  --surface-soft: #f3ece8;
-  --surface-hover: #fcfaf8;
-  --text: #141312;
-  --text-secondary: #68625e;
-  --text-muted: #8a837e;
-  --accent: #d4785b;
-  --accent-strong: #b85d40;
-  --accent-soft: rgba(212, 120, 91, 0.14);
-  --border: rgba(20, 19, 18, 0.09);
-  --border-hover: rgba(20, 19, 18, 0.22);
+  --bg: #050706;
+  --surface: rgba(14, 19, 16, 0.8);
+  --surface-soft: rgba(20, 34, 26, 0.72);
+  --surface-hover: rgba(19, 27, 22, 0.94);
+  --text: #f3f5f4;
+  --text-secondary: #a7b4ac;
+  --text-muted: #728078;
+  --accent: #47a872;
+  --accent-strong: #62c48d;
+  --accent-soft: rgba(71, 168, 114, 0.14);
+  --border: rgba(120, 175, 140, 0.13);
+  --border-hover: rgba(98, 196, 141, 0.34);
 
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter",
     "Segoe UI", Roboto, sans-serif;
@@ -26,7 +26,7 @@
   --container-width: 64rem;
   --header-height: 4.5rem;
   --radius: 0.75rem;
-  --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -75,7 +75,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-strong);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -86,7 +86,7 @@ img {
   top: 0;
   padding: 0.5rem 0.85rem;
   background: var(--text);
-  color: var(--surface);
+  color: var(--bg);
   font-size: 0.8125rem;
   z-index: 100;
 }
@@ -104,7 +104,7 @@ img {
 }
 
 /* ==========================================================================
-   3D SPATIAL BACKDROP (Warm Light Mesh & Soft Atmospheric Tint)
+   3D SPATIAL BACKDROP (Deep Black & Subtle Forest-Green Ambient Lighting)
    ========================================================================== */
 .ambient-backdrop {
   position: fixed;
@@ -113,15 +113,17 @@ img {
   pointer-events: none;
   overflow: hidden;
   background: radial-gradient(
-      ellipse 65% 50% at 76% 28%,
-      rgba(224, 146, 118, 0.22) 0%,
-      rgba(250, 247, 245, 0) 70%
+      ellipse 62% 52% at 75% 26%,
+      rgba(24, 72, 46, 0.42) 0%,
+      rgba(12, 36, 23, 0.16) 44%,
+      rgba(5, 7, 6, 0) 74%
     ),
     radial-gradient(
-      ellipse 55% 45% at 16% 82%,
-      rgba(224, 146, 118, 0.16) 0%,
-      rgba(250, 247, 245, 0) 70%
+      ellipse 56% 48% at 14% 78%,
+      rgba(20, 60, 38, 0.28) 0%,
+      rgba(5, 7, 6, 0) 72%
     );
+  background-color: var(--bg);
 }
 
 .ambient-bg-img {
@@ -133,11 +135,11 @@ img {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.96;
+  opacity: 0.88;
 }
 
 /* ==========================================================================
-   CENTERED FLOATING PILL NAVBAR (Reference Match)
+   CENTERED FLOATING PILL NAVBAR
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -160,12 +162,12 @@ img {
   align-items: center;
   gap: 1.5rem;
   padding: 0.42rem 1.25rem 0.42rem 0.5rem;
-  background: rgba(242, 236, 233, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(20, 19, 18, 0.08);
+  background: rgba(14, 19, 16, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
   border-radius: 9999px;
-  box-shadow: 0 8px 24px -10px rgba(20, 19, 18, 0.1);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75);
 }
 
 .brand {
@@ -176,16 +178,18 @@ img {
   height: 2rem;
   border-radius: 9999px;
   background-color: var(--text);
-  color: var(--surface);
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  transition: background-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), color var(--transition),
+    transform var(--transition);
 }
 
 .brand:hover {
   background-color: var(--accent-strong);
+  color: var(--bg);
   transform: scale(1.04);
 }
 
@@ -228,8 +232,10 @@ img {
   width: min(100% - 2.5rem, 22rem);
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 18px 36px -12px rgba(20, 19, 18, 0.16);
+  background: rgba(12, 16, 14, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85);
 }
 
 .mobile-nav-inner {
@@ -247,11 +253,11 @@ img {
 }
 
 .mobile-nav a:hover {
-  color: var(--text);
+  color: var(--accent-strong);
 }
 
 /* ==========================================================================
-   HERO SECTION (Editorial Layout + Peach Portrait Halo + 3D Depth)
+   HERO SECTION (Deep Black Canvas + Subtle Forest-Green Lighting)
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -277,7 +283,7 @@ img {
   margin-bottom: 1.2rem;
   padding: 0.34rem 0.85rem;
   background: var(--surface-soft);
-  border: 1px solid rgba(212, 120, 91, 0.22);
+  border: 1px solid rgba(98, 196, 141, 0.24);
   border-radius: 9999px;
   font-family: var(--font-display);
   font-size: 0.74rem;
@@ -287,7 +293,7 @@ img {
 }
 
 .hero-badge-star {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-size: 0.85rem;
   line-height: 1;
 }
@@ -311,7 +317,7 @@ img {
   font-family: var(--font-serif-italic);
   font-style: italic;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-strong);
   letter-spacing: -0.015em;
 }
 
@@ -353,14 +359,15 @@ img {
 
 .btn-primary {
   background-color: var(--text);
-  color: var(--surface);
+  color: var(--bg);
   border: 1px solid var(--text);
-  box-shadow: 0 12px 24px -10px rgba(20, 19, 18, 0.45);
+  box-shadow: 0 12px 28px -10px rgba(71, 168, 114, 0.28);
 }
 
 .btn-primary:hover {
-  background-color: #2a2726;
-  border-color: #2a2726;
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--bg);
   transform: translateY(-1px);
 }
 
@@ -368,16 +375,18 @@ img {
   background-color: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  box-shadow: 0 4px 12px -6px rgba(20, 19, 18, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
   border-color: var(--border-hover);
   background-color: var(--surface-soft);
+  color: var(--accent-strong);
   transform: translateY(-1px);
 }
 
-/* Right 3D Spatial Portrait + Diffused Terracotta Halo */
+/* Right 3D Spatial Portrait + Subtle Dark Forest-Green Lighting */
 .hero-media {
   position: relative;
   display: flex;
@@ -398,7 +407,7 @@ img {
   will-change: transform;
 }
 
-/* Primary soft ambient peach diffusion behind portrait (zero hard borders) */
+/* Primary soft dark forest-green ambient glow behind portrait */
 .hero-3d-stage::before {
   content: "";
   position: absolute;
@@ -406,35 +415,34 @@ img {
   border-radius: 50%;
   background: radial-gradient(
     ellipse 64% 62% at 50% 47%,
-    rgba(224, 146, 118, 0.38) 0%,
-    rgba(235, 174, 148, 0.18) 44%,
-    rgba(250, 247, 245, 0) 76%
+    rgba(36, 108, 68, 0.42) 0%,
+    rgba(20, 62, 38, 0.2) 44%,
+    rgba(5, 7, 6, 0) 76%
   );
-  filter: blur(42px);
+  filter: blur(44px);
   z-index: 0;
   pointer-events: none;
   transform: translateZ(-22px);
 }
 
-/* Subtle bottom floor mist blending torso cutout seamlessly into #faf7f5 */
+/* Smooth bottom fade dissolving torso edge into deep #050706 */
 .hero-3d-stage::after {
   content: "";
   position: absolute;
   left: -10%;
   right: -10%;
   bottom: -2%;
-  height: 22%;
+  height: 24%;
   background: linear-gradient(
     to bottom,
-    rgba(250, 247, 245, 0) 0%,
-    rgba(250, 247, 245, 0.78) 65%,
-    #faf7f5 100%
+    rgba(5, 7, 6, 0) 0%,
+    rgba(5, 7, 6, 0.82) 65%,
+    #050706 100%
   );
   z-index: 3;
   pointer-events: none;
 }
 
-/* Radial-feathered WebGL canvas prevents rectangular cutoffs at all screen sizes */
 .hero-3d-canvas {
   position: absolute;
   inset: -24%;
@@ -470,7 +478,7 @@ img {
   width: 92%;
   aspect-ratio: 1;
   top: 22%;
-  border: 1px solid rgba(212, 120, 91, 0.2);
+  border: 1px solid rgba(71, 168, 114, 0.2);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -492,7 +500,7 @@ img {
   width: 74%;
   aspect-ratio: 1;
   top: 30%;
-  border: 1px solid rgba(184, 93, 64, 0.14);
+  border: 1px solid rgba(98, 196, 141, 0.14);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -526,19 +534,19 @@ img {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 16px 28px rgba(20, 19, 18, 0.1));
+  filter: contrast(1.03) drop-shadow(0 20px 36px rgba(0, 0, 0, 0.65));
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 78%,
-    rgba(0, 0, 0, 0.55) 90%,
+    #000 76%,
+    rgba(0, 0, 0, 0.5) 90%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 78%,
-    rgba(0, 0, 0, 0.55) 90%,
+    #000 76%,
+    rgba(0, 0, 0, 0.5) 90%,
     transparent 100%
   );
 }
@@ -558,10 +566,10 @@ img {
   margin: 0 0 1.45rem;
   padding: 0.38rem 0.95rem 0.38rem 0.85rem;
   background: var(--surface-soft);
-  border: 1px solid rgba(212, 120, 91, 0.34);
-  border-left: 4px solid var(--accent-strong);
+  border: 1px solid rgba(98, 196, 141, 0.22);
+  border-left: 3.5px solid var(--accent);
   border-radius: 0.45rem;
-  box-shadow: 0 8px 22px -10px rgba(212, 120, 91, 0.34);
+  box-shadow: 0 8px 22px -12px rgba(24, 72, 46, 0.55);
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 600;
@@ -599,8 +607,10 @@ img {
   position: relative;
   transform-style: preserve-3d;
   will-change: transform;
-  box-shadow: 0 12px 30px -14px rgba(212, 120, 91, 0.22),
-    0 8px 20px -14px rgba(20, 19, 18, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 36px -18px rgba(0, 0, 0, 0.8);
 }
 
 .project-body,
@@ -617,7 +627,7 @@ img {
   border-radius: inherit;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(212, 120, 91, 0.22) 0%,
+    rgba(71, 168, 114, 0.16) 0%,
     transparent 65%
   );
   opacity: 0;
@@ -634,20 +644,21 @@ img {
 
 .education-card {
   background-color: var(--surface);
-  border: 1px solid rgba(212, 120, 91, 0.24);
-  border-top: 2.5px solid rgba(212, 120, 91, 0.55);
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(71, 168, 114, 0.42);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition),
+  transition: border-color var(--transition), background-color var(--transition),
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--transition);
 }
 
 .education-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 22px 40px -14px rgba(212, 120, 91, 0.28),
-    0 12px 24px -14px rgba(20, 19, 18, 0.16);
+  border-color: var(--border-hover);
+  background-color: var(--surface-hover);
+  box-shadow: inset 0 1px 0 rgba(98, 196, 141, 0.14),
+    0 24px 44px -16px rgba(0, 0, 0, 0.9);
 }
 
 .education-body {
@@ -679,7 +690,7 @@ img {
   margin: 0.35rem 0 0;
   padding: 0.16rem 0.65rem;
   background: var(--surface-soft);
-  border: 1px solid rgba(212, 120, 91, 0.24);
+  border: 1px solid rgba(98, 196, 141, 0.22);
   border-radius: 9999px;
   font-family: var(--font-display);
   font-size: 0.76rem;
@@ -715,7 +726,7 @@ img {
 }
 
 /* ==========================================================================
-   SKILLS (Minimal Editorial Text Labels)
+   SKILLS (Minimal Dark Glass Rows with Subtle Borders)
    ========================================================================== */
 .skills-list {
   display: grid;
@@ -724,13 +735,17 @@ img {
 
 .skill-row {
   display: grid;
-  gap: 0.25rem;
-  padding-block: 0.55rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.35rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(14, 19, 16, 0.62);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), background-color var(--transition);
 }
 
-.skill-row:last-child {
-  border-bottom: none;
+.skill-row:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
 }
 
 .skill-category {
@@ -749,8 +764,7 @@ img {
   height: 7px;
   border-radius: 50%;
   background: var(--accent-strong);
-  box-shadow: 0 0 0 4px rgba(212, 120, 91, 0.18),
-    0 0 10px rgba(212, 120, 91, 0.55);
+  box-shadow: 0 0 0 4px rgba(71, 168, 114, 0.15);
   flex-shrink: 0;
 }
 
@@ -766,12 +780,12 @@ img {
 }
 
 .skill-sep {
-  color: rgba(20, 19, 18, 0.22);
+  color: rgba(167, 180, 172, 0.3);
   user-select: none;
 }
 
 /* ==========================================================================
-   PROJECTS (Compact Minimal Cards)
+   PROJECTS (Dark Glassmorphic Showcase Cards)
    ========================================================================== */
 .projects-grid {
   display: grid;
@@ -781,8 +795,8 @@ img {
 
 .project-card {
   background-color: var(--surface);
-  border: 1px solid rgba(212, 120, 91, 0.24);
-  border-top: 2.5px solid rgba(212, 120, 91, 0.55);
+  border: 1px solid var(--border);
+  border-top: 2px solid rgba(71, 168, 114, 0.42);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
@@ -792,9 +806,10 @@ img {
 }
 
 .project-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 22px 40px -14px rgba(212, 120, 91, 0.28),
-    0 12px 24px -14px rgba(20, 19, 18, 0.16);
+  border-color: var(--border-hover);
+  background-color: var(--surface-hover);
+  box-shadow: inset 0 1px 0 rgba(98, 196, 141, 0.14),
+    0 24px 44px -16px rgba(0, 0, 0, 0.9);
 }
 
 .project-body {
@@ -826,13 +841,13 @@ img {
   align-items: center;
   flex-shrink: 0;
   padding: 0.24rem 0.72rem;
-  background: var(--text);
-  border: 1px solid var(--text);
+  background: var(--surface-soft);
+  border: 1px solid rgba(98, 196, 141, 0.28);
   border-radius: 9999px;
   font-family: var(--font-display);
   font-size: 0.74rem;
   font-weight: 500;
-  color: var(--surface);
+  color: var(--accent-strong);
   transition: color var(--transition), background-color var(--transition),
     border-color var(--transition);
 }
@@ -840,7 +855,7 @@ img {
 .project-link:hover {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
-  color: var(--surface);
+  color: var(--bg);
 }
 
 .project-desc {
@@ -875,7 +890,7 @@ img {
   font-family: var(--font-serif-italic);
   font-style: italic;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .contact-actions {
@@ -901,9 +916,9 @@ img {
 }
 
 .contact-btn:hover {
-  border-color: var(--accent);
+  border-color: var(--border-hover);
   background-color: var(--surface-soft);
-  color: var(--text);
+  color: var(--accent-strong);
   transform: translateY(-1px);
 }
 
@@ -989,7 +1004,7 @@ img {
   width: 7px;
   height: 7px;
   background-color: var(--text);
-  box-shadow: 0 0 10px rgba(212, 120, 91, 0.45);
+  box-shadow: 0 0 10px rgba(71, 168, 114, 0.42);
   transition: opacity 180ms ease, width 180ms ease, height 180ms ease,
     background-color 180ms ease;
 }
@@ -1012,8 +1027,8 @@ img {
 .custom-cursor-ring {
   width: 34px;
   height: 34px;
-  border: 1.5px solid rgba(212, 120, 91, 0.58);
-  background: rgba(212, 120, 91, 0.04);
+  border: 1.5px solid rgba(98, 196, 141, 0.5);
+  background: rgba(71, 168, 114, 0.05);
   z-index: 9998;
   transition: opacity 220ms ease, width 240ms cubic-bezier(0.22, 1, 0.36, 1),
     height 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease,
@@ -1028,7 +1043,7 @@ img {
   width: 52px;
   height: 52px;
   border-color: var(--accent-strong);
-  background: rgba(212, 120, 91, 0.11);
+  background: rgba(71, 168, 114, 0.12);
 }
 
 .custom-cursor-ring.is-pressed {
