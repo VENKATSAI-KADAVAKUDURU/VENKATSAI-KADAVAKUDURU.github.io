@@ -28,6 +28,7 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/background-graphics.css" />
     <script
       src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
       defer
@@ -39,20 +40,46 @@
     <script src="data/portfolio-data.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/cursor.js" defer></script>
-    <script type="module" src="js/scene-3d.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- 3D Spatial Backdrop & Atmospheric VFX Layer -->
+    <!-- Pure CSS + SVG Atmospheric Background Layers -->
     <div class="ambient-backdrop" aria-hidden="true">
-      <img
-        class="ambient-bg-img"
-        id="ambient-bg-img"
-        src="images/hero-vfx-bg.jpg"
-        alt=""
-      />
-      <canvas class="bg-3d-canvas" id="bg-3d-canvas"></canvas>
+      <div class="bg-orb-glow bg-orb-glow--hero"></div>
+      <div class="bg-orb-glow bg-orb-glow--mid"></div>
+      <div class="bg-orb-glow bg-orb-glow--bottom"></div>
+      <div class="bg-grid-pattern"></div>
+
+      <svg class="bg-global-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+        <path
+          d="M-80 220 C 320 60, 740 340, 1520 140"
+          stroke="#35472B"
+          stroke-width="1.2"
+          stroke-opacity="0.5"
+        />
+        <path
+          d="M-60 660 C 420 520, 960 790, 1500 580"
+          stroke="#35472B"
+          stroke-width="1"
+          stroke-opacity="0.38"
+        />
+        <path
+          d="M-40 440 C 380 560, 1020 300, 1480 480"
+          stroke="#DFFF70"
+          stroke-width="0.7"
+          stroke-opacity="0.14"
+        />
+      </svg>
+
+      <div class="bg-particles">
+        <span class="bg-particle bg-particle--1"></span>
+        <span class="bg-particle bg-particle--2"></span>
+        <span class="bg-particle bg-particle--3"></span>
+        <span class="bg-particle bg-particle--4"></span>
+        <span class="bg-particle bg-particle--5"></span>
+        <span class="bg-particle bg-particle--6"></span>
+      </div>
     </div>
 
     <!-- Minimal Floating Pill Header -->
@@ -119,9 +146,36 @@
 
           <div class="hero-media">
             <div class="hero-3d-stage" id="hero-3d-stage">
-              <canvas class="hero-3d-canvas" id="hero-3d-canvas" aria-hidden="true"></canvas>
-              <div class="hero-3d-ring hero-3d-ring--outer" aria-hidden="true"></div>
-              <div class="hero-3d-ring hero-3d-ring--inner" aria-hidden="true"></div>
+              <div class="hero-graphics-layer" data-parallax="14" aria-hidden="true">
+                <svg class="hero-svg-arcs" viewBox="0 0 420 520" fill="none">
+                  <path
+                    d="M 24 390 Q 210 285 396 365"
+                    stroke="#35472B"
+                    stroke-width="1.2"
+                    stroke-opacity="0.65"
+                  />
+                  <path
+                    d="M 38 430 Q 210 340 388 415"
+                    stroke="#DFFF70"
+                    stroke-width="0.8"
+                    stroke-opacity="0.22"
+                  />
+                </svg>
+
+                <div class="hero-orbit hero-orbit--1"></div>
+                <div class="hero-orbit hero-orbit--2"></div>
+                <div class="hero-orbit hero-orbit--3"></div>
+
+                <div class="hero-sphere hero-sphere--lg"></div>
+                <div class="hero-sphere hero-sphere--md"></div>
+                <div class="hero-sphere hero-sphere--sm"></div>
+                <div class="hero-sphere hero-sphere--glass"></div>
+
+                <span class="hero-dot hero-dot--1"></span>
+                <span class="hero-dot hero-dot--2"></span>
+                <span class="hero-dot hero-dot--3"></span>
+              </div>
+
               <div class="hero-portrait-wrap">
                 <img
                   class="hero-portrait-img"
@@ -137,6 +191,16 @@
 
       <!-- 2. About & Education -->
       <section id="about" class="section">
+        <div class="section-decor" data-parallax="8" aria-hidden="true">
+          <div class="decor-glass-circle decor-glass-circle--about"></div>
+          <svg class="section-decor-svg" viewBox="0 0 1000 320" fill="none" preserveAspectRatio="none">
+            <line x1="760" y1="40" x2="940" y2="110" stroke="#35472B" stroke-opacity="0.55" />
+            <line x1="940" y1="110" x2="860" y2="210" stroke="#A5A89F" stroke-opacity="0.2" />
+            <circle cx="760" cy="40" r="3" fill="#DFFF70" fill-opacity="0.45" />
+            <circle cx="940" cy="110" r="4" fill="#35472B" fill-opacity="0.8" />
+          </svg>
+        </div>
+
         <div class="container">
           <div class="section-block reveal">
             <h2 class="section-label" id="about-heading">About</h2>
@@ -144,6 +208,16 @@
           </div>
 
           <div class="section-subblock reveal" id="education">
+            <div class="section-decor" data-parallax="6" aria-hidden="true">
+              <svg class="section-decor-svg" viewBox="0 0 1000 280" fill="none" preserveAspectRatio="none">
+                <path
+                  d="M -20 220 Q 480 120 1020 210"
+                  stroke="#35472B"
+                  stroke-width="1"
+                  stroke-opacity="0.42"
+                />
+              </svg>
+            </div>
             <h2 class="section-label" id="education-heading">Education</h2>
             <div class="education-grid" id="education-list"></div>
           </div>
@@ -152,6 +226,10 @@
 
       <!-- 3. Skills -->
       <section id="skills" class="section">
+        <div class="section-decor" data-parallax="10" aria-hidden="true">
+          <div class="decor-grid-patch decor-grid-patch--skills"></div>
+          <div class="decor-diamond decor-diamond--skills"></div>
+        </div>
         <div class="container reveal">
           <h2 class="section-label" id="skills-heading">Skills</h2>
           <div class="skills-list" id="skills-list"></div>
@@ -160,6 +238,10 @@
 
       <!-- 4. Projects -->
       <section id="projects" class="section">
+        <div class="section-decor" data-parallax="10" aria-hidden="true">
+          <div class="decor-orbit-ring decor-orbit-ring--projects"></div>
+          <div class="decor-orbit-ring decor-orbit-ring--projects-inner"></div>
+        </div>
         <div class="container reveal">
           <h2 class="section-label" id="projects-heading">Projects</h2>
           <div class="projects-grid" id="projects-list"></div>
@@ -168,6 +250,23 @@
 
       <!-- 5. Contact -->
       <section id="contact" class="section contact-section">
+        <div class="section-decor" data-parallax="8" aria-hidden="true">
+          <div class="decor-contact-glow"></div>
+          <svg class="section-decor-svg" viewBox="0 0 1000 260" fill="none" preserveAspectRatio="none">
+            <path
+              d="M 0 190 C 280 110, 660 240, 1000 130"
+              stroke="#35472B"
+              stroke-width="1.2"
+              stroke-opacity="0.48"
+            />
+            <path
+              d="M 120 230 C 420 170, 740 250, 1000 175"
+              stroke="#DFFF70"
+              stroke-width="0.7"
+              stroke-opacity="0.16"
+            />
+          </svg>
+        </div>
         <div class="container reveal">
           <h2 class="section-label">Contact</h2>
           <p class="contact-heading" id="contact-heading">

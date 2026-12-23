@@ -49,11 +49,6 @@
     secondaryCta.textContent = data.hero.secondaryCta.label;
     secondaryCta.href = data.hero.secondaryCta.href;
 
-    const bgImg = document.getElementById("ambient-bg-img");
-    if (bgImg && data.hero.vfxBackground) {
-      bgImg.src = data.hero.vfxBackground;
-    }
-
     const portraitImg = document.getElementById("hero-portrait-img");
     if (portraitImg && data.hero.portrait) {
       portraitImg.src = data.hero.portrait.src;
@@ -398,6 +393,45 @@
     });
   }
 
+  function initBackgroundParallax() {
+    if (isReducedMotion()) return;
+    if (typeof window.addEventListener !== "function") return;
+    if (
+      typeof window.matchMedia === "function" &&
+      !window.matchMedia("(pointer: fine)").matches
+    ) {
+      return;
+    }
+
+    const layers = document.querySelectorAll("[data-parallax]");
+    const heroStage = document.getElementById("hero-3d-stage");
+    if ((!layers || !layers.length) && !heroStage) return;
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const nx = (e.clientX / (window.innerWidth || 1280)) * 2 - 1;
+        const ny = (e.clientY / (window.innerHeight || 800)) * 2 - 1;
+
+        if (heroStage) {
+          heroStage.style.transform = `rotateX(${(-ny * 4).toFixed(
+            2
+          )}deg) rotateY(${(nx * 5.5).toFixed(2)}deg)`;
+        }
+
+        if (layers) {
+          layers.forEach((layer) => {
+            const strength = Number(layer.getAttribute("data-parallax")) || 10;
+            const dx = (-nx * strength).toFixed(2);
+            const dy = (-ny * strength * 0.75).toFixed(2);
+            layer.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          });
+        }
+      },
+      { passive: true }
+    );
+  }
+
   renderMetaAndHero();
   renderAboutAndEducation();
   renderSkills();
@@ -406,4 +440,5 @@
   initMobileNav();
   initMotionEffects();
   initCard3DTilt();
+  initBackgroundParallax();
 })();
