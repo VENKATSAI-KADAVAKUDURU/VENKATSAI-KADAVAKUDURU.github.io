@@ -44,54 +44,70 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Pure CSS + SVG Atmospheric Background Layers -->
+    <!-- Education + Technology + Research CSS & SVG Backdrop -->
     <div class="ambient-backdrop" aria-hidden="true">
       <div class="bg-orb-glow bg-orb-glow--hero"></div>
       <div class="bg-orb-glow bg-orb-glow--mid"></div>
       <div class="bg-orb-glow bg-orb-glow--bottom"></div>
       <div class="bg-grid-pattern"></div>
 
-      <svg class="bg-global-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+      <!-- Global Orthogonal PCB Circuit Pathways -->
+      <svg class="bg-global-circuits" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
         <defs>
-          <linearGradient id="oliveWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#101B13" stop-opacity="0.2" />
-            <stop offset="42%" stop-color="#587A42" stop-opacity="0.85" />
-            <stop offset="72%" stop-color="#DFFF70" stop-opacity="0.55" />
+          <linearGradient id="circuitTraceA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#101B13" stop-opacity="0.25" />
+            <stop offset="45%" stop-color="#587A42" stop-opacity="0.78" />
+            <stop offset="75%" stop-color="#DFFF70" stop-opacity="0.48" />
             <stop offset="100%" stop-color="#35472B" stop-opacity="0.25" />
           </linearGradient>
-          <linearGradient id="oliveWaveB" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="circuitTraceB" x1="100%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#35472B" stop-opacity="0.3" />
-            <stop offset="35%" stop-color="#DFFF70" stop-opacity="0.45" />
-            <stop offset="75%" stop-color="#4D6B39" stop-opacity="0.8" />
-            <stop offset="100%" stop-color="#101B13" stop-opacity="0.2" />
+            <stop offset="48%" stop-color="#DFFF70" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#4D6B39" stop-opacity="0.65" />
           </linearGradient>
         </defs>
+        <!-- Upper circuit bus -->
         <path
-          d="M-80 210 C 320 40, 760 360, 1520 130"
-          stroke="url(#oliveWaveA)"
-          stroke-width="2"
-        />
-        <path
-          d="M-60 460 C 400 580, 1000 310, 1500 490"
-          stroke="url(#oliveWaveB)"
+          d="M -20 155 H 210 L 270 215 H 580 L 635 160 H 1040 L 1110 230 H 1460"
+          stroke="url(#circuitTraceA)"
           stroke-width="1.6"
         />
         <path
-          d="M-60 720 C 440 560, 960 820, 1500 610"
-          stroke="url(#oliveWaveA)"
-          stroke-width="1.8"
+          d="M -20 185 H 180 L 245 250 H 540"
+          stroke="#4D6B39"
+          stroke-opacity="0.55"
+          stroke-width="1.2"
         />
+        <!-- Mid-page data bus -->
+        <path
+          d="M -20 510 H 320 L 385 445 H 890 L 955 510 H 1260 L 1315 455 H 1460"
+          stroke="url(#circuitTraceB)"
+          stroke-width="1.5"
+        />
+        <!-- Lower architecture bus -->
+        <path
+          d="M -20 770 H 260 L 315 715 H 740 L 800 775 H 1190 L 1255 710 H 1460"
+          stroke="url(#circuitTraceA)"
+          stroke-width="1.5"
+        />
+        <!-- Circuit vias / solder pads -->
+        <circle cx="270" cy="215" r="4" fill="#030504" stroke="#DFFF70" stroke-opacity="0.7" stroke-width="1.5" />
+        <circle cx="635" cy="160" r="4" fill="#030504" stroke="#587A42" stroke-width="1.6" />
+        <circle cx="1110" cy="230" r="4.5" fill="#030504" stroke="#DFFF70" stroke-opacity="0.65" stroke-width="1.5" />
+        <circle cx="385" cy="445" r="4" fill="#030504" stroke="#587A42" stroke-width="1.6" />
+        <circle cx="955" cy="510" r="4.5" fill="#030504" stroke="#DFFF70" stroke-opacity="0.65" stroke-width="1.5" />
+        <circle cx="315" cy="715" r="4" fill="#030504" stroke="#587A42" stroke-width="1.6" />
+        <circle cx="800" cy="775" r="4" fill="#030504" stroke="#DFFF70" stroke-opacity="0.65" stroke-width="1.5" />
       </svg>
 
-      <div class="bg-particles">
-        <span class="bg-particle bg-particle--1"></span>
-        <span class="bg-particle bg-particle--2"></span>
-        <span class="bg-particle bg-particle--3"></span>
-        <span class="bg-particle bg-particle--4"></span>
-        <span class="bg-particle bg-particle--5"></span>
-        <span class="bg-particle bg-particle--6"></span>
-        <span class="bg-particle bg-particle--7"></span>
-        <span class="bg-particle bg-particle--8"></span>
+      <!-- Subtle Academic & Code Token Backdrop Markers -->
+      <div class="bg-tech-tokens">
+        <span class="bg-token bg-token--1">&lt;/&gt;</span>
+        <span class="bg-token bg-token--2">{ AI }</span>
+        <span class="bg-token bg-token--3">Σ xᵢwᵢ</span>
+        <span class="bg-token bg-token--4">∂L/∂θ</span>
+        <span class="bg-token bg-token--5">0101</span>
+        <span class="bg-token bg-token--6">λ(x)</span>
       </div>
     </div>
 
@@ -159,45 +175,90 @@
 
           <div class="hero-media">
             <div class="hero-3d-stage" id="hero-3d-stage">
-              <div class="hero-graphics-layer" data-parallax="14" aria-hidden="true">
-                <svg class="hero-svg-arcs" viewBox="0 0 460 540" fill="none">
+              <!-- Meaningful Education + AI + Tech Backdrop Around Portrait (Face Clear) -->
+              <div class="hero-graphics-layer" data-parallax="12" aria-hidden="true">
+                <!-- Technical circuit pathways & AI neural graph behind torso margins -->
+                <svg class="hero-edu-tech-svg" viewBox="0 0 460 540" fill="none">
                   <defs>
-                    <linearGradient id="heroArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#35472B" stop-opacity="0.35" />
-                      <stop offset="48%" stop-color="#DFFF70" stop-opacity="0.75" />
-                      <stop offset="100%" stop-color="#587A42" stop-opacity="0.45" />
+                    <linearGradient id="heroTechStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4D6E3B" stop-opacity="0.35" />
+                      <stop offset="50%" stop-color="#DFFF70" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="#35472B" stop-opacity="0.4" />
                     </linearGradient>
                   </defs>
-                  <path
-                    d="M 10 400 Q 230 270 450 375"
-                    stroke="url(#heroArcGrad)"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M 24 445 Q 230 330 442 425"
-                    stroke="#587A42"
-                    stroke-width="1.5"
-                    stroke-opacity="0.85"
-                  />
-                  <line x1="34" y1="345" x2="96" y2="275" stroke="#587A42" stroke-opacity="0.65" stroke-width="1.2" />
-                  <line x1="368" y1="265" x2="432" y2="330" stroke="#DFFF70" stroke-opacity="0.45" stroke-width="1.2" />
-                  <circle cx="96" cy="275" r="3.5" fill="#DFFF70" fill-opacity="0.85" />
-                  <circle cx="368" cy="265" r="4" fill="#587A42" />
+
+                  <!-- Left Circuit Traces & Nodes -->
+                  <path d="M 14 210 H 62 L 88 236 H 128" stroke="#587A42" stroke-opacity="0.75" stroke-width="1.4" />
+                  <path d="M 14 238 H 50 L 72 260 H 116" stroke="#DFFF70" stroke-opacity="0.48" stroke-width="1.2" />
+                  <circle cx="62" cy="210" r="3" fill="#030504" stroke="#DFFF70" stroke-width="1.4" />
+                  <circle cx="128" cy="236" r="3" fill="#587A42" />
+
+                  <!-- Upper-Left Graduation Cap Wireframe (High & Outer, Clear of Head) -->
+                  <g class="hero-gradcap-group" transform="translate(20, 44)">
+                    <polygon points="36,16 70,2 104,16 70,30" fill="rgba(16, 27, 19, 0.72)" stroke="#DFFF70" stroke-opacity="0.72" stroke-width="1.35" />
+                    <path d="M 48 22 V 36 C 58 43, 82 43, 92 36 V 22" fill="rgba(53, 71, 43, 0.35)" stroke="#587A42" stroke-width="1.35" />
+                    <path d="M 104 16 V 34" stroke="#DFFF70" stroke-opacity="0.78" stroke-width="1.3" />
+                    <circle cx="104" cy="36" r="2.6" fill="#DFFF70" fill-opacity="0.82" />
+                  </g>
+
+                  <!-- Upper-Right AI Neural Network Topology (Clear of Head) -->
+                  <g class="hero-neural-group" stroke-linecap="round">
+                    <!-- Edges -->
+                    <line x1="348" y1="74" x2="394" y2="56" stroke="#587A42" stroke-opacity="0.75" stroke-width="1.2" />
+                    <line x1="348" y1="74" x2="394" y2="96" stroke="#587A42" stroke-opacity="0.65" stroke-width="1.2" />
+                    <line x1="348" y1="112" x2="394" y2="56" stroke="#587A42" stroke-opacity="0.55" stroke-width="1.1" />
+                    <line x1="348" y1="112" x2="394" y2="96" stroke="#DFFF70" stroke-opacity="0.58" stroke-width="1.3" />
+                    <line x1="348" y1="112" x2="394" y2="136" stroke="#587A42" stroke-opacity="0.75" stroke-width="1.2" />
+                    <line x1="394" y1="56" x2="436" y2="96" stroke="#587A42" stroke-opacity="0.75" stroke-width="1.2" />
+                    <line x1="394" y1="96" x2="436" y2="96" stroke="#DFFF70" stroke-opacity="0.72" stroke-width="1.4" />
+                    <line x1="394" y1="136" x2="436" y2="96" stroke="#587A42" stroke-opacity="0.7" stroke-width="1.2" />
+                    <!-- Input/Hidden/Output Nodes -->
+                    <circle cx="348" cy="74" r="4" fill="#101B13" stroke="#A5A89F" stroke-width="1.4" />
+                    <circle cx="348" cy="112" r="4" fill="#101B13" stroke="#DFFF70" stroke-opacity="0.75" stroke-width="1.4" />
+                    <circle cx="394" cy="56" r="4.2" fill="#101B13" stroke="#587A42" stroke-width="1.5" />
+                    <circle cx="394" cy="96" r="4.8" fill="#101B13" stroke="#DFFF70" stroke-width="1.5" />
+                    <circle cx="394" cy="136" r="4.2" fill="#101B13" stroke="#587A42" stroke-width="1.5" />
+                    <circle cx="436" cy="96" r="5" fill="#101B13" stroke="#DFFF70" stroke-width="1.6" />
+                  </g>
+
+                  <!-- Right Circuit Bus -->
+                  <path d="M 338 228 H 378 L 402 204 H 446" stroke="url(#heroTechStroke)" stroke-width="1.4" />
+                  <circle cx="378" cy="228" r="3" fill="#030504" stroke="#DFFF70" stroke-width="1.3" />
+
+                  <!-- Lower-Left 3D Illuminated Open Academic Book -->
+                  <g class="hero-book-group" transform="translate(18, 336)">
+                    <!-- Cover base -->
+                    <path d="M 6 38 L 54 46 L 102 38 L 96 48 L 54 56 L 12 48 Z" fill="rgba(16, 27, 19, 0.85)" stroke="#587A42" stroke-width="1.2" />
+                    <!-- Left open page -->
+                    <path d="M 10 12 C 28 8, 42 12, 54 19 V 45 C 42 38, 28 35, 10 38 Z" fill="rgba(22, 36, 26, 0.78)" stroke="#6E9454" stroke-width="1.3" />
+                    <!-- Right open page -->
+                    <path d="M 98 12 C 80 8, 66 12, 54 19 V 45 C 66 38, 80 35, 98 38 Z" fill="rgba(16, 27, 19, 0.82)" stroke="#DFFF70" stroke-opacity="0.72" stroke-width="1.3" />
+                    <!-- Ruled lines on book pages -->
+                    <line x1="20" y1="20" x2="44" y2="23" stroke="#A5A89F" stroke-opacity="0.55" stroke-width="1" />
+                    <line x1="20" y1="26" x2="44" y2="29" stroke="#A5A89F" stroke-opacity="0.45" stroke-width="1" />
+                    <line x1="20" y1="32" x2="40" y2="34" stroke="#587A42" stroke-opacity="0.7" stroke-width="1" />
+                    <line x1="64" y1="23" x2="88" y2="20" stroke="#DFFF70" stroke-opacity="0.55" stroke-width="1" />
+                    <line x1="64" y1="29" x2="88" y2="26" stroke="#A5A89F" stroke-opacity="0.45" stroke-width="1" />
+                    <line x1="64" y1="34" x2="84" y2="32" stroke="#587A42" stroke-opacity="0.7" stroke-width="1" />
+                  </g>
+
+                  <!-- Lower-Right Data Analytics Chart & Research Metrics -->
+                  <g class="hero-chart-group" transform="translate(342, 326)">
+                    <rect x="0" y="0" width="100" height="68" rx="8" fill="rgba(16, 27, 19, 0.72)" stroke="#35472B" stroke-width="1.2" />
+                    <line x1="12" y1="54" x2="88" y2="54" stroke="#587A42" stroke-opacity="0.7" stroke-width="1.1" />
+                    <rect x="18" y="38" width="9" height="16" rx="2" fill="#35472B" />
+                    <rect x="33" y="30" width="9" height="24" rx="2" fill="#4D6E3B" />
+                    <rect x="48" y="34" width="9" height="20" rx="2" fill="#35472B" />
+                    <rect x="63" y="21" width="9" height="33" rx="2" fill="#587A42" />
+                    <rect x="78" y="14" width="9" height="40" rx="2" fill="#DFFF70" fill-opacity="0.78" />
+                    <path d="M 22 33 L 37 24 L 52 28 L 67 16 L 82 10" stroke="#DFFF70" stroke-width="1.4" stroke-opacity="0.85" />
+                  </g>
                 </svg>
 
-                <div class="hero-orbit hero-orbit--1"></div>
-                <div class="hero-orbit hero-orbit--2"></div>
-                <div class="hero-orbit hero-orbit--3"></div>
-
-                <div class="hero-sphere hero-sphere--lg"></div>
-                <div class="hero-sphere hero-sphere--md"></div>
-                <div class="hero-sphere hero-sphere--sm"></div>
-                <div class="hero-sphere hero-sphere--glass"></div>
-
-                <span class="hero-dot hero-dot--1"></span>
-                <span class="hero-dot hero-dot--2"></span>
-                <span class="hero-dot hero-dot--3"></span>
-                <span class="hero-dot hero-dot--4"></span>
+                <!-- Floating Mathematical & CS Equations (Outer Framing) -->
+                <span class="hero-formula hero-formula--1">f(x) = σ(Wx + b)</span>
+                <span class="hero-formula hero-formula--2">O(n log n)</span>
+                <span class="hero-formula hero-formula--3">∇L(θ) → min</span>
               </div>
 
               <div class="hero-portrait-wrap">
@@ -216,28 +277,24 @@
       <!-- 2. About & Education -->
       <section id="about" class="section">
         <div class="section-decor" data-parallax="10" aria-hidden="true">
-          <div class="decor-glass-circle decor-glass-circle--about"></div>
-          <div class="decor-sphere decor-sphere--about"></div>
-          <svg class="section-decor-svg" viewBox="0 0 1000 340" fill="none" preserveAspectRatio="none">
-            <path
-              d="M -20 260 C 260 120, 620 290, 1020 90"
-              stroke="#4D6E3B"
-              stroke-width="2"
-              stroke-opacity="0.72"
-            />
-            <path
-              d="M 80 300 C 380 180, 740 310, 1040 165"
-              stroke="#DFFF70"
-              stroke-width="1.2"
-              stroke-opacity="0.32"
-            />
-            <line x1="720" y1="45" x2="880" y2="115" stroke="#5A7A42" stroke-opacity="0.78" stroke-width="1.4" />
-            <line x1="880" y1="115" x2="810" y2="225" stroke="#A5A89F" stroke-opacity="0.45" stroke-width="1.2" />
-            <line x1="880" y1="115" x2="965" y2="65" stroke="#DFFF70" stroke-opacity="0.4" stroke-width="1.2" />
-            <circle cx="720" cy="45" r="4.5" fill="#DFFF70" fill-opacity="0.85" />
-            <circle cx="880" cy="115" r="6" fill="#5A7A42" />
-            <circle cx="810" cy="225" r="4" fill="#A5A89F" fill-opacity="0.7" />
-            <circle cx="965" cy="65" r="3.5" fill="#DFFF70" fill-opacity="0.7" />
+          <!-- Academic Research Documents & Knowledge Graph -->
+          <svg class="section-decor-svg section-decor-svg--about" viewBox="0 0 1000 340" fill="none" preserveAspectRatio="xMidYMid slice">
+            <!-- Stacked academic manuscript sheets on right margin -->
+            <g transform="translate(780, 34)">
+              <rect x="18" y="14" width="112" height="148" rx="10" fill="rgba(16, 27, 19, 0.45)" stroke="#35472B" stroke-width="1.3" />
+              <rect x="0" y="0" width="112" height="148" rx="10" fill="rgba(16, 27, 19, 0.72)" stroke="#587A42" stroke-width="1.4" />
+              <line x1="20" y1="28" x2="74" y2="28" stroke="#DFFF70" stroke-opacity="0.72" stroke-width="2" />
+              <line x1="20" y1="48" x2="92" y2="48" stroke="#587A42" stroke-opacity="0.8" stroke-width="1.3" />
+              <line x1="20" y1="64" x2="86" y2="64" stroke="#A5A89F" stroke-opacity="0.45" stroke-width="1.2" />
+              <line x1="20" y1="80" x2="90" y2="80" stroke="#A5A89F" stroke-opacity="0.4" stroke-width="1.2" />
+              <line x1="20" y1="96" x2="68" y2="96" stroke="#587A42" stroke-opacity="0.75" stroke-width="1.2" />
+              <!-- Small open diagram inside manuscript -->
+              <rect x="20" y="112" width="72" height="22" rx="4" fill="rgba(53, 71, 43, 0.25)" stroke="#35472B" stroke-width="1" />
+            </g>
+            <!-- Left abstract knowledge citation graph -->
+            <path d="M 30 270 L 145 215 L 265 255 L 420 195" stroke="#4D6E3B" stroke-opacity="0.62" stroke-width="1.4" stroke-dasharray="5 5" />
+            <circle cx="145" cy="215" r="4" fill="#101B13" stroke="#587A42" stroke-width="1.5" />
+            <circle cx="265" cy="255" r="4.5" fill="#101B13" stroke="#DFFF70" stroke-opacity="0.7" stroke-width="1.5" />
           </svg>
         </div>
 
@@ -249,27 +306,18 @@
 
           <div class="section-subblock reveal" id="education">
             <div class="section-decor" data-parallax="8" aria-hidden="true">
-              <div class="decor-sphere decor-sphere--edu"></div>
-              <svg class="section-decor-svg" viewBox="0 0 1000 300" fill="none" preserveAspectRatio="none">
-                <path
-                  d="M -20 225 Q 480 110 1020 215"
-                  stroke="#587A42"
-                  stroke-width="1.6"
-                  stroke-opacity="0.65"
-                />
-                <polygon
-                  points="915,28 960,55 960,108 915,135 870,108 870,55"
-                  stroke="#587A42"
-                  stroke-width="1.5"
-                  stroke-opacity="0.75"
-                  fill="rgba(53, 71, 43, 0.22)"
-                />
-                <polygon
-                  points="915,28 960,55 915,82 870,55"
-                  stroke="#DFFF70"
-                  stroke-width="1.1"
-                  stroke-opacity="0.45"
-                />
+              <!-- Geometric Academic Construction + Graduation Cap Emblem -->
+              <svg class="section-decor-svg section-decor-svg--edu" viewBox="0 0 1000 300" fill="none" preserveAspectRatio="xMidYMid slice">
+                <!-- Geometric triangle + inscribed circle theorem construction -->
+                <g transform="translate(805, 32)">
+                  <polygon points="85,10 160,136 10,136" fill="rgba(16, 27, 19, 0.38)" stroke="#587A42" stroke-width="1.4" stroke-opacity="0.78" />
+                  <circle cx="85" cy="94" r="42" stroke="#DFFF70" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <line x1="85" y1="10" x2="85" y2="136" stroke="#35472B" stroke-width="1.1" />
+                  <!-- Small Mortarboard Crest at apex -->
+                  <polygon points="85,-2 110,8 85,18 60,8" fill="#101B13" stroke="#DFFF70" stroke-opacity="0.78" stroke-width="1.2" />
+                </g>
+                <!-- Protractor arc & engineering tick marks -->
+                <path d="M 40 245 C 280 155, 620 265, 960 190" stroke="#4D6E3B" stroke-opacity="0.52" stroke-width="1.3" />
               </svg>
             </div>
             <h2 class="section-label" id="education-heading">Education</h2>
@@ -282,9 +330,29 @@
       <section id="skills" class="section">
         <div class="section-decor" data-parallax="12" aria-hidden="true">
           <div class="decor-grid-patch decor-grid-patch--skills"></div>
-          <div class="decor-diamond decor-diamond--skills"></div>
-          <div class="decor-diamond decor-diamond--skills-sm"></div>
-          <div class="decor-sphere decor-sphere--skills"></div>
+          <!-- Floating Code Editor Outline & AI Neural Wireframe -->
+          <svg class="section-decor-svg section-decor-svg--skills" viewBox="0 0 1000 320" fill="none" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(730, 36)">
+              <rect x="0" y="0" width="218" height="142" rx="12" fill="rgba(16, 27, 19, 0.72)" stroke="#587A42" stroke-width="1.4" />
+              <line x1="0" y1="30" x2="218" y2="30" stroke="#35472B" stroke-width="1.2" />
+              <circle cx="18" cy="15" r="3.5" fill="#DFFF70" fill-opacity="0.72" />
+              <circle cx="31" cy="15" r="3.5" fill="#587A42" />
+              <circle cx="44" cy="15" r="3.5" fill="#35472B" />
+              <!-- Syntax code bar outlines -->
+              <rect x="18" y="48" width="76" height="6" rx="3" fill="#DFFF70" fill-opacity="0.55" />
+              <rect x="102" y="48" width="52" height="6" rx="3" fill="#587A42" fill-opacity="0.75" />
+              <rect x="30" y="66" width="124" height="6" rx="3" fill="#A5A89F" fill-opacity="0.35" />
+              <rect x="30" y="84" width="96" height="6" rx="3" fill="#587A42" fill-opacity="0.65" />
+              <rect x="30" y="102" width="144" height="6" rx="3" fill="#35472B" fill-opacity="0.8" />
+              <rect x="18" y="120" width="64" height="6" rx="3" fill="#DFFF70" fill-opacity="0.45" />
+            </g>
+            <!-- Circuit connections on left -->
+            <path d="M 20 82 H 165 L 210 128 H 320" stroke="#587A42" stroke-opacity="0.62" stroke-width="1.4" />
+            <circle cx="165" cy="82" r="4" fill="#030504" stroke="#DFFF70" stroke-width="1.4" />
+            <circle cx="320" cy="128" r="4" fill="#030504" stroke="#587A42" stroke-width="1.4" />
+          </svg>
+          <span class="decor-code-symbol decor-code-symbol--1">{ }</span>
+          <span class="decor-code-symbol decor-code-symbol--2">&lt;/&gt;</span>
         </div>
         <div class="container reveal">
           <h2 class="section-label" id="skills-heading">Skills</h2>
@@ -296,9 +364,23 @@
       <section id="projects" class="section">
         <div class="section-decor" data-parallax="12" aria-hidden="true">
           <div class="decor-projects-glow"></div>
-          <div class="decor-orbit-ring decor-orbit-ring--projects"></div>
-          <div class="decor-orbit-ring decor-orbit-ring--projects-inner"></div>
-          <div class="decor-sphere decor-sphere--projects"></div>
+          <!-- Minimal Database Stack + Algorithm Pipeline Blueprint -->
+          <svg class="section-decor-svg section-decor-svg--projects" viewBox="0 0 1100 420" fill="none" preserveAspectRatio="xMidYMid slice">
+            <!-- Database cylinder stack (top-right behind projects) -->
+            <g transform="translate(880, 26)">
+              <ellipse cx="64" cy="20" rx="52" ry="14" fill="rgba(16, 27, 19, 0.72)" stroke="#DFFF70" stroke-opacity="0.65" stroke-width="1.3" />
+              <path d="M 12 20 V 52 C 12 60, 116 60, 116 52 V 20" fill="rgba(16, 27, 19, 0.55)" stroke="#587A42" stroke-width="1.3" />
+              <path d="M 12 52 V 84 C 12 92, 116 92, 116 84 V 52" fill="rgba(16, 27, 19, 0.5)" stroke="#587A42" stroke-width="1.3" />
+              <path d="M 12 84 V 116 C 12 124, 116 124, 116 116 V 84" fill="rgba(16, 27, 19, 0.45)" stroke="#35472B" stroke-width="1.3" />
+            </g>
+            <!-- Algorithm Flowchart Nodes & Perspective Bus -->
+            <rect x="44" y="54" width="66" height="32" rx="6" fill="rgba(16, 27, 19, 0.55)" stroke="#4D6E3B" stroke-width="1.2" />
+            <rect x="156" y="54" width="66" height="32" rx="6" fill="rgba(16, 27, 19, 0.65)" stroke="#DFFF70" stroke-opacity="0.55" stroke-width="1.2" />
+            <polygon points="300,44 338,70 300,96 262,70" fill="rgba(16, 27, 19, 0.65)" stroke="#587A42" stroke-width="1.2" />
+            <line x1="110" y1="70" x2="156" y2="70" stroke="#587A42" stroke-width="1.3" />
+            <line x1="222" y1="70" x2="262" y2="70" stroke="#DFFF70" stroke-opacity="0.65" stroke-width="1.3" />
+            <path d="M 0 365 H 410 L 460 320 H 1100" stroke="#35472B" stroke-opacity="0.65" stroke-width="1.3" />
+          </svg>
         </div>
         <div class="container reveal">
           <h2 class="section-label" id="projects-heading">Projects</h2>
@@ -310,22 +392,22 @@
       <section id="contact" class="section contact-section">
         <div class="section-decor" data-parallax="10" aria-hidden="true">
           <div class="decor-contact-glow"></div>
-          <div class="decor-contact-ring decor-contact-ring--outer"></div>
-          <div class="decor-contact-ring decor-contact-ring--inner"></div>
-          <div class="decor-sphere decor-sphere--contact"></div>
-          <svg class="section-decor-svg" viewBox="0 0 1000 260" fill="none" preserveAspectRatio="none">
+          <!-- Network Signal Wave & Research Connectivity Curves -->
+          <svg class="section-decor-svg section-decor-svg--contact" viewBox="0 0 1000 260" fill="none" preserveAspectRatio="none">
             <path
-              d="M 0 190 C 280 95, 660 245, 1000 120"
+              d="M -20 185 H 240 L 295 130 H 560 L 620 185 H 1020"
               stroke="#587A42"
-              stroke-width="1.8"
-              stroke-opacity="0.72"
+              stroke-width="1.6"
+              stroke-opacity="0.68"
             />
             <path
-              d="M 100 230 C 420 155, 740 250, 1000 170"
+              d="M 40 220 C 310 140, 650 240, 980 155"
               stroke="#DFFF70"
               stroke-width="1.2"
-              stroke-opacity="0.38"
+              stroke-opacity="0.42"
             />
+            <circle cx="295" cy="130" r="4" fill="#030504" stroke="#DFFF70" stroke-width="1.4" />
+            <circle cx="620" cy="185" r="4" fill="#030504" stroke="#587A42" stroke-width="1.4" />
           </svg>
         </div>
         <div class="container reveal">

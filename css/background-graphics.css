@@ -1,799 +1,421 @@
 /* ==========================================================================
-   PROMINENT 3D-INSPIRED CSS + SVG BACKGROUND GRAPHICS
-   Palette: #030504, #101B13, #35472B, #DFFF70, #F5F5F2, #A5A89F.
+   BACKGROUND-GRAPHICS.CSS
+   Pure CSS + SVG Education, Technology & Research Backdrop
+   Zero space/planet/star/zodiac spheres — Academic + AI + Systems Engineering
+   Palette: #030504 | #101B13 | #35472B | #DFFF70 | #F5F5F2 | #A5A89F
    ========================================================================== */
 
-/* ==========================================================================
-   KEYFRAMES
-   ========================================================================== */
-@keyframes bgFloatSlow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(0, -18px, 0) scale(1.04);
-  }
+/* 1. GLOBAL AMBIENT CANVAS & PCB CIRCUIT LAYER
+   -------------------------------------------------------------------------- */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #030504;
 }
 
-@keyframes bgFloatReverse {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(-12px, 14px, 0) rotate(10deg);
-  }
-}
-
-@keyframes orbitSpinCW {
-  from {
-    transform: rotateX(70deg) rotateZ(-14deg) rotate(0deg);
-  }
-  to {
-    transform: rotateX(70deg) rotateZ(-14deg) rotate(360deg);
-  }
-}
-
-@keyframes orbitSpinCCW {
-  from {
-    transform: rotateX(66deg) rotateZ(18deg) rotate(360deg);
-  }
-  to {
-    transform: rotateX(66deg) rotateZ(18deg) rotate(0deg);
-  }
-}
-
-@keyframes orbitTilted {
-  from {
-    transform: rotateX(74deg) rotateZ(4deg) rotate(0deg);
-  }
-  to {
-    transform: rotateX(74deg) rotateZ(4deg) rotate(360deg);
-  }
-}
-
-@keyframes particleDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translate3d(8px, -20px, 0) scale(1.2);
-    opacity: 0.95;
-  }
-}
-
-@keyframes glowPulse {
-  0%,
-  100% {
-    opacity: 0.78;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes diamondFloat {
-  0%,
-  100% {
-    transform: rotate(45deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: rotate(52deg) translate3d(0, -14px, 0);
-  }
-}
-
-/* ==========================================================================
-   1. GLOBAL ILLUMINATED FOREST-GREEN ATMOSPHERE
-   ========================================================================== */
+/* Soft Forest-Green Radial Illumination Blobs */
 .bg-orb-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(88px);
   pointer-events: none;
-  animation: glowPulse 13s ease-in-out infinite;
+  filter: blur(80px);
+  will-change: transform, opacity;
 }
 
 .bg-orb-glow--hero {
-  width: clamp(28rem, 52vw, 48rem);
-  height: clamp(28rem, 52vw, 48rem);
   top: -10%;
-  right: -6%;
+  right: -4%;
+  width: clamp(28rem, 48vw, 48rem);
+  height: clamp(28rem, 48vw, 48rem);
   background: radial-gradient(
-    circle,
-    rgba(64, 108, 52, 0.74) 0%,
-    rgba(53, 71, 43, 0.45) 42%,
-    rgba(16, 27, 19, 0.25) 64%,
-    rgba(3, 5, 4, 0) 80%
+    circle at 50% 50%,
+    rgba(53, 71, 43, 0.56) 0%,
+    rgba(16, 27, 19, 0.36) 46%,
+    rgba(3, 5, 4, 0) 76%
   );
+  animation: driftGlowA 20s ease-in-out infinite alternate;
 }
 
 .bg-orb-glow--mid {
-  width: clamp(24rem, 44vw, 42rem);
-  height: clamp(24rem, 44vw, 42rem);
-  top: 34%;
-  left: -12%;
+  top: 42%;
+  left: -10%;
+  width: clamp(24rem, 42vw, 40rem);
+  height: clamp(24rem, 42vw, 40rem);
   background: radial-gradient(
-    circle,
-    rgba(53, 71, 43, 0.68) 0%,
-    rgba(32, 62, 34, 0.36) 46%,
-    rgba(16, 27, 19, 0.2) 66%,
-    rgba(3, 5, 4, 0) 80%
+    circle at 50% 50%,
+    rgba(53, 71, 43, 0.42) 0%,
+    rgba(16, 27, 19, 0.28) 50%,
+    rgba(3, 5, 4, 0) 78%
   );
-  animation-delay: -5s;
+  animation: driftGlowB 24s ease-in-out infinite alternate;
 }
 
 .bg-orb-glow--bottom {
-  width: clamp(22rem, 42vw, 38rem);
-  height: clamp(22rem, 42vw, 38rem);
-  bottom: -10%;
-  right: 2%;
+  bottom: -14%;
+  right: 8%;
+  width: clamp(26rem, 44vw, 44rem);
+  height: clamp(26rem, 44vw, 44rem);
   background: radial-gradient(
-    circle,
-    rgba(53, 71, 43, 0.64) 0%,
-    rgba(28, 54, 30, 0.34) 48%,
+    circle at 50% 50%,
+    rgba(53, 71, 43, 0.46) 0%,
+    rgba(16, 27, 19, 0.3) 48%,
     rgba(3, 5, 4, 0) 78%
   );
-  animation-delay: -9s;
+  animation: driftGlowA 22s ease-in-out infinite alternate-reverse;
 }
 
+/* Precision Technical Blueprint Grid */
 .bg-grid-pattern {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(
-      rgba(86, 118, 66, 0.28) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(86, 118, 66, 0.28) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 90% 82% at 50% 40%,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.4) 58%,
-    transparent 94%
-  );
-  mask-image: radial-gradient(
-    ellipse 90% 82% at 50% 40%,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.4) 58%,
-    transparent 94%
-  );
-  opacity: 0.68;
-  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(53, 71, 43, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 71, 43, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 42%, #000 32%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 42%, #000 32%, transparent 94%);
+  opacity: 0.72;
 }
 
-.bg-global-curves {
+/* Global Orthogonal PCB Circuit SVG */
+.bg-global-circuits {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.78;
-  pointer-events: none;
+  opacity: 0.62;
 }
 
-.bg-particles {
+/* Academic & Code Backdrop Markers */
+.bg-tech-tokens {
   position: absolute;
   inset: 0;
-  pointer-events: none;
 }
 
-.bg-particle {
+.bg-token {
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: particleDrift 8.5s ease-in-out infinite;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(223, 255, 112, 0.42);
+  padding: 0.24rem 0.56rem;
+  border-radius: 6px;
+  border: 1px solid rgba(53, 71, 43, 0.45);
+  background: rgba(16, 27, 19, 0.48);
+  backdrop-filter: blur(4px);
 }
 
-.bg-particle--1 {
-  width: 6px;
-  height: 6px;
-  top: 14%;
-  left: 7%;
-  background: #dfff70;
-  box-shadow: 0 0 14px rgba(223, 255, 112, 0.8);
-}
+.bg-token--1 { top: 14%; left: 5%; animation: gentleFloat 9s ease-in-out infinite; }
+.bg-token--2 { top: 28%; right: 6%; animation: gentleFloat 11s ease-in-out infinite 1.2s; }
+.bg-token--3 { top: 48%; left: 7%; animation: gentleFloat 10s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.52); }
+.bg-token--4 { top: 64%; right: 8%; animation: gentleFloat 12s ease-in-out infinite 0.7s; }
+.bg-token--5 { top: 79%; left: 10%; animation: gentleFloat 8.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.46); }
+.bg-token--6 { top: 88%; right: 12%; animation: gentleFloat 10.5s ease-in-out infinite 2.8s; }
 
-.bg-particle--2 {
-  width: 10px;
-  height: 10px;
-  top: 25%;
-  right: 9%;
-  background: rgba(94, 132, 70, 0.9);
-  box-shadow: 0 0 16px rgba(94, 132, 70, 0.75);
-  animation-delay: -2s;
-}
 
-.bg-particle--3 {
-  width: 5px;
-  height: 5px;
-  top: 41%;
-  left: 14%;
-  background: rgba(245, 245, 242, 0.75);
-  box-shadow: 0 0 10px rgba(223, 255, 112, 0.45);
-  animation-delay: -4s;
-}
-
-.bg-particle--4 {
-  width: 7px;
-  height: 7px;
-  top: 56%;
-  right: 12%;
-  background: rgba(223, 255, 112, 0.78);
-  box-shadow: 0 0 14px rgba(223, 255, 112, 0.7);
-  animation-delay: -6s;
-}
-
-.bg-particle--5 {
-  width: 9px;
-  height: 9px;
-  top: 72%;
-  left: 10%;
-  background: rgba(88, 122, 66, 0.9);
-  box-shadow: 0 0 16px rgba(88, 122, 66, 0.7);
-  animation-delay: -3s;
-}
-
-.bg-particle--6 {
-  width: 5px;
-  height: 5px;
-  top: 84%;
-  right: 16%;
-  background: rgba(223, 255, 112, 0.7);
-  box-shadow: 0 0 12px rgba(223, 255, 112, 0.65);
-  animation-delay: -7s;
-}
-
-.bg-particle--7 {
-  width: 8px;
-  height: 8px;
-  top: 33%;
-  left: 48%;
-  background: rgba(74, 108, 56, 0.75);
-  filter: blur(1px);
-  animation-delay: -1.5s;
-}
-
-.bg-particle--8 {
-  width: 6px;
-  height: 6px;
-  top: 66%;
-  left: 52%;
-  background: rgba(223, 255, 112, 0.55);
-  filter: blur(1px);
-  animation-delay: -5.5s;
-}
-
-/* ==========================================================================
-   2. HERO SECTION — PROMINENT ILLUMINATED 3D ORBITALS & METALLIC SPHERES
-   ========================================================================== */
+/* 2. HERO EDUCATION + AI + RESEARCH STAGE GRAPHICS
+   -------------------------------------------------------------------------- */
 .hero-graphics-layer {
   position: absolute;
-  inset: -16%;
-  z-index: 0;
+  inset: -6% -8% -4% -8%;
+  z-index: 1;
   pointer-events: none;
   transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-svg-arcs {
+.hero-edu-tech-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.95;
-  filter: drop-shadow(0 0 10px rgba(88, 122, 66, 0.45));
-  pointer-events: none;
+  opacity: 0.94;
 }
 
-/* Illuminated Metallic 3D Orbital Rings */
-.hero-orbit {
+.hero-gradcap-group {
+  animation: gentleFloat 7.5s ease-in-out infinite;
+  transform-origin: 70px 24px;
+}
+
+.hero-neural-group {
+  animation: pulseSoft 5.5s ease-in-out infinite;
+}
+
+.hero-book-group {
+  animation: gentleFloat 8.5s ease-in-out infinite 1s;
+}
+
+.hero-chart-group {
+  animation: gentleFloat 9s ease-in-out infinite 0.6s;
+}
+
+/* Floating Math & Computer Science Formulas Around Hero Outer Framing */
+.hero-formula {
   position: absolute;
-  left: 50%;
-  border-radius: 50%;
-  pointer-events: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(245, 245, 242, 0.78);
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 122, 66, 0.55);
+  background: rgba(16, 27, 19, 0.74);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
 }
 
-.hero-orbit--1 {
-  width: 112%;
-  aspect-ratio: 1;
-  top: 15%;
-  margin-left: -56%;
-  border: 2px solid rgba(114, 148, 86, 0.78);
-  box-shadow: 0 0 28px rgba(53, 71, 43, 0.7),
-    inset 0 0 22px rgba(223, 255, 112, 0.16);
-  animation: orbitSpinCW 34s linear infinite;
-}
-
-.hero-orbit--1::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #dfff70;
-  box-shadow: 0 0 18px #dfff70, 0 0 32px rgba(223, 255, 112, 0.65);
-}
-
-.hero-orbit--2 {
-  width: 92%;
-  aspect-ratio: 1;
+.hero-formula--1 {
   top: 23%;
-  margin-left: -46%;
-  border: 1.8px dashed rgba(223, 255, 112, 0.48);
-  box-shadow: 0 0 20px rgba(223, 255, 112, 0.18);
-  animation: orbitSpinCCW 26s linear infinite;
+  left: -4%;
+  border-color: rgba(223, 255, 112, 0.42);
+  color: rgba(223, 255, 112, 0.88);
+  animation: gentleFloat 7.2s ease-in-out infinite 0.4s;
 }
 
-.hero-orbit--2::before {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  right: 26%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f5f5f2;
-  box-shadow: 0 0 12px rgba(223, 255, 112, 0.75);
+.hero-formula--2 {
+  top: 49%;
+  right: -4%;
+  animation: gentleFloat 8.2s ease-in-out infinite 1.4s;
 }
 
-.hero-orbit--3 {
-  width: 76%;
-  aspect-ratio: 1;
-  top: 32%;
-  margin-left: -38%;
-  border: 1.5px solid rgba(138, 168, 108, 0.52);
-  box-shadow: 0 0 16px rgba(53, 71, 43, 0.45);
-  animation: orbitTilted 42s linear infinite;
+.hero-formula--3 {
+  bottom: 13%;
+  left: 2%;
+  color: rgba(165, 168, 159, 0.85);
+  animation: gentleFloat 9.4s ease-in-out infinite 2s;
 }
 
-/* Prominent Metallic Olive & Frosted Glass Spheres (Face Clear) */
-.hero-sphere {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
 
-.hero-sphere--lg {
-  width: 7.25rem;
-  height: 7.25rem;
-  bottom: 18%;
-  left: -8%;
-  background: radial-gradient(
-    circle at 30% 26%,
-    #dfff70 0%,
-    #789a56 18%,
-    #35472b 50%,
-    #101b13 84%,
-    #030504 100%
-  );
-  border: 1px solid rgba(223, 255, 112, 0.36);
-  box-shadow: inset -12px -14px 28px rgba(3, 5, 4, 0.85),
-    0 0 36px rgba(72, 112, 52, 0.55), 0 20px 44px rgba(0, 0, 0, 0.72);
-  animation: bgFloatSlow 8.5s ease-in-out infinite;
-}
-
-.hero-sphere--md {
-  width: 5rem;
-  height: 5rem;
-  top: 42%;
-  right: -6%;
-  background: radial-gradient(
-    circle at 30% 28%,
-    #f5f5f2 0%,
-    #88ab66 20%,
-    #35472b 54%,
-    #101b13 88%,
-    #030504 100%
-  );
-  border: 1px solid rgba(223, 255, 112, 0.32);
-  box-shadow: inset -8px -10px 20px rgba(3, 5, 4, 0.85),
-    0 0 28px rgba(84, 126, 62, 0.5), 0 16px 32px rgba(0, 0, 0, 0.65);
-  animation: bgFloatReverse 10s ease-in-out infinite;
-}
-
-.hero-sphere--sm {
-  width: 2.35rem;
-  height: 2.35rem;
-  top: 12%;
-  right: 3%;
-  background: radial-gradient(
-    circle at 32% 28%,
-    #dfff70 0%,
-    #6c8f4c 35%,
-    #35472b 72%,
-    #101b13 100%
-  );
-  border: 1px solid rgba(223, 255, 112, 0.45);
-  box-shadow: 0 0 20px rgba(223, 255, 112, 0.32);
-  animation: bgFloatSlow 7s ease-in-out infinite reverse;
-}
-
-.hero-sphere--glass {
-  width: 3.35rem;
-  height: 3.35rem;
-  top: 14%;
-  left: -2%;
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(245, 245, 242, 0.3) 0%,
-    rgba(96, 134, 72, 0.48) 46%,
-    rgba(16, 27, 19, 0.72) 100%
-  );
-  border: 1.2px solid rgba(223, 255, 112, 0.4);
-  box-shadow: 0 0 22px rgba(53, 71, 43, 0.52);
-  animation: bgFloatReverse 9.5s ease-in-out infinite;
-}
-
-/* Illuminated Hero Micro-Particles */
-.hero-dot {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  animation: particleDrift 7.5s ease-in-out infinite;
-}
-
-.hero-dot--1 {
-  width: 7px;
-  height: 7px;
-  top: 30%;
-  left: 6%;
-  background: #dfff70;
-  box-shadow: 0 0 14px #dfff70;
-}
-
-.hero-dot--2 {
-  width: 6px;
-  height: 6px;
-  bottom: 30%;
-  right: 5%;
-  background: #dfff70;
-  box-shadow: 0 0 12px rgba(223, 255, 112, 0.85);
-  animation-delay: -3.2s;
-}
-
-.hero-dot--3 {
-  width: 10px;
-  height: 10px;
-  bottom: 14%;
-  right: 14%;
-  background: rgba(114, 152, 86, 0.9);
-  box-shadow: 0 0 18px rgba(88, 122, 66, 0.8);
-  animation-delay: -5s;
-}
-
-.hero-dot--4 {
-  width: 5px;
-  height: 5px;
-  top: 22%;
-  right: 16%;
-  background: #f5f5f2;
-  box-shadow: 0 0 10px rgba(223, 255, 112, 0.7);
-  animation-delay: -1.8s;
-}
-
-/* ==========================================================================
-   3. DISTINCTIVE PROMINENT SECTION GRAPHICS
-   ========================================================================== */
-.section {
-  overflow: hidden;
-}
-
+/* 3. SECTION-SPECIFIC ACADEMIC & ENGINEERING DECOR
+   -------------------------------------------------------------------------- */
 .section-decor {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section > .container,
+.section-subblock > .section-label,
+.section-subblock > .education-grid {
+  position: relative;
+  z-index: 2;
 }
 
 .section-decor-svg {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  inset: 0;
-  opacity: 0.92;
-  filter: drop-shadow(0 0 8px rgba(53, 71, 43, 0.45));
 }
 
-/* Shared Luminous Section Spheres */
-.decor-sphere {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  border: 1px solid rgba(223, 255, 112, 0.28);
+.section-decor-svg--about {
+  opacity: 0.78;
 }
 
-/* ABOUT: Large Glass Circle + Illuminated Metallic Sphere + Curves */
-.decor-glass-circle--about {
-  position: absolute;
-  width: 15rem;
-  height: 15rem;
-  top: -3rem;
-  right: -4.5rem;
-  border-radius: 50%;
-  border: 1.5px solid rgba(102, 138, 76, 0.52);
-  background: radial-gradient(
-    circle at 30% 30%,
-    rgba(96, 134, 72, 0.36) 0%,
-    rgba(53, 71, 43, 0.22) 52%,
-    rgba(16, 27, 19, 0.12) 100%
-  );
-  box-shadow: 0 0 42px rgba(53, 71, 43, 0.42);
-  animation: bgFloatSlow 12s ease-in-out infinite;
+.section-decor-svg--edu {
+  opacity: 0.8;
 }
 
-.decor-sphere--about {
-  width: 4.25rem;
-  height: 4.25rem;
-  bottom: 1.5rem;
-  left: -1.2rem;
-  background: radial-gradient(
-    circle at 30% 26%,
-    #dfff70 0%,
-    #6c8f4c 28%,
-    #35472b 62%,
-    #101b13 100%
-  );
-  box-shadow: 0 0 28px rgba(72, 110, 52, 0.55);
-  animation: bgFloatReverse 10s ease-in-out infinite;
+.section-decor-svg--skills {
+  opacity: 0.82;
 }
 
-/* EDUCATION: Metallic Prism Sphere + Wireframe Polygon */
-.decor-sphere--edu {
-  width: 3.4rem;
-  height: 3.4rem;
-  top: 1rem;
-  right: 12%;
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(223, 255, 112, 0.55) 0%,
-    rgba(53, 71, 43, 0.78) 54%,
-    #101b13 100%
-  );
-  box-shadow: 0 0 24px rgba(72, 110, 52, 0.45);
-  animation: bgFloatSlow 11s ease-in-out infinite;
+.section-decor-svg--projects {
+  opacity: 0.72;
 }
 
-/* SKILLS: Illuminated Geometric Grid + Rotated Glass Diamonds */
-.decor-grid-patch {
-  position: absolute;
-  width: 24rem;
-  height: 15rem;
-  background-image: linear-gradient(
-      rgba(102, 138, 76, 0.44) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(102, 138, 76, 0.44) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 0%,
-    rgba(0, 0, 0, 0.5) 55%,
-    transparent 82%
-  );
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    #000 0%,
-    rgba(0, 0, 0, 0.5) 55%,
-    transparent 82%
-  );
-  opacity: 0.76;
+.section-decor-svg--contact {
+  opacity: 0.78;
 }
 
+/* Skills Blueprint Grid Patch & Programming Symbols */
 .decor-grid-patch--skills {
-  top: 0;
-  right: -3rem;
-  transform: perspective(600px) rotateX(24deg) rotateZ(-6deg);
-}
-
-.decor-diamond {
   position: absolute;
-  border-radius: 0.65rem;
-  transform: rotate(45deg);
-  animation: diamondFloat 10s ease-in-out infinite;
+  top: 8%;
+  left: 4%;
+  width: 22rem;
+  height: 14rem;
+  background-image:
+    linear-gradient(to right, rgba(90, 122, 66, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 122, 66, 0.22) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 78%);
+  opacity: 0.85;
 }
 
-.decor-diamond--skills {
-  width: 5.25rem;
-  height: 5.25rem;
-  bottom: 1.5rem;
-  right: 3%;
-  border: 1.5px solid rgba(223, 255, 112, 0.45);
-  background: linear-gradient(
-    135deg,
-    rgba(96, 134, 72, 0.35) 0%,
-    rgba(16, 27, 19, 0.55) 100%
-  );
-  box-shadow: 0 0 28px rgba(72, 110, 52, 0.45);
+.decor-code-symbol {
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: rgba(223, 255, 112, 0.24);
+  letter-spacing: -0.03em;
+  user-select: none;
 }
 
-.decor-diamond--skills-sm {
-  width: 2.75rem;
-  height: 2.75rem;
-  top: 2rem;
-  left: 2%;
-  border: 1.2px solid rgba(114, 152, 86, 0.5);
-  background: rgba(53, 71, 43, 0.25);
-  animation-delay: -4s;
+.decor-code-symbol--1 {
+  bottom: 14%;
+  left: 6%;
+  font-size: 1.5rem;
+  animation: gentleFloat 8s ease-in-out infinite;
 }
 
-.decor-sphere--skills {
-  width: 2.5rem;
-  height: 2.5rem;
-  top: 48%;
-  right: 11%;
-  background: radial-gradient(
-    circle at 30% 30%,
-    #dfff70 0%,
-    #587a42 40%,
-    #101b13 100%
-  );
-  box-shadow: 0 0 22px rgba(223, 255, 112, 0.32);
-  animation: bgFloatSlow 9s ease-in-out infinite;
+.decor-code-symbol--2 {
+  top: 18%;
+  left: 36%;
+  font-size: 1.2rem;
+  color: rgba(90, 122, 66, 0.48);
+  animation: gentleFloat 9.5s ease-in-out infinite 1.6s;
 }
 
-/* PROJECTS: Visible Orbital Rings & Ambient Forest Spotlight */
+/* Projects Soft Ambient Forest Lighting */
 .decor-projects-glow {
   position: absolute;
-  width: 34rem;
-  height: 18rem;
-  top: 50%;
+  top: 18%;
   left: 50%;
-  margin-top: -9rem;
-  margin-left: -17rem;
+  transform: translateX(-50%);
+  width: 50rem;
+  height: 22rem;
   border-radius: 50%;
   background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(53, 71, 43, 0.52) 0%,
-    rgba(24, 56, 31, 0.3) 48%,
-    transparent 76%
+    ellipse at center,
+    rgba(53, 71, 43, 0.42) 0%,
+    rgba(16, 27, 19, 0.24) 48%,
+    transparent 78%
+  );
+  filter: blur(60px);
+}
+
+/* Contact Soft Radial Illumination */
+.decor-contact-glow {
+  position: absolute;
+  bottom: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38rem;
+  height: 20rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(53, 71, 43, 0.48) 0%,
+    rgba(16, 27, 19, 0.24) 54%,
+    transparent 80%
   );
   filter: blur(55px);
 }
 
-.decor-orbit-ring {
-  position: absolute;
-  border-radius: 50%;
-  animation: bgFloatSlow 12s ease-in-out infinite;
+
+/* 4. ANIMATION KEYFRAMES
+   -------------------------------------------------------------------------- */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
 }
 
-.decor-orbit-ring--projects {
-  width: 21rem;
-  height: 21rem;
-  bottom: -5rem;
-  left: -5.5rem;
-  border: 1.8px solid rgba(114, 148, 86, 0.52);
-  box-shadow: 0 0 32px rgba(53, 71, 43, 0.48),
-    inset 0 0 24px rgba(53, 71, 43, 0.25);
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
-.decor-orbit-ring--projects-inner {
-  width: 13.5rem;
-  height: 13.5rem;
-  top: -1rem;
-  right: -3.5rem;
-  border: 1.5px dashed rgba(223, 255, 112, 0.38);
-  box-shadow: 0 0 24px rgba(223, 255, 112, 0.14);
-  animation-delay: -4s;
+@keyframes driftGlowA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+    opacity: 1;
+  }
 }
 
-.decor-sphere--projects {
-  width: 4.75rem;
-  height: 4.75rem;
-  bottom: 2rem;
-  right: -1.2rem;
-  background: radial-gradient(
-    circle at 30% 26%,
-    #dfff70 0%,
-    #749654 22%,
-    #35472b 58%,
-    #101b13 100%
-  );
-  box-shadow: 0 0 32px rgba(84, 126, 62, 0.55);
-  animation: bgFloatReverse 10.5s ease-in-out infinite;
+@keyframes driftGlowB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(-20px, 22px, 0) scale(1.05);
+    opacity: 0.96;
+  }
 }
 
-/* CONTACT: Attractive Glowing Circular Forms & Wave Glow */
-.decor-contact-glow {
-  position: absolute;
-  width: 34rem;
-  height: 18rem;
-  right: -5rem;
-  bottom: -4rem;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(64, 108, 52, 0.62) 0%,
-    rgba(53, 71, 43, 0.3) 48%,
-    transparent 76%
-  );
-  filter: blur(48px);
-}
 
-.decor-contact-ring {
-  position: absolute;
-  border-radius: 50%;
-  animation: glowPulse 11s ease-in-out infinite;
-}
-
-.decor-contact-ring--outer {
-  width: 17rem;
-  height: 17rem;
-  right: 4%;
-  bottom: -5rem;
-  border: 1.5px solid rgba(114, 148, 86, 0.48);
-  box-shadow: 0 0 28px rgba(53, 71, 43, 0.45);
-}
-
-.decor-contact-ring--inner {
-  width: 11rem;
-  height: 11rem;
-  right: 8.5%;
-  bottom: -2rem;
-  border: 1.5px dashed rgba(223, 255, 112, 0.35);
-  animation-delay: -3s;
-}
-
-.decor-sphere--contact {
-  width: 3.6rem;
-  height: 3.6rem;
-  top: 1.5rem;
-  right: 7%;
-  background: radial-gradient(
-    circle at 30% 28%,
-    #dfff70 0%,
-    #6c8f4c 30%,
-    #35472b 65%,
-    #101b13 100%
-  );
-  box-shadow: 0 0 26px rgba(223, 255, 112, 0.3);
-  animation: bgFloatSlow 9s ease-in-out infinite;
-}
-
-/* ==========================================================================
-   RESPONSIVE & REDUCED MOTION SAFEGUARDS
-   ========================================================================== */
-@media (max-width: 767px) {
-  .bg-grid-pattern {
-    background-size: 40px 40px;
-    opacity: 0.48;
+/* 5. RESPONSIVE & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .bg-tech-tokens {
+    display: none;
   }
 
-  .hero-sphere--lg {
-    width: 4.5rem;
-    height: 4.5rem;
-    left: -2%;
+  .hero-graphics-layer {
+    inset: -2% -4% 0 -4%;
   }
 
-  .hero-sphere--md {
-    width: 3.2rem;
-    height: 3.2rem;
-    right: -1%;
+  .hero-formula--1 {
+    left: 2%;
+    top: 16%;
   }
 
-  .decor-glass-circle--about,
-  .decor-orbit-ring--projects,
-  .decor-grid-patch--skills,
-  .decor-contact-ring--outer {
-    opacity: 0.65;
+  .hero-formula--2 {
+    right: 2%;
+    top: 44%;
+  }
+
+  .hero-formula--3 {
+    left: 4%;
+    bottom: 10%;
+  }
+
+  .section-decor-svg--about,
+  .section-decor-svg--edu,
+  .section-decor-svg--skills,
+  .section-decor-svg--projects {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-formula {
+    font-size: 0.68rem;
+    padding: 0.22rem 0.48rem;
+  }
+
+  .decor-code-symbol {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bg-orb-glow,
-  .bg-particle,
-  .hero-orbit,
-  .hero-sphere,
-  .hero-dot,
-  .decor-glass-circle,
-  .decor-diamond,
-  .decor-orbit-ring,
-  .decor-sphere,
-  .decor-contact-ring {
+  .bg-token,
+  .hero-gradcap-group,
+  .hero-neural-group,
+  .hero-book-group,
+  .hero-chart-group,
+  .hero-formula,
+  .decor-code-symbol {
     animation: none !important;
+  }
+
+  .hero-graphics-layer,
+  .section-decor {
+    transform: none !important;
   }
 }
