@@ -142,12 +142,12 @@
   backdrop-filter: blur(4px);
 }
 
-.bg-token--1 { top: 14%; left: 4%; animation: tokenOrbitA 10s ease-in-out infinite; }
-.bg-token--2 { top: 27%; right: 5%; animation: tokenOrbitB 12s ease-in-out infinite 1.2s; color: rgba(245, 245, 242, 0.5); }
-.bg-token--3 { top: 47%; left: 6%; animation: tokenOrbitA 11s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.54); }
-.bg-token--4 { top: 63%; right: 7%; animation: tokenOrbitB 13s ease-in-out infinite 0.7s; }
-.bg-token--5 { top: 79%; left: 9%; animation: tokenOrbitA 9.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.5); }
-.bg-token--6 { top: 88%; right: 11%; animation: tokenOrbitB 11.5s ease-in-out infinite 2.8s; }
+.bg-token--1 { top: 14%; left: 3%; animation: tokenOrbitA 10s ease-in-out infinite; }
+.bg-token--2 { top: 11%; left: 46%; animation: tokenOrbitB 12s ease-in-out infinite 1.2s; color: rgba(245, 245, 242, 0.46); }
+.bg-token--3 { top: 48%; left: 4%; animation: tokenOrbitA 11s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.5); }
+.bg-token--4 { top: 86%; left: 36%; animation: tokenOrbitB 13s ease-in-out infinite 0.7s; }
+.bg-token--5 { top: 79%; left: 8%; animation: tokenOrbitA 9.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.48); }
+.bg-token--6 { top: 90%; right: 6%; animation: tokenOrbitB 11.5s ease-in-out infinite 2.8s; }
 
 
 /* 2. HERO ANIMATED 3D CODE EDITOR, TERMINAL, AI & ACADEMIC BACKDROP
@@ -182,9 +182,9 @@
 
 /* Floating 3D Code Editor Window (Left Margin) */
 .hero-code-editor {
-  top: 23%;
-  left: -5%;
-  width: 11.6rem;
+  top: 21%;
+  left: -8%;
+  width: 11.2rem;
   transform: perspective(700px) rotateY(10deg) translateZ(-10px);
   animation: codeFloatLeft 8.5s ease-in-out infinite;
 }
@@ -213,9 +213,9 @@
 
 /* Floating Research Terminal Window (Lower-Right Margin) */
 .hero-terminal-window {
-  bottom: 13%;
-  right: -4%;
-  width: 11.8rem;
+  bottom: 12%;
+  right: -6%;
+  width: 11.4rem;
   border-color: rgba(223, 255, 112, 0.42);
   transform: perspective(700px) rotateY(-9deg) translateZ(-8px);
   animation: codeFloatRight 9.2s ease-in-out infinite 0.9s;
