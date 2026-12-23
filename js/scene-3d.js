@@ -327,68 +327,127 @@ import * as THREE from "./vendor/three.module.min.js";
     if (!renderer) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 40);
-    camera.position.set(0, 0, 7.2);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 45);
+    camera.position.set(0, 0, 8.6);
 
     addWarmStudioLights(scene);
 
     const rig = new THREE.Group();
     scene.add(rig);
 
-    // Sculptural frosted glass icosahedron core behind the portrait
-    const coreGeo = new THREE.IcosahedronGeometry(1.42, 0);
-    const coreGlass = new THREE.Mesh(
-      coreGeo,
-      createGlassMaterial(0xffffff, 0.42)
-    );
-    const coreWire = createWireOverlay(coreGeo, 0xd4785b, 0.52);
-    const coreGroup = new THREE.Group();
-    coreGroup.add(coreGlass, coreWire);
-    rig.add(coreGroup);
-
-    // Delicate orbital ring & sculptural halo curves
-    const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xd4785b,
-      metalness: 0.35,
-      roughness: 0.28,
-      transparent: true,
-      opacity: 0.55
-    });
-    const outerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.05, 0.022, 16, 96),
-      ringMat
-    );
-    outerRing.rotation.set(Math.PI * 0.37, -0.25, 0);
-    rig.add(outerRing);
-
-    const innerRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.72, 0.016, 16, 84),
+    // Subtle soft atmospheric back-torus framed behind the lower shoulders (face stays clear)
+    const haloRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.1, 0.014, 18, 96),
       new THREE.MeshStandardMaterial({
-        color: 0xb85d40,
-        metalness: 0.25,
-        roughness: 0.35,
+        color: 0xd4785b,
+        metalness: 0.2,
+        roughness: 0.4,
         transparent: true,
-        opacity: 0.42
+        opacity: 0.24
       })
     );
-    innerRing.rotation.set(-Math.PI * 0.32, 0.42, 0);
-    rig.add(innerRing);
+    haloRing.position.set(0, -0.38, -0.6);
+    haloRing.rotation.set(Math.PI * 0.39, -0.22, 0);
+    rig.add(haloRing);
 
-    // Small floating glass satellites orbiting Hero core
-    const satGeo = new THREE.OctahedronGeometry(0.18, 0);
-    const satellites = Array.from({ length: isSmallScreen ? 3 : 5 }, (_, i) => {
-      const sat = new THREE.Group();
-      sat.add(
-        new THREE.Mesh(satGeo, createGlassMaterial(0xfff5ef, 0.72)),
-        createWireOverlay(satGeo, 0xd4785b, 0.45)
+    const secondaryRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.75, 0.01, 16, 84),
+      new THREE.MeshStandardMaterial({
+        color: 0xb85d40,
+        metalness: 0.15,
+        roughness: 0.45,
+        transparent: true,
+        opacity: 0.16
+      })
+    );
+    secondaryRing.position.set(0, -0.42, -0.8);
+    secondaryRing.rotation.set(-Math.PI * 0.34, 0.36, 0);
+    rig.add(secondaryRing);
+
+    // Smooth subtle 3D spline ribbon sweeping softly behind the lower shoulders
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.6, -1.25, -1.1),
+      new THREE.Vector3(-1.1, -0.55, -0.8),
+      new THREE.Vector3(1.2, -0.85, -0.7),
+      new THREE.Vector3(2.6, -0.25, -1.2)
+    ]);
+    const ribbonMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 56, 0.016, 8, false),
+      new THREE.MeshBasicMaterial({
+        color: 0xd4785b,
+        transparent: true,
+        opacity: 0.22
+      })
+    );
+    rig.add(ribbonMesh);
+
+    // Frosted glass 3D accents positioned gracefully around the silhouette margins (zero overlap with face)
+    const accentConfigs = [
+      {
+        geo: new THREE.IcosahedronGeometry(0.68, 0),
+        pos: [-1.95, -0.65, -1.5],
+        wireOpacity: 0.16,
+        glassOpacity: 0.36,
+        floatAmp: 0.14,
+        speed: 0.22
+      },
+      {
+        geo: new THREE.OctahedronGeometry(0.46, 0),
+        pos: [2.05, -0.15, -1.0],
+        wireOpacity: 0.22,
+        glassOpacity: 0.44,
+        floatAmp: 0.16,
+        speed: -0.26
+      },
+      {
+        geo: new THREE.IcosahedronGeometry(0.32, 0),
+        pos: [1.88, 1.32, -2.1],
+        wireOpacity: 0.18,
+        glassOpacity: 0.32,
+        floatAmp: 0.12,
+        speed: 0.18
+      },
+      {
+        geo: new THREE.DodecahedronGeometry(0.28, 0),
+        pos: [-1.82, 1.15, -2.2],
+        wireOpacity: 0.14,
+        glassOpacity: 0.28,
+        floatAmp: 0.11,
+        speed: -0.19
+      }
+    ];
+
+    const activeAccents = isSmallScreen ? accentConfigs.slice(0, 2) : accentConfigs;
+    const accents = activeAccents.map((cfg, idx) => {
+      const grp = new THREE.Group();
+      grp.position.set(...cfg.pos);
+      grp.add(
+        new THREE.Mesh(cfg.geo, createGlassMaterial(0xfff7f2, cfg.glassOpacity)),
+        createWireOverlay(cfg.geo, 0xd4785b, cfg.wireOpacity)
       );
+      rig.add(grp);
+      return {
+        group: grp,
+        baseY: cfg.pos[1],
+        floatAmp: cfg.floatAmp,
+        speed: cfg.speed,
+        phase: idx * 1.5
+      };
+    });
+
+    // Subtle soft glowing halo particles drifting outside the portrait center
+    const orbitSatGeo = new THREE.SphereGeometry(0.055, 12, 12);
+    const orbitSatMat = createGlassMaterial(0xf7c2ae, 0.55);
+    const satellites = Array.from({ length: isSmallScreen ? 4 : 7 }, (_, i) => {
+      const sat = new THREE.Mesh(orbitSatGeo, orbitSatMat);
       rig.add(sat);
       return {
-        group: sat,
-        angle: (i / 5) * Math.PI * 2,
-        radius: 2.15 + (i % 2) * 0.25,
-        speed: 0.28 + i * 0.04,
-        yOffset: ((i % 3) - 1) * 0.55
+        mesh: sat,
+        angle: (i / 7) * Math.PI * 2,
+        radiusX: 2.15 + (i % 2) * 0.3,
+        radiusZ: 0.7,
+        speed: 0.22 + i * 0.03,
+        yBase: -0.45 + ((i % 3) - 1) * 0.48
       };
     });
 
@@ -404,6 +463,7 @@ import * as THREE from "./vendor/three.module.min.js";
       camera.aspect = rect.width / rect.height;
       camera.updateProjectionMatrix();
       renderer.setSize(rect.width, rect.height, false);
+      rig.scale.setScalar(rect.width < 340 ? 0.86 : 1);
     };
 
     window.addEventListener("resize", onResize);
@@ -435,34 +495,36 @@ import * as THREE from "./vendor/three.module.min.js";
       if (pageHidden) return;
 
       const t = clock.getElapsedTime();
-      curMx += (targetMx - curMx) * 0.06;
-      curMy += (targetMy - curMy) * 0.06;
+      curMx += (targetMx - curMx) * 0.05;
+      curMy += (targetMy - curMy) * 0.05;
 
       if (stage && !isSmallScreen) {
-        const rx = (-curMy * 5.5).toFixed(2);
-        const ry = (curMx * 7.5).toFixed(2);
+        const rx = (-curMy * 4.5).toFixed(2);
+        const ry = (curMx * 6.0).toFixed(2);
         stage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
       }
 
-      coreGroup.rotation.y = t * 0.26 + curMx * 0.4;
-      coreGroup.rotation.x = Math.sin(t * 0.4) * 0.14 + curMy * 0.28;
-      coreGroup.position.y = Math.sin(t * 0.85) * 0.08;
+      haloRing.rotation.z = t * 0.12;
+      secondaryRing.rotation.z = -t * 0.16;
+      ribbonMesh.rotation.y = Math.sin(t * 0.2) * 0.05;
 
-      outerRing.rotation.z = t * 0.16;
-      innerRing.rotation.z = -t * 0.22;
+      rig.rotation.y = curMx * 0.14;
+      rig.rotation.x = curMy * 0.1;
 
-      rig.rotation.y = curMx * 0.18;
-      rig.rotation.x = curMy * 0.12;
+      accents.forEach((a) => {
+        a.group.position.y =
+          a.baseY + Math.sin(t * 0.65 + a.phase) * a.floatAmp;
+        a.group.rotation.x = t * a.speed + a.phase;
+        a.group.rotation.y = t * (a.speed * 1.25);
+      });
 
       satellites.forEach((s) => {
         const a = s.angle + t * s.speed;
-        s.group.position.set(
-          Math.cos(a) * s.radius,
-          s.yOffset + Math.sin(a * 1.6) * 0.28,
-          Math.sin(a) * s.radius * 0.55
+        s.mesh.position.set(
+          Math.cos(a) * s.radiusX,
+          s.yBase + Math.sin(a * 1.4) * 0.18,
+          -0.6 + Math.sin(a) * s.radiusZ
         );
-        s.group.rotation.x = t * 0.6;
-        s.group.rotation.y = t * 0.8;
       });
 
       renderer.render(scene, camera);
