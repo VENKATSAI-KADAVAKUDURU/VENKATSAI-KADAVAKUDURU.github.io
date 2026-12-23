@@ -77,23 +77,44 @@
 
     data.education.items.forEach((item) => {
       const card = createEl("article", "education-card");
-
-      if (item.image && item.image.src) {
-        const media = createEl("div", "education-media");
-        const img = createEl("img");
-        img.src = item.image.src;
-        img.alt = item.image.alt || item.institution;
-        img.loading = "lazy";
-        media.appendChild(img);
-        card.appendChild(media);
-      }
-
       const body = createEl("div", "education-body");
+
       body.append(
         createEl("p", "education-institution", item.institution),
         createEl("p", "education-degree", item.degree),
         createEl("p", "education-meta", item.meta)
       );
+
+      if (item.location && item.mapUrl) {
+        const mapLink = createEl("a", "education-location-link");
+        mapLink.href = item.mapUrl;
+        mapLink.target = "_blank";
+        mapLink.rel = "noopener noreferrer";
+        mapLink.setAttribute(
+          "aria-label",
+          `Open ${item.institution} location in Google Maps`
+        );
+
+        const pin = createSvgIcon([
+          {
+            attrs: {
+              d: "M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"
+            }
+          },
+          {
+            tag: "circle",
+            attrs: { cx: "12", cy: "11", r: "2.2" }
+          }
+        ]);
+        pin.setAttribute("class", "education-pin-icon");
+
+        mapLink.append(
+          pin,
+          createEl("span", "", `${item.location} ↗`)
+        );
+        body.appendChild(mapLink);
+      }
+
       card.appendChild(body);
       eduList.appendChild(card);
     });
@@ -129,16 +150,6 @@
 
     data.projects.items.forEach((proj) => {
       const card = createEl("article", "project-card");
-
-      if (proj.image && proj.image.src) {
-        const media = createEl("div", "project-media");
-        const img = createEl("img");
-        img.src = proj.image.src;
-        img.alt = proj.image.alt || proj.title;
-        img.loading = "lazy";
-        media.appendChild(img);
-        card.appendChild(media);
-      }
 
       const body = createEl("div", "project-body");
       const top = createEl("div", "project-top");

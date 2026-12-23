@@ -49,28 +49,25 @@ window.PORTFOLIO_DATA = {
         institution: "Mohan Babu University",
         degree: "B.Tech – Computer Science and Engineering",
         meta: "2026 | CGPA: 7.89",
-        image: {
-          src: "images/mohan-babu-university.jpg",
-          alt: "Graduation visual featuring Mohan Babu University"
-        }
+        location: "Sree Sainath Nagar, NH71, Tirupati, Andhra Pradesh 517102",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Mohan+Babu+University,+Sree+Sainath+Nagar,+Tirupati,+Andhra+Pradesh+517102"
       },
       {
         institution: "Sri Sarswati Jr College",
         degree: "Intermediate, MPC",
         meta: "2020 – 2022 | 48%",
-        image: {
-          src: "images/sri-sarswati-jr-college.jpg",
-          alt: "Intermediate visual featuring Sri Sarswathi Junior College Ongole"
-        }
+        location: "Mangamuru Road, Siva Prasad Colony, Ongole, Andhra Pradesh 523002",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Sri+Saraswathi+Junior+College,+Mangamuru+Road,+Ongole,+Andhra+Pradesh+523002"
       },
       {
         institution: "Ongole Public School",
         degree: "SSC",
         meta: "2019 – 2020 | 75%",
-        image: {
-          src: "images/ongole-public-school.jpg",
-          alt: "Schooling visual featuring Ongole Public School"
-        }
+        location: "Siva Prasad Colony, Mangamoor Road, Ongole, Andhra Pradesh 523002",
+        mapUrl:
+          "https://www.google.com/maps/search/?api=1&query=Ongole+Public+School,+Siva+Prasad+Colony,+Ongole,+Andhra+Pradesh+523002"
       }
     ]
   },
@@ -106,10 +103,6 @@ window.PORTFOLIO_DATA = {
         description:
           "Credit card fraud detection system implemented in Jupyter Notebook.",
         technologies: ["Jupyter Notebook"],
-        image: {
-          src: "images/project-credit-card-fraud.jpg",
-          alt: "Project visual for Credit-Card-Fraud-Detection-System"
-        },
         repoUrl:
           "https://github.com/VENKATSAI-KADAVAKUDURU/Credit-Card-Fraud-Detection-System.git"
       },
@@ -118,10 +111,6 @@ window.PORTFOLIO_DATA = {
         title: "Talk-Translate",
         description: "Language translation application built with Python.",
         technologies: ["Python"],
-        image: {
-          src: "images/project-talk-translate.png",
-          alt: "Project visual for Talk-Translate"
-        },
         repoUrl: "https://github.com/VENKATSAI-KADAVAKUDURU/Talk-Translate.git"
       }
     ]
