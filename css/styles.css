@@ -442,18 +442,6 @@ img {
   transform: rotateX(68deg) rotateZ(20deg) translateZ(-10px);
 }
 
-.hero-logo-watermark {
-  position: absolute;
-  top: 0%;
-  width: min(94%, 21.5rem);
-  height: auto;
-  opacity: 0.24;
-  pointer-events: none;
-  z-index: 1;
-  transform: translateZ(-12px);
-  filter: brightness(0.45) contrast(1.2);
-}
-
 .hero-portrait-wrap {
   position: relative;
   z-index: 2;

@@ -54,11 +54,6 @@
       bgImg.src = data.hero.vfxBackground;
     }
 
-    const logoImg = document.getElementById("hero-logo-img");
-    if (logoImg && data.hero.glassLogo) {
-      logoImg.src = data.hero.glassLogo;
-    }
-
     const portraitImg = document.getElementById("hero-portrait-img");
     if (portraitImg && data.hero.portrait) {
       portraitImg.src = data.hero.portrait.src;
