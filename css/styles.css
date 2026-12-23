@@ -175,14 +175,17 @@ img {
 }
 
 .desktop-nav a {
+  font-family: var(--font-display);
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--text-muted);
-  transition: color var(--transition);
+  color: var(--cream);
+  opacity: 0.78;
+  transition: color var(--transition), opacity var(--transition);
 }
 
 .desktop-nav a:hover {
-  color: var(--text);
+  color: var(--white);
+  opacity: 1;
 }
 
 .mobile-menu-btn {
@@ -295,6 +298,7 @@ img {
   gap: 0.45rem;
   padding: 0.55rem 1.1rem;
   border-radius: 9999px;
+  font-family: var(--font-display);
   font-size: 0.8125rem;
   font-weight: 400;
   transition: background-color var(--transition), border-color var(--transition),
@@ -302,27 +306,27 @@ img {
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background-color: var(--cream);
   color: var(--bg);
-  border: 1px solid var(--accent);
-  font-weight: 500;
+  border: 1px solid var(--cream);
+  font-weight: 600;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background-color: var(--white);
+  border-color: var(--white);
   transform: translateY(-1px);
 }
 
 .btn-secondary {
   background-color: rgba(29, 37, 66, 0.4);
-  color: var(--text-secondary);
+  color: var(--cream);
   border: 1px solid var(--border);
 }
 
 .btn-secondary:hover {
-  border-color: var(--border-hover);
-  color: var(--text);
+  border-color: rgba(245, 235, 214, 0.42);
+  color: var(--white);
   transform: translateY(-1px);
 }
 
@@ -386,13 +390,16 @@ img {
 }
 
 .section-label {
-  margin: 0 0 1.25rem;
+  display: inline-block;
+  margin: 0 0 1.35rem;
+  padding-bottom: 0.28rem;
+  border-bottom: 1.5px solid var(--cream);
   font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cream);
+  color: var(--white);
 }
 
 .section-subblock {
@@ -477,9 +484,10 @@ img {
 
 .education-institution {
   margin: 0;
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--white);
 }
 
 .education-degree {
@@ -491,9 +499,10 @@ img {
 
 .education-meta {
   margin: 0.2rem 0 0;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
   font-weight: 300;
-  color: var(--accent);
+  color: var(--cream);
 }
 
 /* ==========================================================================
@@ -516,9 +525,10 @@ img {
 }
 
 .skill-category {
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--white);
 }
 
 .skill-items {
@@ -526,9 +536,10 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
+  font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 300;
-  color: var(--text-secondary);
+  color: var(--cream);
 }
 
 .skill-sep {
@@ -612,24 +623,26 @@ img {
 
 .project-title {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--text);
+  color: var(--white);
 }
 
 .project-link {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--cream);
   transition: color var(--transition);
 }
 
 .project-link:hover {
-  color: var(--text);
+  color: var(--white);
 }
 
 .project-desc {
@@ -653,8 +666,8 @@ img {
 .contact-heading {
   margin: 0 0 1.4rem;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-  font-weight: 300;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--white);
 }
@@ -673,17 +686,18 @@ img {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  font-family: var(--font-display);
   font-size: 0.8125rem;
   font-weight: 400;
-  color: var(--text-secondary);
+  color: var(--cream);
   transition: border-color var(--transition), background-color var(--transition),
     color var(--transition), transform var(--transition);
 }
 
 .contact-btn:hover {
-  border-color: var(--border-hover);
+  border-color: rgba(245, 235, 214, 0.42);
   background-color: var(--surface-hover);
-  color: var(--text);
+  color: var(--white);
   transform: translateY(-1px);
 }
 
@@ -691,12 +705,12 @@ img {
   width: 0.95rem;
   height: 0.95rem;
   flex-shrink: 0;
-  color: var(--accent);
+  color: var(--cream);
   transition: color var(--transition);
 }
 
 .contact-btn:hover .contact-icon {
-  color: var(--text);
+  color: var(--white);
 }
 
 /* ==========================================================================
@@ -721,12 +735,14 @@ img {
 }
 
 .footer-link {
-  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--cream);
   transition: color var(--transition);
 }
 
 .footer-link:hover {
-  color: var(--text);
+  color: var(--white);
 }
 
 /* ==========================================================================
