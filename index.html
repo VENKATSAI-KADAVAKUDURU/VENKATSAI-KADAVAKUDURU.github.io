@@ -8,8 +8,8 @@
       name="description"
       content="Portfolio of Venkat Sai Kadavakuduru — Computer Science & Engineering Graduate from Mohan Babu University interested in AI, LLMs, and Software Development."
     />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0e1324" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#faf7f5" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="Venkat Sai Kadavakuduru" />
@@ -19,11 +19,11 @@
     />
     <meta property="og:type" content="website" />
 
-    <!-- Fonts: Lexend (main header highlights) & Geist -->
+    <!-- Fonts: Lexend, Geist, and Playfair Display (italic accent) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Lexend:wght@200;300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Lexend:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap"
       rel="stylesheet"
     />
 
@@ -45,28 +45,30 @@
       <canvas class="bg-3d-canvas" id="bg-3d-canvas"></canvas>
     </div>
 
-    <!-- Minimal Sticky Header -->
+    <!-- Minimal Floating Pill Header -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#home" id="nav-brand">VS.</a>
+        <div class="nav-pill">
+          <a class="brand" href="#home" id="nav-brand">VS.</a>
 
-        <nav class="desktop-nav" aria-label="Primary navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </nav>
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </nav>
 
-        <button
-          class="mobile-menu-btn"
-          id="mobile-menu-btn"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <span>Menu</span>
-        </button>
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span>Menu</span>
+          </button>
+        </div>
       </div>
 
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
@@ -85,21 +87,7 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <div class="hero-3d-badge" aria-hidden="true">
-              <svg class="hero-3d-poly" viewBox="0 0 36 36" fill="none">
-                <polygon
-                  points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                />
-                <polygon
-                  points="18,3 31,10.5 18,18 5,10.5"
-                  fill="rgba(245, 235, 214, 0.1)"
-                  stroke="currentColor"
-                  stroke-width="1"
-                />
-                <line x1="18" y1="18" x2="18" y2="33" stroke="currentColor" stroke-width="1" />
-                <circle cx="18" cy="18" r="2.2" fill="#ffffff" />
-              </svg>
+              <span class="hero-badge-star">✦</span>
               <span>AI · LLMs · Software Engineering</span>
             </div>
 
@@ -124,12 +112,19 @@
               <canvas class="hero-3d-canvas" id="hero-3d-canvas" aria-hidden="true"></canvas>
               <div class="hero-3d-ring hero-3d-ring--outer" aria-hidden="true"></div>
               <div class="hero-3d-ring hero-3d-ring--inner" aria-hidden="true"></div>
+              <img
+                class="hero-logo-watermark"
+                id="hero-logo-img"
+                src="images/venkat-logo-glass.png"
+                alt=""
+                aria-hidden="true"
+              />
               <div class="hero-portrait-wrap">
                 <img
                   class="hero-portrait-img"
                   id="hero-portrait-img"
-                  src="images/portrait-character-vertical.jpg"
-                  alt="Stylized vertical character poster of Venkat Sai Kadavakuduru"
+                  src="images/portrait-cutout.png"
+                  alt="Portrait photograph of Venkat Sai Kadavakuduru"
                 />
               </div>
             </div>

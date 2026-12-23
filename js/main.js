@@ -42,7 +42,7 @@
     document.getElementById("hero-tagline").textContent = data.hero.tagline;
 
     const primaryCta = document.getElementById("hero-primary-cta");
-    primaryCta.textContent = data.hero.primaryCta.label;
+    primaryCta.textContent = `${data.hero.primaryCta.label} ↗`;
     primaryCta.href = data.hero.primaryCta.href;
 
     const secondaryCta = document.getElementById("hero-secondary-cta");
@@ -52,6 +52,11 @@
     const bgImg = document.getElementById("ambient-bg-img");
     if (bgImg && data.hero.vfxBackground) {
       bgImg.src = data.hero.vfxBackground;
+    }
+
+    const logoImg = document.getElementById("hero-logo-img");
+    if (logoImg && data.hero.glassLogo) {
+      logoImg.src = data.hero.glassLogo;
     }
 
     const portraitImg = document.getElementById("hero-portrait-img");
@@ -413,17 +418,20 @@
         };
       });
 
-      // Draw faceted wireframe edges with luminous Cream/White highlight
+      // Draw faceted wireframe edges in warm terracotta & charcoal
       ctx.save();
-      ctx.shadowColor = "rgba(245, 235, 214, 0.58)";
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(212, 120, 91, 0.32)";
+      ctx.shadowBlur = 8;
       edges.forEach(([a, b]) => {
         const pa = projected[a];
         const pb = projected[b];
         const avgZ = (pa.z + pb.z) * 0.5;
-        const alpha = Math.max(0.28, Math.min(0.86, 0.58 - avgZ * 0.25));
-        ctx.strokeStyle = `rgba(245, 235, 214, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = avgZ < 0 ? 1.8 : 1.15;
+        const alpha = Math.max(0.18, Math.min(0.55, 0.36 - avgZ * 0.16));
+        ctx.strokeStyle =
+          avgZ < 0
+            ? `rgba(212, 120, 91, ${alpha.toFixed(3)})`
+            : `rgba(20, 19, 18, ${(alpha * 0.65).toFixed(3)})`;
+        ctx.lineWidth = avgZ < 0 ? 1.6 : 1.0;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
@@ -432,14 +440,14 @@
 
       // Draw 3D polyhedron vertices
       projected.forEach((p) => {
-        const alpha = p.z < 0 ? 0.98 : 0.56;
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+        const alpha = p.z < 0 ? 0.85 : 0.4;
+        ctx.fillStyle = `rgba(184, 93, 64, ${alpha})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.z < 0 ? 3.2 : 2.0, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.z < 0 ? 2.8 : 1.8, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // Draw orbiting cream/white spatial nodes
+      // Draw orbiting coral/charcoal spatial nodes
       orbitNodes.forEach((node) => {
         const theta = node.angle + angle * node.speed;
         const ox = Math.cos(theta) * node.radius;
@@ -449,10 +457,10 @@
         const depth = fov / (fov + rz + 1.4);
         const px = cx + rx * scale * depth;
         const py = cy + ry * scale * depth;
-        const alpha = Math.max(0.42, Math.min(0.95, 0.72 - rz * 0.22));
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+        const alpha = Math.max(0.28, Math.min(0.72, 0.5 - rz * 0.18));
+        ctx.fillStyle = `rgba(212, 120, 91, ${alpha.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(px, py, (node.size + 0.8) * depth, 0, Math.PI * 2);
+        ctx.arc(px, py, (node.size + 0.6) * depth, 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.restore();
@@ -521,10 +529,10 @@
         grid.push(rowPts);
       }
 
-      ctx.lineWidth = 1.05;
+      ctx.lineWidth = 0.95;
       for (let r = 0; r < rows; r++) {
-        const fade = Math.max(0.08, (1 - r / rows) * 0.3);
-        ctx.strokeStyle = `rgba(245, 235, 214, ${fade.toFixed(3)})`;
+        const fade = Math.max(0.05, (1 - r / rows) * 0.2);
+        ctx.strokeStyle = `rgba(212, 120, 91, ${fade.toFixed(3)})`;
         ctx.beginPath();
         for (let c = 0; c < cols; c++) {
           const pt = grid[r][c];
@@ -542,7 +550,7 @@
             ctx.lineTo(ptB.x, ptB.y);
             ctx.stroke();
 
-            ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.9).toFixed(3)})`;
+            ctx.fillStyle = `rgba(184, 93, 64, ${(fade * 0.95).toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(ptA.x, ptA.y, 1.35, 0, Math.PI * 2);
             ctx.fill();
