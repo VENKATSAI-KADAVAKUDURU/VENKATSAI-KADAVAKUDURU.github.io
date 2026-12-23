@@ -1,21 +1,29 @@
 import * as THREE from "./vendor/three.module.min.js";
 
 (() => {
+  const PALETTE = {
+    black: 0x030504,
+    forest: 0x101b13,
+    olive: 0x35472b,
+    lime: 0xdfff70,
+    grey: 0xa5a89f
+  };
+
   const reducedMotion =
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const isSmallScreen = window.innerWidth < 768;
 
-  function createSoftDotTexture(hexColor) {
+  function createSoftDotTexture(rgbaColor) {
     const canvas = document.createElement("canvas");
     canvas.width = 64;
     canvas.height = 64;
     const ctx = canvas.getContext("2d");
-    const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-    grad.addColorStop(0, hexColor);
-    grad.addColorStop(0.45, hexColor);
-    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    const grad = ctx.createRadialGradient(32, 32, 1, 32, 32, 30);
+    grad.addColorStop(0, rgbaColor);
+    grad.addColorStop(0.42, rgbaColor);
+    grad.addColorStop(1, "rgba(3, 5, 4, 0)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(32, 32, 30, 0, Math.PI * 2);
@@ -33,49 +41,64 @@ import * as THREE from "./vendor/three.module.min.js";
         antialias: !isSmallScreen,
         powerPreference: "high-performance"
       });
+      renderer.setClearColor(0x000000, 0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 1.05;
       return renderer;
     } catch {
       return null;
     }
   }
 
-  function addWarmStudioLights(scene) {
-    const hemi = new THREE.HemisphereLight(0xf5f5f2, 0x101b13, 1.15);
+  function addStudioLights(scene) {
+    const hemi = new THREE.HemisphereLight(PALETTE.grey, PALETTE.black, 1.1);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xf5f5f2, 1.3);
-    key.position.set(6, 9, 8);
+    const key = new THREE.DirectionalLight(0xeef2ec, 1.25);
+    key.position.set(5, 8, 7);
     scene.add(key);
 
-    const forestRim = new THREE.PointLight(0x285a32, 3.0, 28, 1.6);
-    forestRim.position.set(-5, 3, 4);
-    scene.add(forestRim);
+    const forestLight = new THREE.PointLight(0x284e30, 3.2, 30, 1.5);
+    forestLight.position.set(-6, 3, 5);
+    scene.add(forestLight);
 
-    const oliveLimeFill = new THREE.PointLight(0xdfff70, 1.35, 24, 1.7);
-    oliveLimeFill.position.set(5, -4, 5);
-    scene.add(oliveLimeFill);
+    const oliveLight = new THREE.PointLight(PALETTE.olive, 2.6, 26, 1.5);
+    oliveLight.position.set(6, -3, 4);
+    scene.add(oliveLight);
+
+    const rimLime = new THREE.PointLight(PALETTE.lime, 0.85, 22, 1.8);
+    rimLime.position.set(0, -5, 6);
+    scene.add(rimLime);
   }
 
-  function createGlassMaterial(tint = 0x101b13, opacity = 0.28) {
+  function createGlassMaterial(tint = PALETTE.forest, opacity = 0.34) {
     return new THREE.MeshPhysicalMaterial({
       color: tint,
-      metalness: 0.08,
+      metalness: 0.14,
       roughness: 0.2,
       transparent: true,
       opacity,
-      clearcoat: 0.85,
+      clearcoat: 0.9,
       clearcoatRoughness: 0.14,
-      reflectivity: 0.82,
+      reflectivity: 0.85,
       ior: 1.46
     });
   }
 
-  function createWireOverlay(geometry, color = 0xdfff70, opacity = 0.16) {
-    const edges = new THREE.EdgesGeometry(geometry, 24);
+  function createMetallicMaterial(tint = PALETTE.olive, opacity = 0.32) {
+    return new THREE.MeshStandardMaterial({
+      color: tint,
+      metalness: 0.55,
+      roughness: 0.38,
+      transparent: true,
+      opacity
+    });
+  }
+
+  function createWireOverlay(geometry, color = PALETTE.olive, opacity = 0.28) {
+    const edges = new THREE.EdgesGeometry(geometry, 20);
     const mat = new THREE.LineBasicMaterial({
       color,
       transparent: true,
@@ -84,175 +107,254 @@ import * as THREE from "./vendor/three.module.min.js";
     return new THREE.LineSegments(edges, mat);
   }
 
+  function buildNetworkLines(points, color = PALETTE.olive, opacity = 0.22) {
+    const positions = [];
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        if (points[i].distanceTo(points[j]) < 4.6) {
+          positions.push(
+            points[i].x,
+            points[i].y,
+            points[i].z,
+            points[j].x,
+            points[j].y,
+            points[j].z
+          );
+        }
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+    const mat = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity
+    });
+    return new THREE.LineSegments(geo, mat);
+  }
+
+  function buildPerspectiveGrid(width, depth, segsX, segsZ, color, opacity) {
+    const positions = [];
+    const halfW = width * 0.5;
+    const halfD = depth * 0.5;
+    for (let i = 0; i <= segsX; i++) {
+      const x = -halfW + (i / segsX) * width;
+      positions.push(x, 0, -halfD, x, 0, halfD);
+    }
+    for (let j = 0; j <= segsZ; j++) {
+      const z = -halfD + (j / segsZ) * depth;
+      positions.push(-halfW, 0, z, halfW, 0, z);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+    const mat = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity
+    });
+    return new THREE.LineSegments(geo, mat);
+  }
+
+  /* ========================================================================
+     1. FULL-PAGE SCROLL-MAPPED 3D ARCHITECTURAL ENVIRONMENT (#bg-3d-canvas)
+     ======================================================================== */
   function initAmbientScene() {
     const canvas = document.getElementById("bg-3d-canvas");
     if (!canvas) return;
 
-    const renderer = createRenderer(canvas, isSmallScreen ? 1.35 : 1.75);
+    const renderer = createRenderer(canvas, isSmallScreen ? 1.25 : 1.65);
     if (!renderer) return;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      44,
+      42,
       window.innerWidth / Math.max(window.innerHeight, 1),
       0.1,
-      60
+      80
     );
-    camera.position.set(0, 0, 12);
+    camera.position.set(0, 0, 12.5);
 
-    addWarmStudioLights(scene);
+    addStudioLights(scene);
 
-    const parallaxGroup = new THREE.Group();
-    scene.add(parallaxGroup);
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
 
-    const floatItems = [];
-    const shapes = [
-      {
-        geo: new THREE.IcosahedronGeometry(1.15, 0),
-        pos: [-5.4, 2.9, -2.5],
-        rotSpeed: [0.16, 0.22],
-        floatAmp: 0.24,
-        floatSpeed: 0.65,
-        glassTint: 0x162619,
-        wireOpacity: 0.16
-      },
-      {
-        geo: new THREE.TorusKnotGeometry(0.78, 0.22, 84, 14),
-        pos: [5.5, -1.6, -3.2],
-        rotSpeed: [-0.14, 0.19],
-        floatAmp: 0.28,
-        floatSpeed: 0.55,
-        glassTint: 0x1b2c1e,
-        wireOpacity: 0.14
-      },
-      {
-        geo: new THREE.OctahedronGeometry(0.95, 0),
-        pos: [-5.1, -3.5, -2.0],
-        rotSpeed: [0.2, -0.17],
-        floatAmp: 0.22,
-        floatSpeed: 0.72,
-        glassTint: 0x162619,
-        wireOpacity: 0.18
-      },
-      {
-        geo: new THREE.TorusGeometry(0.92, 0.12, 18, 56),
-        pos: [5.2, 3.6, -4.4],
-        rotSpeed: [0.12, 0.15],
-        floatAmp: 0.2,
-        floatSpeed: 0.5,
-        glassTint: 0x1b2c1e,
-        wireOpacity: 0.14
-      }
+    const animatedItems = [];
+    const addFloatingObj = (obj, basePos, rotSpeed, floatAmp, floatSpeed, phase) => {
+      obj.position.set(...basePos);
+      worldGroup.add(obj);
+      animatedItems.push({
+        obj,
+        baseY: basePos[1],
+        rotSpeed,
+        floatAmp,
+        floatSpeed,
+        phase
+      });
+    };
+
+    // --- ZONE A (About Section ~ y: -3.2): Floating objects & interconnected network lines ---
+    const aboutPts = [
+      new THREE.Vector3(-6.2, -1.6, -3.5),
+      new THREE.Vector3(-4.4, -3.1, -2.4),
+      new THREE.Vector3(-6.0, -4.5, -4.0),
+      new THREE.Vector3(5.8, -2.1, -3.6),
+      new THREE.Vector3(4.5, -3.6, -2.2),
+      new THREE.Vector3(6.1, -4.9, -4.2)
     ];
+    if (!isSmallScreen) {
+      const leftNet = buildNetworkLines(aboutPts.slice(0, 3), PALETTE.olive, 0.28);
+      const rightNet = buildNetworkLines(aboutPts.slice(3, 6), PALETTE.grey, 0.16);
+      worldGroup.add(leftNet, rightNet);
+    }
 
-    const activeShapes = isSmallScreen ? shapes.slice(0, 2) : shapes;
-    activeShapes.forEach((cfg, idx) => {
-      const holder = new THREE.Group();
-      holder.position.set(...cfg.pos);
+    const aboutPoly = new THREE.Group();
+    const aboutGeo = new THREE.IcosahedronGeometry(0.95, 0);
+    aboutPoly.add(
+      new THREE.Mesh(aboutGeo, createGlassMaterial(PALETTE.forest, 0.36)),
+      createWireOverlay(aboutGeo, PALETTE.olive, 0.34)
+    );
+    addFloatingObj(aboutPoly, [-5.6, -3.2, -2.8], [0.1, 0.14], 0.2, 0.55, 0.4);
 
-      const glassMesh = new THREE.Mesh(
-        cfg.geo,
-        createGlassMaterial(cfg.glassTint, 0.34)
+    const aboutSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(0.42, 24, 24),
+      createGlassMaterial(PALETTE.olive, 0.42)
+    );
+    addFloatingObj(aboutSphere, [5.4, -3.4, -2.4], [0.06, 0.12], 0.22, 0.62, 1.8);
+
+    // --- ZONE B (Skills Section ~ y: -7.2): Digital grid pattern & technical wireframes ---
+    const skillsGrid = buildPerspectiveGrid(14, 7, 14, 7, PALETTE.olive, 0.14);
+    skillsGrid.position.set(0, -7.8, -6.5);
+    skillsGrid.rotation.set(0.58, 0.14, 0.04);
+    worldGroup.add(skillsGrid);
+
+    const skillWire = new THREE.Group();
+    const octaGeo = new THREE.OctahedronGeometry(0.75, 0);
+    skillWire.add(
+      new THREE.Mesh(octaGeo, createGlassMaterial(PALETTE.forest, 0.28)),
+      createWireOverlay(octaGeo, PALETTE.lime, 0.16)
+    );
+    addFloatingObj(skillWire, [5.6, -7.0, -3.0], [-0.12, 0.16], 0.18, 0.6, 2.5);
+
+    // --- ZONE C (Projects Section ~ y: -11.4): Elegant 3D orbital rings & perspective frame ---
+    const projOrbit = new THREE.Group();
+    const projRing1 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.15, 0.02, 16, 80),
+      createMetallicMaterial(PALETTE.olive, 0.42)
+    );
+    projRing1.rotation.set(1.1, 0.35, 0);
+    const projRing2 = new THREE.Mesh(
+      new THREE.TorusGeometry(0.85, 0.015, 16, 64),
+      createMetallicMaterial(PALETTE.lime, 0.18)
+    );
+    projRing2.rotation.set(-0.9, -0.45, 0);
+    const projCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 20, 20),
+      createGlassMaterial(PALETTE.olive, 0.48)
+    );
+    projOrbit.add(projRing1, projRing2, projCore);
+    addFloatingObj(projOrbit, [-5.5, -11.2, -3.2], [0.08, 0.14], 0.22, 0.52, 0.9);
+
+    const projKnot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.65, 0.18, 72, 12),
+      createGlassMaterial(PALETTE.forest, 0.35)
+    );
+    addFloatingObj(projKnot, [5.8, -11.6, -3.8], [-0.1, 0.15], 0.2, 0.5, 3.2);
+
+    // --- ZONE D (Education Section ~ y: -14.8): Quiet geometric lines & distraction-free depth ---
+    if (!isSmallScreen) {
+      const eduCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-8.0, -14.0, -5.8),
+        new THREE.Vector3(-3.0, -15.2, -5.2),
+        new THREE.Vector3(3.5, -14.4, -5.6),
+        new THREE.Vector3(8.5, -15.5, -6.2)
+      ]);
+      const eduRibbon = new THREE.Mesh(
+        new THREE.TubeGeometry(eduCurve, 56, 0.018, 8, false),
+        new THREE.MeshBasicMaterial({
+          color: PALETTE.olive,
+          transparent: true,
+          opacity: 0.24
+        })
       );
-      holder.add(glassMesh);
+      worldGroup.add(eduRibbon);
+    }
 
-      if (cfg.geo.type !== "TorusKnotGeometry" && cfg.geo.type !== "TorusGeometry") {
-        holder.add(createWireOverlay(cfg.geo, 0xdfff70, cfg.wireOpacity));
-      }
-
-      parallaxGroup.add(holder);
-      floatItems.push({
-        mesh: holder,
-        baseY: cfg.pos[1],
-        rotSpeed: cfg.rotSpeed,
-        floatAmp: cfg.floatAmp,
-        floatSpeed: cfg.floatSpeed,
-        phase: idx * 1.4
-      });
-    });
-
-    // Smooth 3D architectural curves sweeping subtly behind the page
-    const curveConfigs = [
-      {
-        pts: [
-          new THREE.Vector3(-9, 3.5, -6),
-          new THREE.Vector3(-3, 1.2, -4.5),
-          new THREE.Vector3(3.5, 2.8, -5.5),
-          new THREE.Vector3(9, 0.4, -7)
-        ],
-        radius: 0.032,
-        color: 0x3b6328,
-        opacity: 0.22
-      },
-      {
-        pts: [
-          new THREE.Vector3(-8.5, -2.8, -5.5),
-          new THREE.Vector3(-2, -1.1, -4.2),
-          new THREE.Vector3(4, -3.2, -5.8),
-          new THREE.Vector3(9.5, -1.4, -6.8)
-        ],
-        radius: 0.026,
-        color: 0xdfff70,
-        opacity: 0.1
-      }
-    ];
-
-    const ribbonGroup = new THREE.Group();
-    curveConfigs.forEach((c) => {
-      const spline = new THREE.CatmullRomCurve3(c.pts);
-      const tubeGeo = new THREE.TubeGeometry(spline, 64, c.radius, 8, false);
-      const tubeMat = new THREE.MeshBasicMaterial({
-        color: c.color,
+    // --- ZONE E (Contact Section ~ y: -18.2): Minimal abstract 3D curves & soft spheres ---
+    const contactCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-8.5, -17.6, -5.2),
+      new THREE.Vector3(-2.5, -18.7, -4.4),
+      new THREE.Vector3(2.8, -17.5, -4.8),
+      new THREE.Vector3(8.8, -18.5, -5.8)
+    ]);
+    const contactTube = new THREE.Mesh(
+      new THREE.TubeGeometry(contactCurve, 64, 0.024, 8, false),
+      new THREE.MeshBasicMaterial({
+        color: PALETTE.lime,
         transparent: true,
-        opacity: c.opacity
-      });
-      ribbonGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
-    });
-    parallaxGroup.add(ribbonGroup);
+        opacity: 0.12
+      })
+    );
+    worldGroup.add(contactTube);
 
-    // Floating depth particles in coral and charcoal
-    function buildParticles(count, colorHex, hexStr, size, spreadZ) {
+    const contactSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 24, 24),
+      createGlassMaterial(PALETTE.forest, 0.36)
+    );
+    addFloatingObj(contactSphere, [5.4, -18.0, -3.2], [0.05, 0.09], 0.16, 0.48, 4.1);
+
+    // Subtle multi-layer vertical particle cloud spanning full document height
+    function buildParticles(count, colorHex, rgbaStr, size) {
       const positions = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 18;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
-        positions[i * 3 + 2] = -1.5 - Math.random() * spreadZ;
+        positions[i * 3 + 1] = 4 - Math.random() * 24;
+        positions[i * 3 + 2] = -2.2 - Math.random() * 8;
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       const mat = new THREE.PointsMaterial({
         size,
-        map: createSoftDotTexture(hexStr),
+        map: createSoftDotTexture(rgbaStr),
         color: colorHex,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.52,
         depthWrite: false
       });
       return new THREE.Points(geo, mat);
     }
 
-    const coralCount = isSmallScreen ? 32 : 76;
-    const inkCount = isSmallScreen ? 18 : 42;
-    const coralParticles = buildParticles(
-      coralCount,
-      0xdfff70,
-      "rgba(223, 255, 112, 0.72)",
-      0.15,
-      8
+    const oliveDust = buildParticles(
+      isSmallScreen ? 22 : 56,
+      PALETTE.olive,
+      "rgba(53, 71, 43, 0.85)",
+      0.16
     );
-    const inkParticles = buildParticles(
-      inkCount,
-      0xa5a89f,
+    const limeDust = buildParticles(
+      isSmallScreen ? 10 : 24,
+      PALETTE.lime,
+      "rgba(223, 255, 112, 0.55)",
+      0.11
+    );
+    const greyDust = buildParticles(
+      isSmallScreen ? 12 : 28,
+      PALETTE.grey,
       "rgba(165, 168, 159, 0.45)",
-      0.11,
-      10
+      0.1
     );
-    parallaxGroup.add(coralParticles, inkParticles);
+    worldGroup.add(oliveDust, limeDust, greyDust);
 
     let targetMx = 0;
     let targetMy = 0;
     let curMx = 0;
     let curMy = 0;
+    let curScrollRatio = 0;
     let pageHidden = document.hidden;
 
     const onResize = () => {
@@ -292,25 +394,33 @@ import * as THREE from "./vendor/three.module.min.js";
       if (pageHidden) return;
 
       const t = clock.getElapsedTime();
-      curMx += (targetMx - curMx) * 0.045;
-      curMy += (targetMy - curMy) * 0.045;
+      curMx += (targetMx - curMx) * 0.04;
+      curMy += (targetMy - curMy) * 0.04;
 
-      const scrollOffset = (window.scrollY || 0) * 0.0014;
-      parallaxGroup.position.x = curMx * -0.45;
-      parallaxGroup.position.y = curMy * 0.32 + scrollOffset * 0.6;
-      parallaxGroup.rotation.y = curMx * 0.06;
-      parallaxGroup.rotation.x = curMy * 0.04;
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      const targetScrollRatio = Math.min(1, Math.max(0, (window.scrollY || 0) / maxScroll));
+      curScrollRatio += (targetScrollRatio - curScrollRatio) * 0.08;
 
-      floatItems.forEach((item) => {
-        item.mesh.rotation.x = t * item.rotSpeed[0] + item.phase;
-        item.mesh.rotation.y = t * item.rotSpeed[1] + item.phase;
-        item.mesh.position.y =
+      // Move smoothly through the 3D world chapters as the user scrolls
+      worldGroup.position.y = curScrollRatio * 17.5 + curMy * 0.28;
+      worldGroup.position.x = curMx * -0.4;
+      worldGroup.rotation.y = curMx * 0.045;
+      worldGroup.rotation.x = curMy * 0.03;
+
+      animatedItems.forEach((item) => {
+        item.obj.rotation.x = t * item.rotSpeed[0] + item.phase;
+        item.obj.rotation.y = t * item.rotSpeed[1] + item.phase;
+        item.obj.position.y =
           item.baseY + Math.sin(t * item.floatSpeed + item.phase) * item.floatAmp;
       });
 
-      ribbonGroup.rotation.z = Math.sin(t * 0.18) * 0.04;
-      coralParticles.rotation.y = t * 0.018;
-      inkParticles.rotation.y = -t * 0.012;
+      skillsGrid.rotation.z = Math.sin(t * 0.14) * 0.04;
+      oliveDust.rotation.y = t * 0.012;
+      limeDust.rotation.y = -t * 0.015;
+      greyDust.rotation.y = t * 0.008;
 
       renderer.render(scene, camera);
     };
@@ -318,136 +428,150 @@ import * as THREE from "./vendor/three.module.min.js";
     animate();
   }
 
+  /* ========================================================================
+     2. HERO SECTION LAYERED 3D STAGE (#hero-3d-canvas) — FACE-SAFE FRAMING
+     ======================================================================== */
   function initHeroThreeStage() {
     const canvas = document.getElementById("hero-3d-canvas");
     const stage = document.getElementById("hero-3d-stage");
     if (!canvas) return;
 
-    const renderer = createRenderer(canvas, isSmallScreen ? 1.35 : 1.75);
+    const renderer = createRenderer(canvas, isSmallScreen ? 1.25 : 1.65);
     if (!renderer) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 45);
-    camera.position.set(0, 0, 8.6);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+    camera.position.set(0, 0, 8.8);
 
-    addWarmStudioLights(scene);
+    addStudioLights(scene);
 
     const rig = new THREE.Group();
     scene.add(rig);
 
-    // Subtle soft atmospheric back-torus framed behind the lower shoulders (face stays clear)
-    const haloRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.1, 0.014, 18, 96),
-      new THREE.MeshStandardMaterial({
-        color: 0xdfff70,
-        metalness: 0.2,
-        roughness: 0.42,
-        transparent: true,
-        opacity: 0.16
-      })
-    );
-    haloRing.position.set(0, -0.38, -0.6);
-    haloRing.rotation.set(Math.PI * 0.39, -0.22, 0);
-    rig.add(haloRing);
+    // Back-layer large geodesic architectural arc behind lower portrait silhouette
+    const backShellGeo = new THREE.IcosahedronGeometry(2.35, 1);
+    const backShell = createWireOverlay(backShellGeo, PALETTE.olive, 0.16);
+    backShell.position.set(0, -0.55, -2.2);
+    rig.add(backShell);
 
-    const secondaryRing = new THREE.Mesh(
-      new THREE.TorusGeometry(1.75, 0.01, 16, 84),
-      new THREE.MeshStandardMaterial({
-        color: 0x3b6328,
-        metalness: 0.2,
-        roughness: 0.45,
-        transparent: true,
-        opacity: 0.26
-      })
+    // Dual layered translucent orbital rings positioned safely around lower shoulders
+    const outerOrbit = new THREE.Mesh(
+      new THREE.TorusGeometry(2.2, 0.016, 18, 96),
+      createMetallicMaterial(PALETTE.olive, 0.38)
     );
-    secondaryRing.position.set(0, -0.42, -0.8);
-    secondaryRing.rotation.set(-Math.PI * 0.34, 0.36, 0);
-    rig.add(secondaryRing);
+    outerOrbit.position.set(0, -0.45, -0.8);
+    outerOrbit.rotation.set(Math.PI * 0.39, -0.22, 0);
+    rig.add(outerOrbit);
 
-    // Smooth subtle 3D spline ribbon sweeping softly behind the lower shoulders
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-2.6, -1.25, -1.1),
-      new THREE.Vector3(-1.1, -0.55, -0.8),
-      new THREE.Vector3(1.2, -0.85, -0.7),
-      new THREE.Vector3(2.6, -0.25, -1.2)
+    const innerOrbit = new THREE.Mesh(
+      new THREE.TorusGeometry(1.8, 0.011, 16, 84),
+      createMetallicMaterial(PALETTE.lime, 0.16)
+    );
+    innerOrbit.position.set(0, -0.48, -1.0);
+    innerOrbit.rotation.set(-Math.PI * 0.34, 0.36, 0);
+    rig.add(innerOrbit);
+
+    // Sweeping architectural 3D curve ribbon below shoulder plane
+    const heroCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.6, -1.35, -1.2),
+      new THREE.Vector3(-1.1, -0.65, -0.9),
+      new THREE.Vector3(1.1, -0.95, -0.8),
+      new THREE.Vector3(2.6, -0.35, -1.3)
     ]);
-    const ribbonMesh = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 56, 0.016, 8, false),
+    const heroRibbon = new THREE.Mesh(
+      new THREE.TubeGeometry(heroCurve, 56, 0.016, 8, false),
       new THREE.MeshBasicMaterial({
-        color: 0xdfff70,
+        color: PALETTE.lime,
         transparent: true,
         opacity: 0.14
       })
     );
-    rig.add(ribbonMesh);
+    rig.add(heroRibbon);
 
-    // Frosted glass 3D accents positioned gracefully around the silhouette margins (zero overlap with face)
-    const accentConfigs = [
+    // Subtle interconnected constellation graph tucked on lower-side margins
+    const constellationNodes = [
+      new THREE.Vector3(-2.1, -0.9, -1.3),
+      new THREE.Vector3(-1.6, 0.1, -1.6),
+      new THREE.Vector3(-2.25, 0.9, -2.0),
+      new THREE.Vector3(2.05, -0.7, -1.2),
+      new THREE.Vector3(1.8, 0.25, -1.4),
+      new THREE.Vector3(2.15, 1.15, -2.1)
+    ];
+    if (!isSmallScreen) {
+      rig.add(buildNetworkLines(constellationNodes, PALETTE.olive, 0.28));
+    }
+
+    // Floating frosted dark-forest glass spheres & geometric accents framing the portrait (face stays clear)
+    const accentSpecs = [
       {
-        geo: new THREE.IcosahedronGeometry(0.68, 0),
-        pos: [-1.95, -0.65, -1.5],
-        wireOpacity: 0.14,
-        glassOpacity: 0.28,
+        geo: new THREE.SphereGeometry(0.46, 24, 24),
+        pos: [-2.05, -0.68, -1.4],
+        mat: createGlassMaterial(PALETTE.forest, 0.44),
+        wire: false,
         floatAmp: 0.14,
-        speed: 0.22
+        speed: 0.16
       },
       {
-        geo: new THREE.OctahedronGeometry(0.46, 0),
-        pos: [2.05, -0.15, -1.0],
-        wireOpacity: 0.18,
-        glassOpacity: 0.34,
-        floatAmp: 0.16,
-        speed: -0.26
+        geo: new THREE.IcosahedronGeometry(0.48, 0),
+        pos: [2.12, -0.18, -1.1],
+        mat: createGlassMaterial(PALETTE.olive, 0.36),
+        wire: true,
+        wireColor: PALETTE.lime,
+        wireOpacity: 0.16,
+        floatAmp: 0.15,
+        speed: -0.2
       },
       {
-        geo: new THREE.IcosahedronGeometry(0.32, 0),
-        pos: [1.88, 1.32, -2.1],
-        wireOpacity: 0.15,
-        glassOpacity: 0.26,
-        floatAmp: 0.12,
+        geo: new THREE.SphereGeometry(0.24, 20, 20),
+        pos: [1.95, 1.28, -2.0],
+        mat: createGlassMaterial(PALETTE.olive, 0.38),
+        wire: false,
+        floatAmp: 0.11,
         speed: 0.18
       },
       {
-        geo: new THREE.DodecahedronGeometry(0.28, 0),
-        pos: [-1.82, 1.15, -2.2],
-        wireOpacity: 0.12,
-        glassOpacity: 0.24,
-        floatAmp: 0.11,
-        speed: -0.19
+        geo: new THREE.OctahedronGeometry(0.28, 0),
+        pos: [-1.85, 1.12, -2.1],
+        mat: createGlassMaterial(PALETTE.forest, 0.34),
+        wire: true,
+        wireColor: PALETTE.olive,
+        wireOpacity: 0.26,
+        floatAmp: 0.1,
+        speed: -0.16
       }
     ];
 
-    const activeAccents = isSmallScreen ? accentConfigs.slice(0, 2) : accentConfigs;
-    const accents = activeAccents.map((cfg, idx) => {
+    const activeAccents = isSmallScreen ? accentSpecs.slice(0, 2) : accentSpecs;
+    const accents = activeAccents.map((spec, idx) => {
       const grp = new THREE.Group();
-      grp.position.set(...cfg.pos);
-      grp.add(
-        new THREE.Mesh(cfg.geo, createGlassMaterial(0x162619, cfg.glassOpacity)),
-        createWireOverlay(cfg.geo, 0xdfff70, cfg.wireOpacity)
-      );
+      grp.position.set(...spec.pos);
+      grp.add(new THREE.Mesh(spec.geo, spec.mat));
+      if (spec.wire) {
+        grp.add(createWireOverlay(spec.geo, spec.wireColor, spec.wireOpacity));
+      }
       rig.add(grp);
       return {
         group: grp,
-        baseY: cfg.pos[1],
-        floatAmp: cfg.floatAmp,
-        speed: cfg.speed,
-        phase: idx * 1.5
+        baseY: spec.pos[1],
+        floatAmp: spec.floatAmp,
+        speed: spec.speed,
+        phase: idx * 1.45
       };
     });
 
-    // Subtle soft glowing halo particles drifting outside the portrait center
-    const orbitSatGeo = new THREE.SphereGeometry(0.055, 12, 12);
-    const orbitSatMat = createGlassMaterial(0xdfff70, 0.42);
-    const satellites = Array.from({ length: isSmallScreen ? 4 : 7 }, (_, i) => {
-      const sat = new THREE.Mesh(orbitSatGeo, orbitSatMat);
-      rig.add(sat);
+    // Small muted orbiting particles along lower outer ellipse
+    const orbGeo = new THREE.SphereGeometry(0.045, 12, 12);
+    const orbMat = createMetallicMaterial(PALETTE.lime, 0.38);
+    const orbiters = Array.from({ length: isSmallScreen ? 4 : 7 }, (_, i) => {
+      const orb = new THREE.Mesh(orbGeo, orbMat);
+      rig.add(orb);
       return {
-        mesh: sat,
+        mesh: orb,
         angle: (i / 7) * Math.PI * 2,
-        radiusX: 2.15 + (i % 2) * 0.3,
-        radiusZ: 0.7,
-        speed: 0.22 + i * 0.03,
-        yBase: -0.45 + ((i % 3) - 1) * 0.48
+        rx: 2.2 + (i % 2) * 0.26,
+        rz: 0.65,
+        speed: 0.18 + i * 0.025,
+        yBase: -0.48 + ((i % 3) - 1) * 0.42
       };
     });
 
@@ -504,26 +628,28 @@ import * as THREE from "./vendor/three.module.min.js";
         stage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
       }
 
-      haloRing.rotation.z = t * 0.12;
-      secondaryRing.rotation.z = -t * 0.16;
-      ribbonMesh.rotation.y = Math.sin(t * 0.2) * 0.05;
+      backShell.rotation.y = t * 0.05;
+      backShell.rotation.x = Math.sin(t * 0.12) * 0.08;
+      outerOrbit.rotation.z = t * 0.1;
+      innerOrbit.rotation.z = -t * 0.14;
+      heroRibbon.rotation.y = Math.sin(t * 0.16) * 0.05;
 
       rig.rotation.y = curMx * 0.14;
-      rig.rotation.x = curMy * 0.1;
+      rig.rotation.x = curMy * 0.09;
 
       accents.forEach((a) => {
         a.group.position.y =
-          a.baseY + Math.sin(t * 0.65 + a.phase) * a.floatAmp;
+          a.baseY + Math.sin(t * 0.6 + a.phase) * a.floatAmp;
         a.group.rotation.x = t * a.speed + a.phase;
-        a.group.rotation.y = t * (a.speed * 1.25);
+        a.group.rotation.y = t * (a.speed * 1.2);
       });
 
-      satellites.forEach((s) => {
+      orbiters.forEach((s) => {
         const a = s.angle + t * s.speed;
         s.mesh.position.set(
-          Math.cos(a) * s.radiusX,
-          s.yBase + Math.sin(a * 1.4) * 0.18,
-          -0.6 + Math.sin(a) * s.radiusZ
+          Math.cos(a) * s.rx,
+          s.yBase + Math.sin(a * 1.4) * 0.16,
+          -0.65 + Math.sin(a) * s.rz
         );
       });
 
