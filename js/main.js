@@ -419,36 +419,36 @@
         };
       });
 
-      // Draw faceted wireframe edges in warm terracotta & charcoal
+      // Draw highlighted faceted wireframe edges in glowing terracotta & charcoal
       ctx.save();
-      ctx.shadowColor = "rgba(212, 120, 91, 0.32)";
-      ctx.shadowBlur = 8;
+      ctx.shadowColor = "rgba(212, 120, 91, 0.52)";
+      ctx.shadowBlur = 12;
       edges.forEach(([a, b]) => {
         const pa = projected[a];
         const pb = projected[b];
         const avgZ = (pa.z + pb.z) * 0.5;
-        const alpha = Math.max(0.18, Math.min(0.55, 0.36 - avgZ * 0.16));
+        const alpha = Math.max(0.32, Math.min(0.88, 0.62 - avgZ * 0.22));
         ctx.strokeStyle =
           avgZ < 0
             ? `rgba(212, 120, 91, ${alpha.toFixed(3)})`
-            : `rgba(20, 19, 18, ${(alpha * 0.65).toFixed(3)})`;
-        ctx.lineWidth = avgZ < 0 ? 1.6 : 1.0;
+            : `rgba(184, 93, 64, ${(alpha * 0.72).toFixed(3)})`;
+        ctx.lineWidth = avgZ < 0 ? 2.1 : 1.3;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
         ctx.stroke();
       });
 
-      // Draw 3D polyhedron vertices
+      // Draw highlighted 3D polyhedron vertices
       projected.forEach((p) => {
-        const alpha = p.z < 0 ? 0.85 : 0.4;
+        const alpha = p.z < 0 ? 0.96 : 0.62;
         ctx.fillStyle = `rgba(184, 93, 64, ${alpha})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.z < 0 ? 2.8 : 1.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.z < 0 ? 3.5 : 2.3, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // Draw orbiting coral/charcoal spatial nodes
+      // Draw highlighted orbiting coral spatial nodes
       orbitNodes.forEach((node) => {
         const theta = node.angle + angle * node.speed;
         const ox = Math.cos(theta) * node.radius;
@@ -458,10 +458,10 @@
         const depth = fov / (fov + rz + 1.4);
         const px = cx + rx * scale * depth;
         const py = cy + ry * scale * depth;
-        const alpha = Math.max(0.28, Math.min(0.72, 0.5 - rz * 0.18));
+        const alpha = Math.max(0.45, Math.min(0.92, 0.72 - rz * 0.2));
         ctx.fillStyle = `rgba(212, 120, 91, ${alpha.toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(px, py, (node.size + 0.6) * depth, 0, Math.PI * 2);
+        ctx.arc(px, py, (node.size + 1.1) * depth, 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.restore();
@@ -488,8 +488,23 @@
     let height = 800;
     let time = 0;
 
-    const cols = 16;
-    const rows = 10;
+    const cols = 18;
+    const rows = 14;
+
+    const octaVerts = [
+      [0, -1, 0], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 0, -1], [0, 1, 0]
+    ];
+    const octaEdges = [
+      [0, 1], [0, 2], [0, 3], [0, 4],
+      [5, 1], [5, 2], [5, 3], [5, 4],
+      [1, 2], [2, 3], [3, 4], [4, 1]
+    ];
+    const floatShapes = [
+      { xRatio: 0.08, yRatio: 0.28, size: 30, speed: 0.7 },
+      { xRatio: 0.92, yRatio: 0.52, size: 36, speed: -0.6 },
+      { xRatio: 0.1, yRatio: 0.76, size: 28, speed: 0.85 },
+      { xRatio: 0.9, yRatio: 0.86, size: 26, speed: -0.75 }
+    ];
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -506,33 +521,36 @@
       ctx.clearRect(0, 0, width, height);
 
       const cx = width * 0.5;
-      const horizonY = height * 0.22;
-      const fov = 320;
+      const horizonY = height * 0.16;
+      const fov = 340;
       const spacingX = width / (cols - 4);
 
       const grid = [];
       for (let r = 0; r < rows; r++) {
         const rowPts = [];
-        const z = 140 + r * 62;
+        const z = 110 + r * 54;
         for (let c = 0; c < cols; c++) {
           const x = (c - (cols - 1) / 2) * spacingX;
           const wave =
-            Math.sin(c * 0.45 + time) * 14 +
-            Math.cos(r * 0.55 - time * 0.8) * 12;
-          const y = 160 + wave;
+            Math.sin(c * 0.45 + time) * 18 +
+            Math.cos(r * 0.55 - time * 0.8) * 14;
+          const y = 210 + wave;
           const scale = fov / (fov + z);
           rowPts.push({
-            x: cx + x * scale * 1.35,
-            y: horizonY + y * scale * 1.85,
+            x: cx + x * scale * 1.45,
+            y: horizonY + y * scale * 2.2,
             r
           });
         }
         grid.push(rowPts);
       }
 
-      ctx.lineWidth = 0.95;
+      ctx.save();
+      ctx.shadowColor = "rgba(212, 120, 91, 0.35)";
+      ctx.shadowBlur = 6;
+      ctx.lineWidth = 1.15;
       for (let r = 0; r < rows; r++) {
-        const fade = Math.max(0.05, (1 - r / rows) * 0.2);
+        const fade = Math.max(0.1, (1 - r / rows) * 0.32);
         ctx.strokeStyle = `rgba(212, 120, 91, ${fade.toFixed(3)})`;
         ctx.beginPath();
         for (let c = 0; c < cols; c++) {
@@ -551,13 +569,51 @@
             ctx.lineTo(ptB.x, ptB.y);
             ctx.stroke();
 
-            ctx.fillStyle = `rgba(184, 93, 64, ${(fade * 0.95).toFixed(3)})`;
+            ctx.fillStyle = `rgba(184, 93, 64, ${Math.min(0.68, fade * 1.4).toFixed(3)})`;
             ctx.beginPath();
-            ctx.arc(ptA.x, ptA.y, 1.35, 0, Math.PI * 2);
+            ctx.arc(ptA.x, ptA.y, 1.85, 0, Math.PI * 2);
             ctx.fill();
           }
         }
       }
+
+      // Draw floating 3D octahedrons framing the full page height
+      floatShapes.forEach((shape, idx) => {
+        const sx = width * shape.xRatio;
+        const sy =
+          height * shape.yRatio + Math.sin(time * 0.8 + idx) * 14;
+        const proj = octaVerts.map(([vx, vy, vz]) => {
+          const [rx, ry, rz] = rotateVertex(
+            vx,
+            vy,
+            vz,
+            time * 0.6 * shape.speed + idx,
+            time * 0.85 * shape.speed
+          );
+          const depth = 3 / (3 + rz + 1.2);
+          return {
+            x: sx + rx * shape.size * depth,
+            y: sy + ry * shape.size * depth
+          };
+        });
+
+        ctx.strokeStyle = "rgba(212, 120, 91, 0.36)";
+        ctx.lineWidth = 1.25;
+        octaEdges.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(proj[a].x, proj[a].y);
+          ctx.lineTo(proj[b].x, proj[b].y);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = "rgba(184, 93, 64, 0.65)";
+        proj.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+      ctx.restore();
 
       if (!reduced && typeof window.requestAnimationFrame === "function") {
         window.requestAnimationFrame(draw);
