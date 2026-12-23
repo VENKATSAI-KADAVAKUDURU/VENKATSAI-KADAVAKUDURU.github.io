@@ -21,10 +21,10 @@ window.PORTFOLIO_DATA = {
     tagline:
       "Interested in building intelligent software and AI-powered experiences.",
     vfxBackground: "images/hero-vfx-bg.jpg",
-    glassLogo: "images/venkat-logo-glass.png",
+    glassLogo: "",
     portrait: {
-      src: "images/portrait-cutout.png",
-      alt: "Portrait photograph of Venkat Sai Kadavakuduru"
+      src: "images/portrait-character-vertical.jpg",
+      alt: "Stylized vertical character poster of Venkat Sai Kadavakuduru"
     },
     primaryCta: {
       label: "View Projects",
