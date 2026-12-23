@@ -396,40 +396,68 @@
   function initBackgroundParallax() {
     if (isReducedMotion()) return;
     if (typeof window.addEventListener !== "function") return;
-    if (
-      typeof window.matchMedia === "function" &&
-      !window.matchMedia("(pointer: fine)").matches
-    ) {
-      return;
-    }
 
     const layers = document.querySelectorAll("[data-parallax]");
     const heroStage = document.getElementById("hero-3d-stage");
-    if ((!layers || !layers.length) && !heroStage) return;
+    const finePointer =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(pointer: fine)").matches;
 
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        const nx = (e.clientX / (window.innerWidth || 1280)) * 2 - 1;
-        const ny = (e.clientY / (window.innerHeight || 800)) * 2 - 1;
+    let pointerX = 0;
+    let pointerY = 0;
 
-        if (heroStage) {
-          heroStage.style.transform = `rotateX(${(-ny * 4).toFixed(
-            2
-          )}deg) rotateY(${(nx * 5.5).toFixed(2)}deg)`;
-        }
+    const applyParallax = () => {
+      const scrollRatio = Math.min(1.5, (window.scrollY || 0) / 1000);
 
-        if (layers) {
-          layers.forEach((layer) => {
-            const strength = Number(layer.getAttribute("data-parallax")) || 10;
-            const dx = (-nx * strength).toFixed(2);
-            const dy = (-ny * strength * 0.75).toFixed(2);
-            layer.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-          });
-        }
-      },
-      { passive: true }
-    );
+      if (heroStage && finePointer) {
+        heroStage.style.transform = `rotateX(${(-pointerY * 4).toFixed(
+          2
+        )}deg) rotateY(${(pointerX * 5.5).toFixed(2)}deg)`;
+      }
+
+      if (layers && layers.length) {
+        layers.forEach((layer) => {
+          const strength = Number(layer.getAttribute("data-parallax")) || 10;
+          const dx = finePointer ? (-pointerX * strength).toFixed(2) : "0";
+          const dyPointer = finePointer ? -pointerY * strength * 0.75 : 0;
+          const dyScroll = -scrollRatio * strength * 0.9;
+          layer.style.transform = `translate3d(${dx}px, ${(dyPointer + dyScroll).toFixed(2)}px, 0)`;
+        });
+      }
+    };
+
+    if (finePointer) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          pointerX = (e.clientX / (window.innerWidth || 1280)) * 2 - 1;
+          pointerY = (e.clientY / (window.innerHeight || 800)) * 2 - 1;
+          applyParallax();
+        },
+        { passive: true }
+      );
+    }
+
+    window.addEventListener("scroll", applyParallax, { passive: true });
+  }
+
+  function initLiveGraphicsPlayback() {
+    if (isReducedMotion()) return;
+    if (typeof window.setInterval !== "function") return;
+    const statusEl = document.getElementById("hero-term-status");
+    if (!statusEl) return;
+
+    const frames = [
+      "ep 12/50 · acc: 96.8%",
+      "ep 28/50 · acc: 98.4%",
+      "ep 44/50 · acc: 99.1%",
+      "eval complete · F1 0.98"
+    ];
+    let idx = 1;
+    window.setInterval(() => {
+      idx = (idx + 1) % frames.length;
+      statusEl.textContent = frames[idx];
+    }, 2400);
   }
 
   renderMetaAndHero();
@@ -441,4 +469,5 @@
   initMotionEffects();
   initCard3DTilt();
   initBackgroundParallax();
+  initLiveGraphicsPlayback();
 })();

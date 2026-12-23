@@ -1,11 +1,11 @@
 /* ==========================================================================
    BACKGROUND-GRAPHICS.CSS
-   Computer Science, Software Engineering, AI/ML & Academic Backdrop
+   Live Playing Computer Science, Software Engineering, AI & Academic Graphics
    Pure CSS + SVG — Zero electrical circuits, hardware, planets, or stars
    Palette: #030504 | #101B13 | #35472B | #DFFF70 | #F5F5F2 | #A5A89F
    ========================================================================== */
 
-/* 1. GLOBAL AMBIENT CANVAS & GIT WORKFLOW / BINARY STREAM LAYER
+/* 1. GLOBAL AMBIENT CANVAS & LIVE GIT WORKFLOW / BINARY STREAM LAYER
    -------------------------------------------------------------------------- */
 .ambient-backdrop {
   position: fixed;
@@ -66,7 +66,6 @@
   animation: driftGlowA 22s ease-in-out infinite alternate-reverse;
 }
 
-/* Precision Data & Matrix Grid */
 .bg-grid-pattern {
   position: absolute;
   inset: 0;
@@ -79,13 +78,48 @@
   opacity: 0.72;
 }
 
-/* Git Branching & Software Workflow Ribbons */
+/* Git Branching & Continuous Commit Flow Streams */
 .bg-cs-workflow {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.65;
+  opacity: 0.68;
+}
+
+.svg-flow-stream {
+  stroke-dasharray: 28 240;
+  stroke-dashoffset: 268;
+  animation: streamFlow 7.5s linear infinite;
+}
+
+.svg-flow-stream--slow {
+  stroke-dasharray: 34 320;
+  stroke-dashoffset: 354;
+  animation: streamFlowLong 10.5s linear infinite;
+}
+
+.svg-flow-stream--reverse {
+  stroke-dasharray: 24 260;
+  stroke-dashoffset: -284;
+  animation: streamFlowRev 11.5s linear infinite;
+}
+
+.svg-flow-stream--short {
+  stroke-dasharray: 18 110;
+  stroke-dashoffset: 128;
+  animation: streamFlowShort 4.5s linear infinite;
+}
+
+.git-node {
+  animation: nodePulseGlow 3.6s ease-in-out infinite;
+}
+.git-node--1 { animation-delay: 0s; }
+.git-node--2 { animation-delay: 1.2s; }
+.git-node--3 { animation-delay: 2.4s; }
+
+.git-feature-arc {
+  animation: dashDrift 14s linear infinite;
 }
 
 /* Floating Binary Numbers, Code & CS Markers */
@@ -100,23 +134,23 @@
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: rgba(223, 255, 112, 0.46);
+  color: rgba(223, 255, 112, 0.48);
   padding: 0.24rem 0.58rem;
   border-radius: 6px;
-  border: 1px solid rgba(53, 71, 43, 0.48);
-  background: rgba(16, 27, 19, 0.52);
+  border: 1px solid rgba(53, 71, 43, 0.5);
+  background: rgba(16, 27, 19, 0.54);
   backdrop-filter: blur(4px);
 }
 
-.bg-token--1 { top: 14%; left: 4%; animation: gentleFloat 9s ease-in-out infinite; }
-.bg-token--2 { top: 27%; right: 5%; animation: gentleFloat 11s ease-in-out infinite 1.2s; color: rgba(245, 245, 242, 0.48); }
-.bg-token--3 { top: 47%; left: 6%; animation: gentleFloat 10s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.52); }
-.bg-token--4 { top: 63%; right: 7%; animation: gentleFloat 12s ease-in-out infinite 0.7s; }
-.bg-token--5 { top: 79%; left: 9%; animation: gentleFloat 8.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.48); }
-.bg-token--6 { top: 88%; right: 11%; animation: gentleFloat 10.5s ease-in-out infinite 2.8s; }
+.bg-token--1 { top: 14%; left: 4%; animation: tokenOrbitA 10s ease-in-out infinite; }
+.bg-token--2 { top: 27%; right: 5%; animation: tokenOrbitB 12s ease-in-out infinite 1.2s; color: rgba(245, 245, 242, 0.5); }
+.bg-token--3 { top: 47%; left: 6%; animation: tokenOrbitA 11s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.54); }
+.bg-token--4 { top: 63%; right: 7%; animation: tokenOrbitB 13s ease-in-out infinite 0.7s; }
+.bg-token--5 { top: 79%; left: 9%; animation: tokenOrbitA 9.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.5); }
+.bg-token--6 { top: 88%; right: 11%; animation: tokenOrbitB 11.5s ease-in-out infinite 2.8s; }
 
 
-/* 2. HERO COMPUTER SCIENCE, 3D CODE EDITOR, TERMINAL & AI BACKDROP
+/* 2. HERO ANIMATED 3D CODE EDITOR, TERMINAL, AI & ACADEMIC BACKDROP
    -------------------------------------------------------------------------- */
 .hero-graphics-layer {
   position: absolute;
@@ -132,16 +166,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.94;
+  opacity: 0.95;
 }
 
-/* Shared 3D Window Styling for Code Editor & Terminal */
 .hero-code-editor,
 .hero-terminal-window {
   position: absolute;
   border-radius: 10px;
-  border: 1px solid rgba(90, 122, 66, 0.56);
-  background: rgba(16, 27, 19, 0.78);
+  border: 1px solid rgba(90, 122, 66, 0.58);
+  background: rgba(16, 27, 19, 0.8);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
   backdrop-filter: blur(8px);
   overflow: hidden;
@@ -151,19 +184,41 @@
 .hero-code-editor {
   top: 23%;
   left: -5%;
-  width: 11.4rem;
+  width: 11.6rem;
   transform: perspective(700px) rotateY(10deg) translateZ(-10px);
-  animation: gentleFloat 8.2s ease-in-out infinite;
+  animation: codeFloatLeft 8.5s ease-in-out infinite;
 }
 
-/* Floating Terminal Window (Lower-Right Margin) */
+.hero-code-body {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Continuous syntax highlight scanner bar sweeping across lines */
+.code-scan-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.05rem;
+  background: linear-gradient(
+    to right,
+    rgba(223, 255, 112, 0.14),
+    rgba(90, 122, 66, 0.08),
+    transparent
+  );
+  border-left: 2px solid rgba(223, 255, 112, 0.72);
+  pointer-events: none;
+  animation: codeLineScan 4.8s steps(3, end) infinite;
+}
+
+/* Floating Research Terminal Window (Lower-Right Margin) */
 .hero-terminal-window {
   bottom: 13%;
   right: -4%;
-  width: 11.6rem;
-  border-color: rgba(223, 255, 112, 0.38);
+  width: 11.8rem;
+  border-color: rgba(223, 255, 112, 0.42);
   transform: perspective(700px) rotateY(-9deg) translateZ(-8px);
-  animation: gentleFloat 9s ease-in-out infinite 1.1s;
+  animation: codeFloatRight 9.2s ease-in-out infinite 0.9s;
 }
 
 .hero-window-bar {
@@ -172,7 +227,7 @@
   gap: 0.32rem;
   padding: 0.38rem 0.58rem;
   border-bottom: 1px solid rgba(53, 71, 43, 0.65);
-  background: rgba(10, 18, 12, 0.85);
+  background: rgba(10, 18, 12, 0.88);
 }
 
 .win-dot {
@@ -181,7 +236,11 @@
   border-radius: 50%;
 }
 
-.win-dot--lime { background: #DFFF70; opacity: 0.85; }
+.win-dot--lime {
+  background: #DFFF70;
+  opacity: 0.9;
+  animation: nodePulseGlow 2.4s ease-in-out infinite;
+}
 .win-dot--olive { background: #587A42; }
 .win-dot--dark { background: #35472B; }
 
@@ -189,25 +248,54 @@
   margin-left: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.62rem;
-  color: rgba(165, 168, 159, 0.82);
+  color: rgba(165, 168, 159, 0.84);
 }
 
 .hero-code-pre {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0.52rem 0.65rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.65rem;
-  line-height: 1.48;
+  font-size: 0.64rem;
+  line-height: 1.5;
   color: #F5F5F2;
   white-space: pre;
 }
 
 .hero-terminal-body {
-  padding: 0.48rem 0.65rem;
+  padding: 0.48rem 0.65rem 0.58rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   line-height: 1.5;
   color: #F5F5F2;
+}
+
+.term-progress-track {
+  margin-top: 0.34rem;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(53, 71, 43, 0.65);
+  overflow: hidden;
+}
+
+.term-progress-fill {
+  display: block;
+  height: 100%;
+  width: 65%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #587A42, #DFFF70);
+  animation: progressLoop 5s ease-in-out infinite;
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.72rem;
+  margin-left: 0.16rem;
+  vertical-align: -1px;
+  background: #DFFF70;
+  animation: cursorBlink 1.05s steps(2, start) infinite;
 }
 
 .tok-kw { color: #DFFF70; }
@@ -215,13 +303,35 @@
 .tok-lime { color: #DFFF70; font-weight: 600; }
 .tok-muted { color: #A5A89F; }
 
+/* AI Neural Network Signal Pulses */
+.neural-pulse-edge {
+  stroke-dasharray: 10 42;
+  stroke-dashoffset: 52;
+  animation: neuralSignal 2.6s linear infinite;
+}
+
+.neural-pulse-edge--d2 {
+  animation-delay: 0.7s;
+}
+
+.nn-node {
+  animation: nodePulseGlow 2.8s ease-in-out infinite;
+}
+.nn-node--1 { animation-delay: 0s; }
+.nn-node--2 { animation-delay: 0.7s; }
+.nn-node--3 { animation-delay: 1.4s; }
+
+/* Attention Matrix Wave */
+.attn-cell {
+  animation: cellWave 3.6s ease-in-out infinite;
+}
+.attn-cell--1 { animation-delay: 0s; }
+.attn-cell--2 { animation-delay: 0.9s; }
+.attn-cell--3 { animation-delay: 1.8s; }
+
 .hero-gradcap-group {
   animation: gentleFloat 7.5s ease-in-out infinite;
   transform-origin: 66px 22px;
-}
-
-.hero-neural-group {
-  animation: pulseSoft 5.5s ease-in-out infinite;
 }
 
 .hero-book-group {
@@ -259,7 +369,7 @@
 }
 
 
-/* 3. SECTION-SPECIFIC COMPUTER SCIENCE & ACADEMIC DECOR
+/* 3. SECTION-SPECIFIC ANIMATED CS & ACADEMIC GRAPHICS
    -------------------------------------------------------------------------- */
 .section-decor {
   position: absolute;
@@ -284,28 +394,47 @@
   height: 100%;
 }
 
-.section-decor-svg--about { opacity: 0.82; }
-.section-decor-svg--edu { opacity: 0.84; }
-.section-decor-svg--skills { opacity: 0.84; }
-.section-decor-svg--projects { opacity: 0.78; }
-.section-decor-svg--contact { opacity: 0.76; }
+.section-decor-svg--about { opacity: 0.84; }
+.section-decor-svg--edu { opacity: 0.86; }
+.section-decor-svg--skills { opacity: 0.86; }
+.section-decor-svg--projects { opacity: 0.82; }
+.section-decor-svg--contact { opacity: 0.8; }
 
-/* Education Equation Badges */
+.about-paper-group {
+  animation: gentleFloat 10s ease-in-out infinite;
+}
+
+/* Research paper live chart bars */
+.chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: barEqualize 3.8s ease-in-out infinite;
+}
+.chart-bar--1 { animation-delay: 0s; }
+.chart-bar--2 { animation-delay: 0.55s; }
+.chart-bar--3 { animation-delay: 1.1s; }
+.chart-bar--4 { animation-delay: 1.65s; }
+
+/* Education floating emblem & drifting CS equations */
+.edu-emblem-group {
+  animation: gentleFloat 8.8s ease-in-out infinite;
+}
+
 .decor-cs-note {
   position: absolute;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.72rem;
-  color: rgba(165, 168, 159, 0.78);
+  color: rgba(165, 168, 159, 0.8);
   padding: 0.22rem 0.56rem;
   border-radius: 6px;
   border: 1px solid rgba(53, 71, 43, 0.55);
-  background: rgba(16, 27, 19, 0.65);
+  background: rgba(16, 27, 19, 0.68);
 }
 
 .decor-cs-note--edu1 {
   bottom: 18%;
   right: 18%;
-  color: rgba(223, 255, 112, 0.68);
+  color: rgba(223, 255, 112, 0.72);
   animation: gentleFloat 9s ease-in-out infinite;
 }
 
@@ -314,6 +443,22 @@
   right: 22%;
   animation: gentleFloat 10.2s ease-in-out infinite 1.2s;
 }
+
+/* Binary Search Tree cascading traversal highlight */
+.bst-edge-active {
+  stroke-dasharray: 8 24;
+  stroke-dashoffset: 32;
+  animation: bstTravel 3.2s linear infinite;
+}
+.bst-edge-active--d2 { animation-delay: 0.9s; }
+
+.bst-node {
+  animation: nodePulseGlow 3.2s ease-in-out infinite;
+}
+.bst-node--root { animation-delay: 0s; }
+.bst-node--l1 { animation-delay: 0.8s; }
+.bst-node--l2 { animation-delay: 1.6s; }
+.bst-node--leaf { animation-delay: 2.2s; }
 
 /* Skills Algorithm Matrix Grid & Language Symbols */
 .decor-grid-patch--skills {
@@ -328,14 +473,14 @@
   background-size: 28px 28px;
   mask-image: radial-gradient(circle at center, #000 30%, transparent 78%);
   -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 78%);
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .decor-code-symbol {
   position: absolute;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-weight: 500;
-  color: rgba(223, 255, 112, 0.36);
+  color: rgba(223, 255, 112, 0.38);
   letter-spacing: 0.02em;
   user-select: none;
 }
@@ -344,18 +489,18 @@
   bottom: 12%;
   left: 5%;
   font-size: 0.85rem;
-  animation: gentleFloat 8s ease-in-out infinite;
+  animation: tokenOrbitA 8s ease-in-out infinite;
 }
 
 .decor-code-symbol--2 {
   top: 16%;
   left: 34%;
   font-size: 0.9rem;
-  color: rgba(165, 168, 159, 0.42);
-  animation: gentleFloat 9.5s ease-in-out infinite 1.6s;
+  color: rgba(165, 168, 159, 0.44);
+  animation: tokenOrbitB 9.5s ease-in-out infinite 1.6s;
 }
 
-/* Projects Soft Ambient Forest Lighting */
+/* Projects ML Trendline, Pipeline Stage Highlights & DB Stack */
 .decor-projects-glow {
   position: absolute;
   top: 18%;
@@ -371,6 +516,23 @@
     transparent 78%
   );
   filter: blur(60px);
+}
+
+.ml-trend-line {
+  stroke-dasharray: 84;
+  stroke-dashoffset: 84;
+  animation: drawLoop 4.5s ease-in-out infinite;
+}
+
+.pipe-stage {
+  animation: stageCycle 4.5s ease-in-out infinite;
+}
+.pipe-stage--1 { animation-delay: 0s; }
+.pipe-stage--2 { animation-delay: 1.5s; }
+.pipe-stage--3 { animation-delay: 3s; }
+
+.db-cylinder-stack {
+  animation: pulseSoft 6s ease-in-out infinite;
 }
 
 /* Contact Terminal Prompt & Soft Glow */
@@ -397,8 +559,8 @@
   right: 6%;
   padding: 0.65rem 0.9rem;
   border-radius: 10px;
-  border: 1px solid rgba(90, 122, 66, 0.45);
-  background: rgba(16, 27, 19, 0.68);
+  border: 1px solid rgba(90, 122, 66, 0.48);
+  background: rgba(16, 27, 19, 0.72);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.72rem;
   line-height: 1.5;
@@ -411,43 +573,115 @@
 /* 4. ANIMATION KEYFRAMES
    -------------------------------------------------------------------------- */
 @keyframes gentleFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes codeFloatLeft {
+  0%, 100% { transform: perspective(700px) rotateY(10deg) translate3d(0, 0, -10px); }
+  50% { transform: perspective(700px) rotateY(12deg) translate3d(0, -9px, -6px); }
+}
+
+@keyframes codeFloatRight {
+  0%, 100% { transform: perspective(700px) rotateY(-9deg) translate3d(0, 0, -8px); }
+  50% { transform: perspective(700px) rotateY(-11deg) translate3d(0, -8px, -4px); }
+}
+
+@keyframes tokenOrbitA {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.75; }
+  50% { transform: translate3d(10px, -12px, 0); opacity: 1; }
+}
+
+@keyframes tokenOrbitB {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.7; }
+  50% { transform: translate3d(-10px, -10px, 0); opacity: 1; }
+}
+
+@keyframes codeLineScan {
+  0% { top: 0.45rem; opacity: 0.9; }
+  33% { top: 1.42rem; opacity: 0.9; }
+  66% { top: 2.38rem; opacity: 0.9; }
+  100% { top: 0.45rem; opacity: 0.9; }
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes progressLoop {
+  0% { width: 22%; opacity: 0.75; }
+  70% { width: 94%; opacity: 1; }
+  100% { width: 22%; opacity: 0.75; }
+}
+
+@keyframes streamFlow {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes streamFlowLong {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes streamFlowRev {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes streamFlowShort {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes dashDrift {
+  to { stroke-dashoffset: -110; }
+}
+
+@keyframes neuralSignal {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes bstTravel {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawLoop {
+  0% { stroke-dashoffset: 84; opacity: 0.4; }
+  55%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 84; opacity: 0.4; }
+}
+
+@keyframes barEqualize {
+  0%, 100% { transform: scaleY(0.76); opacity: 0.75; }
+  50% { transform: scaleY(1.1); opacity: 1; }
+}
+
+@keyframes cellWave {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes nodePulseGlow {
+  0%, 100% { stroke-opacity: 0.6; filter: drop-shadow(0 0 0 rgba(223, 255, 112, 0)); }
+  50% { stroke-opacity: 1; filter: drop-shadow(0 0 6px rgba(223, 255, 112, 0.55)); }
+}
+
+@keyframes stageCycle {
+  0%, 100% { stroke-opacity: 0.45; }
+  35% { stroke-opacity: 1; }
 }
 
 @keyframes pulseSoft {
-  0%, 100% {
-    opacity: 0.78;
-  }
-  50% {
-    opacity: 1;
-  }
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
 }
 
 @keyframes driftGlowA {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(24px, -18px, 0) scale(1.06);
-    opacity: 1;
-  }
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  100% { transform: translate3d(24px, -18px, 0) scale(1.06); opacity: 1; }
 }
 
 @keyframes driftGlowB {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.78;
-  }
-  100% {
-    transform: translate3d(-20px, 22px, 0) scale(1.05);
-    opacity: 0.96;
-  }
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+  100% { transform: translate3d(-20px, 22px, 0) scale(1.05); opacity: 0.96; }
 }
 
 
@@ -499,14 +733,31 @@
 @media (prefers-reduced-motion: reduce) {
   .bg-orb-glow,
   .bg-token,
+  .svg-flow-stream,
+  .git-node,
+  .git-feature-arc,
   .hero-code-editor,
+  .code-scan-bar,
   .hero-terminal-window,
+  .win-dot--lime,
+  .term-progress-fill,
+  .term-cursor,
+  .neural-pulse-edge,
+  .nn-node,
+  .attn-cell,
   .hero-gradcap-group,
-  .hero-neural-group,
   .hero-book-group,
   .hero-formula,
+  .about-paper-group,
+  .chart-bar,
+  .edu-emblem-group,
   .decor-cs-note,
+  .bst-edge-active,
+  .bst-node,
   .decor-code-symbol,
+  .ml-trend-line,
+  .pipe-stage,
+  .db-cylinder-stack,
   .decor-contact-terminal {
     animation: none !important;
   }
