@@ -1,11 +1,11 @@
 /* ==========================================================================
    BACKGROUND-GRAPHICS.CSS
-   Pure CSS + SVG Education, Technology & Research Backdrop
-   Zero space/planet/star/zodiac spheres — Academic + AI + Systems Engineering
+   Computer Science, Software Engineering, AI/ML & Academic Backdrop
+   Pure CSS + SVG — Zero electrical circuits, hardware, planets, or stars
    Palette: #030504 | #101B13 | #35472B | #DFFF70 | #F5F5F2 | #A5A89F
    ========================================================================== */
 
-/* 1. GLOBAL AMBIENT CANVAS & PCB CIRCUIT LAYER
+/* 1. GLOBAL AMBIENT CANVAS & GIT WORKFLOW / BINARY STREAM LAYER
    -------------------------------------------------------------------------- */
 .ambient-backdrop {
   position: fixed;
@@ -16,7 +16,6 @@
   background-color: #030504;
 }
 
-/* Soft Forest-Green Radial Illumination Blobs */
 .bg-orb-glow {
   position: absolute;
   border-radius: 50%;
@@ -67,7 +66,7 @@
   animation: driftGlowA 22s ease-in-out infinite alternate-reverse;
 }
 
-/* Precision Technical Blueprint Grid */
+/* Precision Data & Matrix Grid */
 .bg-grid-pattern {
   position: absolute;
   inset: 0;
@@ -80,17 +79,17 @@
   opacity: 0.72;
 }
 
-/* Global Orthogonal PCB Circuit SVG */
-.bg-global-circuits {
+/* Git Branching & Software Workflow Ribbons */
+.bg-cs-workflow {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.62;
+  opacity: 0.65;
 }
 
-/* Academic & Code Backdrop Markers */
-.bg-tech-tokens {
+/* Floating Binary Numbers, Code & CS Markers */
+.bg-cs-tokens {
   position: absolute;
   inset: 0;
 }
@@ -98,30 +97,30 @@
 .bg-token {
   position: absolute;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  color: rgba(223, 255, 112, 0.42);
-  padding: 0.24rem 0.56rem;
+  letter-spacing: 0.04em;
+  color: rgba(223, 255, 112, 0.46);
+  padding: 0.24rem 0.58rem;
   border-radius: 6px;
-  border: 1px solid rgba(53, 71, 43, 0.45);
-  background: rgba(16, 27, 19, 0.48);
+  border: 1px solid rgba(53, 71, 43, 0.48);
+  background: rgba(16, 27, 19, 0.52);
   backdrop-filter: blur(4px);
 }
 
-.bg-token--1 { top: 14%; left: 5%; animation: gentleFloat 9s ease-in-out infinite; }
-.bg-token--2 { top: 28%; right: 6%; animation: gentleFloat 11s ease-in-out infinite 1.2s; }
-.bg-token--3 { top: 48%; left: 7%; animation: gentleFloat 10s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.52); }
-.bg-token--4 { top: 64%; right: 8%; animation: gentleFloat 12s ease-in-out infinite 0.7s; }
-.bg-token--5 { top: 79%; left: 10%; animation: gentleFloat 8.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.46); }
-.bg-token--6 { top: 88%; right: 12%; animation: gentleFloat 10.5s ease-in-out infinite 2.8s; }
+.bg-token--1 { top: 14%; left: 4%; animation: gentleFloat 9s ease-in-out infinite; }
+.bg-token--2 { top: 27%; right: 5%; animation: gentleFloat 11s ease-in-out infinite 1.2s; color: rgba(245, 245, 242, 0.48); }
+.bg-token--3 { top: 47%; left: 6%; animation: gentleFloat 10s ease-in-out infinite 2.1s; color: rgba(165, 168, 159, 0.52); }
+.bg-token--4 { top: 63%; right: 7%; animation: gentleFloat 12s ease-in-out infinite 0.7s; }
+.bg-token--5 { top: 79%; left: 9%; animation: gentleFloat 8.5s ease-in-out infinite 1.8s; color: rgba(165, 168, 159, 0.48); }
+.bg-token--6 { top: 88%; right: 11%; animation: gentleFloat 10.5s ease-in-out infinite 2.8s; }
 
 
-/* 2. HERO EDUCATION + AI + RESEARCH STAGE GRAPHICS
+/* 2. HERO COMPUTER SCIENCE, 3D CODE EDITOR, TERMINAL & AI BACKDROP
    -------------------------------------------------------------------------- */
 .hero-graphics-layer {
   position: absolute;
-  inset: -6% -8% -4% -8%;
+  inset: -6% -10% -4% -10%;
   z-index: 1;
   pointer-events: none;
   transform-style: preserve-3d;
@@ -136,9 +135,89 @@
   opacity: 0.94;
 }
 
+/* Shared 3D Window Styling for Code Editor & Terminal */
+.hero-code-editor,
+.hero-terminal-window {
+  position: absolute;
+  border-radius: 10px;
+  border: 1px solid rgba(90, 122, 66, 0.56);
+  background: rgba(16, 27, 19, 0.78);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+/* Floating 3D Code Editor Window (Left Margin) */
+.hero-code-editor {
+  top: 23%;
+  left: -5%;
+  width: 11.4rem;
+  transform: perspective(700px) rotateY(10deg) translateZ(-10px);
+  animation: gentleFloat 8.2s ease-in-out infinite;
+}
+
+/* Floating Terminal Window (Lower-Right Margin) */
+.hero-terminal-window {
+  bottom: 13%;
+  right: -4%;
+  width: 11.6rem;
+  border-color: rgba(223, 255, 112, 0.38);
+  transform: perspective(700px) rotateY(-9deg) translateZ(-8px);
+  animation: gentleFloat 9s ease-in-out infinite 1.1s;
+}
+
+.hero-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.38rem 0.58rem;
+  border-bottom: 1px solid rgba(53, 71, 43, 0.65);
+  background: rgba(10, 18, 12, 0.85);
+}
+
+.win-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+}
+
+.win-dot--lime { background: #DFFF70; opacity: 0.85; }
+.win-dot--olive { background: #587A42; }
+.win-dot--dark { background: #35472B; }
+
+.win-title {
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  color: rgba(165, 168, 159, 0.82);
+}
+
+.hero-code-pre {
+  margin: 0;
+  padding: 0.52rem 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  line-height: 1.48;
+  color: #F5F5F2;
+  white-space: pre;
+}
+
+.hero-terminal-body {
+  padding: 0.48rem 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  line-height: 1.5;
+  color: #F5F5F2;
+}
+
+.tok-kw { color: #DFFF70; }
+.tok-fn { color: #9FC27A; }
+.tok-lime { color: #DFFF70; font-weight: 600; }
+.tok-muted { color: #A5A89F; }
+
 .hero-gradcap-group {
   animation: gentleFloat 7.5s ease-in-out infinite;
-  transform-origin: 70px 24px;
+  transform-origin: 66px 22px;
 }
 
 .hero-neural-group {
@@ -149,50 +228,38 @@
   animation: gentleFloat 8.5s ease-in-out infinite 1s;
 }
 
-.hero-chart-group {
-  animation: gentleFloat 9s ease-in-out infinite 0.6s;
-}
-
-/* Floating Math & Computer Science Formulas Around Hero Outer Framing */
+/* Floating Math & Complexity Chips */
 .hero-formula {
   position: absolute;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: rgba(245, 245, 242, 0.78);
-  padding: 0.28rem 0.62rem;
+  color: rgba(223, 255, 112, 0.88);
+  padding: 0.25rem 0.58rem;
   border-radius: 999px;
   border: 1px solid rgba(90, 122, 66, 0.55);
-  background: rgba(16, 27, 19, 0.74);
+  background: rgba(16, 27, 19, 0.76);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(6px);
   white-space: nowrap;
 }
 
 .hero-formula--1 {
-  top: 23%;
-  left: -4%;
-  border-color: rgba(223, 255, 112, 0.42);
-  color: rgba(223, 255, 112, 0.88);
-  animation: gentleFloat 7.2s ease-in-out infinite 0.4s;
+  bottom: 12%;
+  left: 2%;
+  animation: gentleFloat 7.4s ease-in-out infinite 0.4s;
 }
 
 .hero-formula--2 {
   top: 49%;
-  right: -4%;
-  animation: gentleFloat 8.2s ease-in-out infinite 1.4s;
-}
-
-.hero-formula--3 {
-  bottom: 13%;
-  left: 2%;
-  color: rgba(165, 168, 159, 0.85);
-  animation: gentleFloat 9.4s ease-in-out infinite 2s;
+  right: -3%;
+  color: rgba(245, 245, 242, 0.8);
+  animation: gentleFloat 8.4s ease-in-out infinite 1.4s;
 }
 
 
-/* 3. SECTION-SPECIFIC ACADEMIC & ENGINEERING DECOR
+/* 3. SECTION-SPECIFIC COMPUTER SCIENCE & ACADEMIC DECOR
    -------------------------------------------------------------------------- */
 .section-decor {
   position: absolute;
@@ -217,27 +284,38 @@
   height: 100%;
 }
 
-.section-decor-svg--about {
-  opacity: 0.78;
+.section-decor-svg--about { opacity: 0.82; }
+.section-decor-svg--edu { opacity: 0.84; }
+.section-decor-svg--skills { opacity: 0.84; }
+.section-decor-svg--projects { opacity: 0.78; }
+.section-decor-svg--contact { opacity: 0.76; }
+
+/* Education Equation Badges */
+.decor-cs-note {
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: rgba(165, 168, 159, 0.78);
+  padding: 0.22rem 0.56rem;
+  border-radius: 6px;
+  border: 1px solid rgba(53, 71, 43, 0.55);
+  background: rgba(16, 27, 19, 0.65);
 }
 
-.section-decor-svg--edu {
-  opacity: 0.8;
+.decor-cs-note--edu1 {
+  bottom: 18%;
+  right: 18%;
+  color: rgba(223, 255, 112, 0.68);
+  animation: gentleFloat 9s ease-in-out infinite;
 }
 
-.section-decor-svg--skills {
-  opacity: 0.82;
+.decor-cs-note--edu2 {
+  top: 22%;
+  right: 22%;
+  animation: gentleFloat 10.2s ease-in-out infinite 1.2s;
 }
 
-.section-decor-svg--projects {
-  opacity: 0.72;
-}
-
-.section-decor-svg--contact {
-  opacity: 0.78;
-}
-
-/* Skills Blueprint Grid Patch & Programming Symbols */
+/* Skills Algorithm Matrix Grid & Language Symbols */
 .decor-grid-patch--skills {
   position: absolute;
   top: 8%;
@@ -256,24 +334,24 @@
 .decor-code-symbol {
   position: absolute;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-weight: 600;
-  color: rgba(223, 255, 112, 0.24);
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: rgba(223, 255, 112, 0.36);
+  letter-spacing: 0.02em;
   user-select: none;
 }
 
 .decor-code-symbol--1 {
-  bottom: 14%;
-  left: 6%;
-  font-size: 1.5rem;
+  bottom: 12%;
+  left: 5%;
+  font-size: 0.85rem;
   animation: gentleFloat 8s ease-in-out infinite;
 }
 
 .decor-code-symbol--2 {
-  top: 18%;
-  left: 36%;
-  font-size: 1.2rem;
-  color: rgba(90, 122, 66, 0.48);
+  top: 16%;
+  left: 34%;
+  font-size: 0.9rem;
+  color: rgba(165, 168, 159, 0.42);
   animation: gentleFloat 9.5s ease-in-out infinite 1.6s;
 }
 
@@ -295,7 +373,7 @@
   filter: blur(60px);
 }
 
-/* Contact Soft Radial Illumination */
+/* Contact Terminal Prompt & Soft Glow */
 .decor-contact-glow {
   position: absolute;
   bottom: -10%;
@@ -311,6 +389,22 @@
     transparent 80%
   );
   filter: blur(55px);
+}
+
+.decor-contact-terminal {
+  position: absolute;
+  top: 22%;
+  right: 6%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(90, 122, 66, 0.45);
+  background: rgba(16, 27, 19, 0.68);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #F5F5F2;
+  backdrop-filter: blur(6px);
+  animation: gentleFloat 9s ease-in-out infinite;
 }
 
 
@@ -360,7 +454,7 @@
 /* 5. RESPONSIVE & REDUCED MOTION
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .bg-tech-tokens {
+  .bg-cs-tokens {
     display: none;
   }
 
@@ -368,19 +462,21 @@
     inset: -2% -4% 0 -4%;
   }
 
-  .hero-formula--1 {
-    left: 2%;
+  .hero-code-editor {
+    left: 0;
     top: 16%;
+    width: 9.8rem;
   }
 
-  .hero-formula--2 {
-    right: 2%;
-    top: 44%;
-  }
-
-  .hero-formula--3 {
-    left: 4%;
+  .hero-terminal-window {
+    right: 0;
     bottom: 10%;
+    width: 10.2rem;
+  }
+
+  .decor-cs-note,
+  .decor-contact-terminal {
+    display: none;
   }
 
   .section-decor-svg--about,
@@ -392,11 +488,9 @@
 }
 
 @media (max-width: 600px) {
-  .hero-formula {
-    font-size: 0.68rem;
-    padding: 0.22rem 0.48rem;
-  }
-
+  .hero-code-editor,
+  .hero-terminal-window,
+  .hero-formula,
   .decor-code-symbol {
     display: none;
   }
@@ -405,12 +499,15 @@
 @media (prefers-reduced-motion: reduce) {
   .bg-orb-glow,
   .bg-token,
+  .hero-code-editor,
+  .hero-terminal-window,
   .hero-gradcap-group,
   .hero-neural-group,
   .hero-book-group,
-  .hero-chart-group,
   .hero-formula,
-  .decor-code-symbol {
+  .decor-cs-note,
+  .decor-code-symbol,
+  .decor-contact-terminal {
     animation: none !important;
   }
 
