@@ -537,8 +537,14 @@ img {
 .contact-btn {
   position: relative;
   transform-style: preserve-3d;
+  will-change: transform;
   box-shadow: 0 12px 30px -14px rgba(212, 120, 91, 0.22),
     0 8px 20px -14px rgba(20, 19, 18, 0.14);
+}
+
+.project-body,
+.education-body {
+  transform: translateZ(12px);
 }
 
 .education-card::before,
@@ -878,6 +884,100 @@ img {
 
 .footer-link:hover {
   color: var(--accent-strong);
+}
+
+/* ==========================================================================
+   INTERACTIVE CUSTOM CURSOR & PARTICLE TRAIL (Desktop Fine Pointer Only)
+   ========================================================================== */
+@media (pointer: fine) and (hover: hover) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [contenteditable] {
+    cursor: text;
+  }
+}
+
+.cursor-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  z-index: 9999;
+}
+
+.custom-cursor-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--text);
+  box-shadow: 0 0 10px rgba(212, 120, 91, 0.45);
+  transition: opacity 180ms ease, width 180ms ease, height 180ms ease,
+    background-color 180ms ease;
+}
+
+.custom-cursor-dot.is-active {
+  opacity: 1;
+}
+
+.custom-cursor-dot.is-hover {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent-strong);
+}
+
+.custom-cursor-dot.is-pressed {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(212, 120, 91, 0.58);
+  background: rgba(212, 120, 91, 0.04);
+  z-index: 9998;
+  transition: opacity 220ms ease, width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.custom-cursor-ring.is-active {
+  opacity: 1;
+}
+
+.custom-cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  border-color: var(--accent-strong);
+  background: rgba(212, 120, 91, 0.11);
+}
+
+.custom-cursor-ring.is-pressed {
+  width: 26px;
+  height: 26px;
+}
+
+.custom-cursor-dot.is-hidden,
+.custom-cursor-ring.is-hidden {
+  opacity: 0 !important;
 }
 
 /* ==========================================================================
