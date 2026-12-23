@@ -1,32 +1,25 @@
 /**
  * PORTFOLIO CONTENT CONFIGURATION
  * -------------------------------------------------------------------------
- * Edit this file to update any text, image path, project, education entry,
- * certification, or profile link on your portfolio website.
- *
- * Image tips:
- * - Place your image files inside the `portfolio/images/` folder.
- * - Update the `src` paths below if you use different filenames or extensions
- *   (e.g., .png, .webp, .jpeg).
- * - If an image file is missing, the website automatically shows a clean
- *   neutral placeholder instead of a broken image.
+ * Edit this file to update any text, project, skill, education entry, or
+ * contact link on the portfolio website.
  */
 
 window.PORTFOLIO_DATA = {
   meta: {
-    siteTitle: "Venkat Sai Kadavakuduru | Portfolio",
-    brandInitials: "VSK",
-    brandName: "Venkat Sai",
-    footerNote: "Built for Venkat Sai Kadavakuduru"
+    siteTitle: "Venkat Sai Kadavakuduru",
+    description:
+      "Portfolio of Venkat Sai Kadavakuduru — Computer Science & Engineering Graduate from Mohan Babu University interested in AI, LLMs, and Software Development.",
+    brandMark: "VS.",
+    footerText: "© 2026 Venkat Sai Kadavakuduru"
   },
 
   hero: {
-    name: "Venkat Sai Kadavakuduru",
-    role: "Computer Science Student · Aspiring Web Developer",
-    location: "Ongole",
-    availabilityBadge: "Computer Science & Engineering · Ongole",
-    intro:
-      "Crafting clean web apps with Java, SQL & modern code.",
+    firstName: "VENKAT SAI",
+    lastName: "KADAVAKUDURU",
+    subtitle: "Computer Science & Engineering Graduate",
+    tagline:
+      "Interested in building intelligent software and AI-powered experiences.",
     primaryCta: {
       label: "View Projects",
       href: "#projects"
@@ -34,239 +27,87 @@ window.PORTFOLIO_DATA = {
     secondaryCta: {
       label: "Contact Me",
       href: "#contact"
-    },
-    vfxBackground: "images/hero-vfx-bg.jpg",
-    glassLogo: "images/venkat-logo-glass.png",
-    portrait: {
-      src: "images/portrait-cutout.png",
-      alt: "Portrait photograph of Venkat Sai Kadavakuduru",
-      placeholderTitle: "Portrait Photo Placeholder",
-      placeholderHint: "Add your photo at portfolio/images/portrait-cutout.png"
-    },
-    quickStats: []
+    }
   },
 
   about: {
-    heading: "About Me",
-    subheading: "Academic focus, technical interests, and continuous learning.",
-    paragraphs: [
-      "I am pursuing a Bachelor of Technology in Computer Science and Engineering at Mohan Babu University (2022–2026). My studies center on programming fundamentals, database management, and modern web technologies.",
-      "I enjoy building practical, easy-to-navigate web applications and learning how front-end interfaces connect with back-end logic and databases. Through coursework, virtual internship experience, and self-paced certifications, I remain committed to steady, hands-on growth as an aspiring web developer."
-    ],
-    highlights: [
+    heading: "About",
+    summary:
+      "A Computer Science and Engineering graduate from Mohan Babu University, interested in software engineering, artificial intelligence and emerging technologies."
+  },
+
+  education: {
+    heading: "Education",
+    items: [
       {
-        label: "Degree Focus",
-        value: "B.Tech in Computer Science & Engineering"
-      },
-      {
-        label: "Primary Location",
-        value: "Ongole"
-      },
-      {
-        label: "Core Interests",
-        value: "Web Development, Java & Databases"
+        institution: "Mohan Babu University",
+        degree: "B.Tech – Computer Science and Engineering",
+        meta: "2026 | CGPA: 7.89"
       }
     ]
   },
 
   skills: {
-    heading: "Technical Skills",
-    subheading: "Core languages, web technologies, databases, and tools.",
-    categories: [
+    heading: "Skills",
+    rows: [
       {
-        title: "Programming",
-        items: ["Java", "SQL"]
+        category: "Programming",
+        items: ["Java", "Python", "C++"]
       },
       {
-        title: "Web Development",
+        category: "AI & ML",
+        items: ["LLMs", "Machine Learning"]
+      },
+      {
+        category: "Development",
         items: ["HTML", "CSS", "JavaScript"]
       },
       {
-        title: "Database",
-        items: ["PostgreSQL"]
-      },
-      {
-        title: "Tools",
-        items: ["VS Code"]
-      }
-    ]
-  },
-
-  experience: {
-    heading: "Experience",
-    subheading: "Practical full-stack internship experience.",
-    items: [
-      {
-        organization: "EduSkills",
-        role: "Web Full Stack Developer Virtual Internship",
-        period: "May 2025 – June 2025",
-        type: "Virtual Internship",
-        bullets: [
-          "Worked on full stack development workflows.",
-          "Built responsive applications using HTML5, CSS3, JavaScript, React.js, Node.js, and MongoDB.",
-          "Worked with authentication and session management.",
-          "Used Git and GitHub."
-        ],
-        technologies: [
-          "HTML5",
-          "CSS3",
-          "JavaScript",
-          "React.js",
-          "Node.js",
-          "MongoDB",
-          "Git",
-          "GitHub"
-        ]
+        category: "Tools",
+        items: ["Git", "GitHub"]
       }
     ]
   },
 
   projects: {
     heading: "Projects",
-    subheading:
-      "Selected coursework and personal projects. Update descriptions, technologies, and links anytime in data/portfolio-data.js.",
     items: [
       {
         id: "credit-card-fraud-detection",
         title: "Credit-Card-Fraud-Detection-System",
+        description:
+          "Credit card fraud detection system implemented in Jupyter Notebook.",
         technologies: ["Jupyter Notebook"],
-        // Leave description as "" or replace with your own summary when ready
-        description: "",
-        descriptionPlaceholder:
-          "Project description placeholder: Add a short summary of your Credit-Card-Fraud-Detection-System project in data/portfolio-data.js.",
-        additionalTechPlaceholder:
-          "Add additional libraries or tools used (optional)",
-        image: {
-          src: "images/project-credit-card-fraud.jpg",
-          alt: "Project visual for Credit-Card-Fraud-Detection-System",
-          placeholderTitle: "Project Photo Placeholder",
-          placeholderHint:
-            "Add your project image at portfolio/images/project-credit-card-fraud.jpg"
-        },
-        links: {
-          repoUrl: "https://github.com/VENKATSAI-KADAVAKUDURU/Credit-Card-Fraud-Detection-System.git",
-          repoLabel: "Repository"
-        }
+        repoUrl:
+          "https://github.com/VENKATSAI-KADAVAKUDURU/Credit-Card-Fraud-Detection-System.git"
       },
       {
         id: "talk-translate",
         title: "Talk-Translate",
+        description: "Language translation application built with Python.",
         technologies: ["Python"],
-        // Leave description as "" or replace with your own summary when ready
-        description: "",
-        descriptionPlaceholder:
-          "Project description placeholder: Add a short summary of your Talk-Translate project in data/portfolio-data.js.",
-        additionalTechPlaceholder:
-          "Add additional libraries or tools used (optional)",
-        image: {
-          src: "images/project-talk-translate.png",
-          alt: "Project visual for Talk-Translate",
-          placeholderTitle: "Project Photo Placeholder",
-          placeholderHint:
-            "Add your project image at portfolio/images/project-talk-translate.png"
-        },
-        links: {
-          repoUrl: "https://github.com/VENKATSAI-KADAVAKUDURU/Talk-Translate.git",
-          repoLabel: "Repository",
-          demoUrl: "", // Optional live demo URL
-          demoLabel: "Live Demo"
-        }
-      }
-    ]
-  },
-
-  education: {
-    heading: "Education",
-    subheading: "Academic background and institutions attended.",
-    items: [
-      {
-        institution: "Mohan Babu University",
-        program: "B.Tech in Computer Science and Engineering",
-        period: "October 2022 – April 2026",
-        scoreLabel: "CGPA",
-        scoreValue: "7.7",
-        image: {
-          src: "images/mohan-babu-university.jpg",
-          alt: "Graduation poster featuring Mohan Babu University",
-          placeholderTitle: "University Photo Placeholder",
-          placeholderHint:
-            "Add your photo at portfolio/images/mohan-babu-university.jpg"
-        }
-      },
-      {
-        institution: "Sri Sarswati Jr College",
-        program: "Intermediate, MPC",
-        period: "June 2020 – April 2022",
-        scoreLabel: "Percentage",
-        scoreValue: "48%",
-        image: {
-          src: "images/sri-sarswati-jr-college.jpg",
-          alt: "Intermediate poster featuring Sri Sarswathi Junior College Ongole",
-          placeholderTitle: "College Photo Placeholder",
-          placeholderHint:
-            "Add your photo at portfolio/images/sri-sarswati-jr-college.jpg"
-        }
-      },
-      {
-        institution: "Ongole Public School",
-        program: "SSC",
-        period: "June 2019 – April 2020",
-        scoreLabel: "Percentage",
-        scoreValue: "75%",
-        image: {
-          src: "images/ongole-public-school.jpg",
-          alt: "Schooling poster featuring Ongole Public School",
-          placeholderTitle: "School Photo Placeholder",
-          placeholderHint:
-            "Add your photo at portfolio/images/ongole-public-school.jpg"
-        }
-      }
-    ]
-  },
-
-  certifications: {
-    heading: "Certifications",
-    subheading: "Completed foundational courses and technical certifications.",
-    items: [
-      {
-        title: "Python Essentials",
-        issuer: "Cisco Networking"
-      },
-      {
-        title: "Data Structures and Algorithms",
-        issuer: "Infosys Springboard"
-      },
-      {
-        title: "Introduction to Cyber Security",
-        issuer: "Cisco Networking"
+        repoUrl: "https://github.com/VENKATSAI-KADAVAKUDURU/Talk-Translate.git"
       }
     ]
   },
 
   contact: {
-    heading: "Contact",
-    subheading:
-      "Get in touch via email or phone, or add your profile links in data/portfolio-data.js.",
-    email: "kadavakuduruvenkatsai@gmail.com",
-    phone: "+91 7981406212",
-    phoneHref: "tel:+917981406212",
-    location: "Ongole",
-    profiles: [
-      {
-        platform: "LinkedIn",
-        url: "https://www.linkedin.com/in/venkat-sai-kadavakuduru-44941b344/",
-        placeholderText: "Add LinkedIn profile URL in data/portfolio-data.js"
-      },
-      {
-        platform: "GitHub",
-        url: "https://github.com/VENKATSAI-KADAVAKUDURU",
-        placeholderText: "Add GitHub profile URL in data/portfolio-data.js"
-      },
-      {
-        platform: "Other Profile",
-        url: "https://www.linkedin.com/in/venkat-sai-kadavakuduru-44941b344/",
-        placeholderText: "Add another profile link (optional)"
-      }
-    ]
+    heading: "Let’s create something meaningful.",
+    whatsapp: {
+      label: "WhatsApp",
+      url: "https://wa.me/917981406212"
+    },
+    gmail: {
+      label: "Gmail",
+      url: "mailto:kadavakuduruvenkatsai@gmail.com"
+    },
+    linkedin: {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/venkat-sai-kadavakuduru-44941b344/"
+    },
+    github: {
+      label: "GitHub",
+      url: "https://github.com/VENKATSAI-KADAVAKUDURU"
+    }
   }
 };

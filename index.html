@@ -1,404 +1,151 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venkat Sai Kadavakuduru</title>
     <meta
       name="description"
-      content="Personal portfolio of Venkat Sai Kadavakuduru, Computer Science student and aspiring web developer based in Ongole."
+      content="Portfolio of Venkat Sai Kadavakuduru — Computer Science & Engineering Graduate from Mohan Babu University interested in AI, LLMs, and Software Development."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Venkat Sai Kadavakuduru | Portfolio" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0c" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Venkat Sai Kadavakuduru" />
     <meta
       property="og:description"
-      content="Computer Science student and aspiring web developer based in Ongole."
+      content="Computer Science & Engineering Graduate interested in building intelligent software and AI-powered experiences."
     />
-    <meta property="og:image" content="images/portrait-cutout.png" />
-    <title>Venkat Sai Kadavakuduru | Portfolio</title>
-    <link rel="icon" type="image/png" href="images/portrait-cutout.png" />
+    <meta property="og:type" content="website" />
 
-    <!-- Font: Urbanist -->
+    <!-- Font: Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="css/styles.css" />
-    <script defer src="data/portfolio-data.js"></script>
-    <script defer src="js/main.js"></script>
+    <script src="data/portfolio-data.js" defer></script>
+    <script src="js/main.js" defer></script>
   </head>
   <body>
-    <!-- Ambient VFX & Cursor Layers -->
-    <div class="page-vfx-layer" aria-hidden="true">
-      <div class="page-vfx-img" id="page-vfx-bg"></div>
-      <div class="page-vfx-grid"></div>
-    </div>
-    <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
-    <div class="custom-pointer-ring" id="custom-pointer-ring" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <a class="skip-link" href="#home">Skip to main content</a>
-
-    <!-- Floating Centered Pill Navigation -->
-    <header class="site-header" id="top">
-      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-      <div class="nav-pill-wrap">
-        <a href="#home" class="brand" aria-label="Venkat Sai Kadavakuduru Home">
-          <span class="brand-mark" id="brand-mark">V</span>
-        </a>
+    <!-- Minimal Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" id="nav-brand">VS.</a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a class="nav-link active" href="#home">Home</a></li>
-            <li><a class="nav-link" href="#projects">Work</a></li>
-            <li><a class="nav-link" href="#experience">Timeline</a></li>
-            <li><a class="nav-link" href="#about">About</a></li>
-            <li><a class="nav-link" href="#contact">Contact</a></li>
-          </ul>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </nav>
 
-        <div class="header-actions">
-          <button
-            type="button"
-            class="icon-btn"
-            id="theme-toggle"
-            aria-label="Toggle color theme"
-            aria-pressed="true"
-            title="Switch dark/light theme"
-          >
-            <svg
-              class="icon-sun"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-            <svg
-              class="icon-moon"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-          </button>
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span>Menu</span>
+        </button>
+      </div>
 
-          <button
-            type="button"
-            class="icon-btn mobile-menu-btn"
-            id="mobile-menu-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-nav"
-          >
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav-inner">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
-      </div>
-
-      <!-- Mobile Navigation Drawer -->
-      <div class="mobile-nav" id="mobile-nav" hidden>
-        <nav aria-label="Mobile navigation">
-          <ul class="mobile-nav-list">
-            <li><a class="mobile-nav-link" href="#home">Home</a></li>
-            <li><a class="mobile-nav-link" href="#projects">Work</a></li>
-            <li><a class="mobile-nav-link" href="#experience">Timeline</a></li>
-            <li><a class="mobile-nav-link" href="#about">About</a></li>
-            <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </div>
+      </nav>
     </header>
 
-    <main>
-      <!-- ==============================================================
-           HERO / BILLBOARD SECTION
-           ============================================================== -->
-      <section id="home" class="section hero-section">
-        <div class="container hero-container">
-          <div class="hero-billboard">
-            <!-- Left Column: About Me (Small Typography) -->
-            <div class="hero-content reveal">
-              <p class="hero-kicker">Hello, I'm</p>
-              <h1 class="hero-role" id="hero-role">
-                Computer Science Student · Aspiring Web Developer
-              </h1>
-              <p class="hero-intro" id="hero-intro"></p>
-
-              <div class="hero-actions">
-                <a class="btn btn-vermilion figma-hover" id="hero-primary-cta" href="#projects">
-                  <span id="hero-primary-label">VIEW PROJECTS</span>
-                  <span class="btn-arrow" aria-hidden="true">&gt;</span>
-                </a>
-                <a class="btn btn-ghost-line figma-hover" id="hero-secondary-cta" href="#contact">
-                  <span id="hero-secondary-label">CONTACT ME</span>
-                </a>
-              </div>
-
-              <div class="hero-meta-line">
-                <span>BASED IN <strong id="hero-location">ONGOLE</strong></span>
-                <span aria-hidden="true">·</span>
-                <div class="hero-social-links" id="hero-social-links"></div>
-              </div>
-
-              <!-- Compact Resume Highlights -->
-              <aside class="hero-side-metrics" aria-label="Portfolio highlights">
-                <div class="side-metric">
-                  <span class="side-metric-num">02</span>
-                  <span class="side-metric-label">PROJECTS<br />LISTED</span>
-                </div>
-                <div class="side-metric">
-                  <span class="side-metric-num">03</span>
-                  <span class="side-metric-label">VERIFIED<br />CERTIFICATES</span>
-                </div>
-                <div class="side-metric">
-                  <span class="side-metric-num">7.7</span>
-                  <span class="side-metric-label">B.TECH CSE<br />CGPA</span>
-                </div>
-              </aside>
-            </div>
-
-            <!-- Middle Column: Header Brand Logo -->
-            <div class="hero-middle-logo reveal">
-              <div class="hero-glass-pane" data-parallax="0.03">
-                <img
-                  class="hero-glass-logo-img"
-                  id="hero-glass-logo-img"
-                  src="images/venkat-logo-glass.png"
-                  alt="Venkat Sai brand logo"
-                />
-              </div>
-            </div>
-
-            <!-- Right Column: 3D Parallax Standing Portrait -->
-            <div class="hero-visual reveal">
-              <div class="hero-3d-stage" id="hero-3d-stage">
-                <canvas class="hero-3d-canvas" id="hero-3d-canvas" aria-hidden="true"></canvas>
-                <div class="portrait-frame" id="hero-portrait-slot"></div>
-              </div>
-            </div>
+    <main id="main">
+      <!-- 1. Hero Section -->
+      <section id="home" class="hero-section">
+        <div class="container">
+          <h1 class="hero-name" id="hero-name">
+            <span id="hero-first-name">VENKAT SAI</span>
+            <span id="hero-last-name">KADAVAKUDURU</span>
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Computer Science &amp; Engineering Graduate
+          </p>
+          <p class="hero-tagline" id="hero-tagline">
+            Interested in building intelligent software and AI-powered experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-primary-cta" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" id="hero-secondary-cta" href="#contact">Contact Me</a>
           </div>
         </div>
       </section>
 
-      <!-- ==============================================================
-           SELECTED WORK / PROJECTS SECTION
-           ============================================================== -->
-      <section id="projects" class="section section-divider">
+      <!-- 2. About & Education -->
+      <section id="about" class="section">
         <div class="container">
-          <div class="split-header reveal">
-            <div>
-              <span class="section-eyebrow">SELECTED WORK</span>
-              <h2 class="display-headline" id="projects-heading">
-                WORK THAT <span class="text-vermilion">SHIPS.</span>
-              </h2>
-            </div>
-            <div class="split-header-right">
-              <p class="section-subtitle" id="projects-subheading"></p>
-              <div class="mini-stats-row">
-                <div class="mini-stat">
-                  <span class="mini-stat-val">02.</span>
-                  <span class="mini-stat-lbl">PROJECTS</span>
-                </div>
-                <div class="mini-stat">
-                  <span class="mini-stat-val">01.</span>
-                  <span class="mini-stat-lbl">INTERNSHIP</span>
-                </div>
-                <div class="mini-stat">
-                  <span class="mini-stat-val">03.</span>
-                  <span class="mini-stat-lbl">CERTIFICATES</span>
-                </div>
-              </div>
-            </div>
+          <div class="section-block reveal">
+            <h2 class="section-label" id="about-heading">About</h2>
+            <p class="about-text" id="about-summary"></p>
           </div>
 
-          <div class="projects-grid" id="projects-grid"></div>
-        </div>
-      </section>
-
-      <!-- ==============================================================
-           TRACK RECORD / EXPERIENCE & EDUCATION TIMELINE
-           ============================================================== -->
-      <section id="experience" class="section section-divider">
-        <div class="container">
-          <div class="track-grid">
-            <div class="track-left reveal">
-              <span class="section-eyebrow">TRACK RECORD</span>
-              <h2 class="display-headline">
-                BUILT FAST.<br />
-                <span class="text-vermilion">LEARNED REAL.</span>
-              </h2>
-              <div class="giant-stat-block">
-                <span class="giant-stat-num">7.7<span class="giant-stat-dot">.</span></span>
-                <p class="giant-stat-note" id="experience-subheading"></p>
-              </div>
-            </div>
-
-            <div class="track-right reveal">
-              <div class="timeline-feed" id="experience-list"></div>
-              <div class="education-cards-strip" id="education-grid"></div>
-            </div>
+          <div class="section-subblock reveal" id="education">
+            <h2 class="section-label" id="education-heading">Education</h2>
+            <div class="education-list" id="education-list"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==============================================================
-           ABOUT, SKILLS & CERTIFICATIONS SECTION
-           ============================================================== -->
-      <section id="about" class="section section-divider">
-        <div class="container">
-          <div class="about-top-header reveal">
-            <span class="section-eyebrow">ABOUT</span>
-            <h2 class="display-headline" id="about-heading">
-              NOT JUST CODE.<br />
-              <span class="text-vermilion">CODE THAT SHIPS.</span>
-            </h2>
-          </div>
-
-          <div class="about-columns reveal" id="about-paragraphs"></div>
-
-          <div class="about-bottom-grid">
-            <!-- Left: Tabular Skills & Certifications -->
-            <div class="skills-table-col reveal">
-              <h3 class="mono-block-heading">SKILLS &amp; CERTIFICATIONS</h3>
-              <div class="skills-spec-list" id="skills-grid"></div>
-
-              <h3 class="mono-block-heading certs-subhead" id="certifications-heading">
-                CERTIFICATIONS
-              </h3>
-              <div class="certs-list" id="certifications-grid"></div>
-            </div>
-
-            <!-- Right: Bold Vermilion Callout Card -->
-            <div class="vermilion-quote-card figma-hover reveal">
-              <p class="quote-display">
-                LEARN THE FUNDAMENTALS. BUILD REAL PROJECTS. KEEP IMPROVING EVERY DAY.
-              </p>
-              <span class="quote-sign">— VENKAT SAI</span>
-            </div>
-          </div>
+      <!-- 3. Skills -->
+      <section id="skills" class="section">
+        <div class="container reveal">
+          <h2 class="section-label" id="skills-heading">Skills</h2>
+          <div class="skills-list" id="skills-list"></div>
         </div>
       </section>
 
-      <!-- ==============================================================
-           CONTACT & FOOTER SHOWCASE SECTION
-           ============================================================== -->
-      <section id="contact" class="section section-divider">
-        <div class="container">
-          <div class="contact-hero-grid">
-            <div class="contact-left reveal">
-              <span class="section-eyebrow">CONTACT</span>
-              <h2 class="display-headline" id="contact-heading">
-                LET'S WORK<br />
-                <span class="text-vermilion">TOGETHER.</span>
-              </h2>
-              <p class="section-subtitle" id="contact-subheading"></p>
+      <!-- 4. Projects -->
+      <section id="projects" class="section">
+        <div class="container reveal">
+          <h2 class="section-label" id="projects-heading">Projects</h2>
+          <div class="projects-list" id="projects-list"></div>
+        </div>
+      </section>
 
-              <div class="contact-cta-row">
-                <a
-                  class="btn btn-vermilion figma-hover"
-                  id="contact-email-cta"
-                  href="mailto:kadavakuduruvenkatsai@gmail.com"
-                >
-                  EMAIL ME &gt;
-                </a>
-                <button type="button" class="btn btn-ghost-line figma-hover" id="copy-email-btn">
-                  COPY EMAIL
-                </button>
-              </div>
-            </div>
-
-            <div class="contact-details-col reveal" id="contact-details"></div>
-
-            <!-- Right: Updated Standing Portrait Card -->
-            <div class="contact-portrait-col reveal">
-              <h3 class="contact-right-title">
-                SHIP IT<br />
-                <span class="text-vermilion">FOR REAL.</span>
-              </h3>
-              <div class="footer-portrait-stage" id="footer-portrait-slot"></div>
-            </div>
-          </div>
-
-          <form class="card contact-form reveal" id="contact-form">
-            <div class="form-header-row">
-              <div>
-                <h3 class="form-title">Send a Direct Email</h3>
-                <p class="form-note">
-                  Opens your email app addressed to
-                  <span class="mono-inline" id="form-recipient-email"></span>.
-                </p>
-              </div>
-            </div>
-
-            <div class="form-row-3">
-              <div class="form-field">
-                <label for="sender-name">Your Name</label>
-                <input id="sender-name" name="name" type="text" placeholder="Enter your name" required />
-              </div>
-              <div class="form-field">
-                <label for="email-subject">Subject</label>
-                <input id="email-subject" name="subject" type="text" placeholder="Portfolio inquiry" required />
-              </div>
-              <div class="form-field">
-                <label for="email-message">Message</label>
-                <input id="email-message" name="message" type="text" placeholder="Write a quick message..." required />
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-vermilion">Open in Email App &gt;</button>
-          </form>
+      <!-- 5. Contact -->
+      <section id="contact" class="section contact-section">
+        <div class="container reveal">
+          <h2 class="section-label">Contact</h2>
+          <p class="contact-heading" id="contact-heading">
+            Let’s create something meaningful.
+          </p>
+          <div class="contact-actions" id="contact-actions"></div>
         </div>
       </section>
     </main>
 
-    <!-- Bottom Footer -->
+    <!-- Minimal Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-brand-mini">
-          <div class="footer-mini-avatar" id="footer-mini-portrait"></div>
-          <p class="footer-copy" id="footer-copy"></p>
-        </div>
-        <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+        <span id="footer-text">© 2026 Venkat Sai Kadavakuduru</span>
+        <a
+          class="footer-link"
+          id="footer-github-link"
+          href="https://github.com/VENKATSAI-KADAVAKUDURU"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
       </div>
     </footer>
-
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </body>
 </html>

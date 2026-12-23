@@ -1,550 +1,241 @@
-/**
- * Portfolio Rendering & 3D / Floating Cursor Interactions
- * Reads content from window.PORTFOLIO_DATA (data/portfolio-data.js)
- */
-
-(function () {
-  "use strict";
-
+(() => {
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
   function createEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (typeof text === "string") el.textContent = text;
+    if (text !== undefined && text !== null) el.textContent = text;
     return el;
   }
 
-  function createSvgIcon(paths, size = 18) {
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("width", String(size));
-    svg.setAttribute("height", String(size));
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
+  function createSvgIcon(paths, viewBox = "0 0 24 24", isFill = false) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "contact-icon");
+    svg.setAttribute("viewBox", viewBox);
     svg.setAttribute("aria-hidden", "true");
+    if (isFill) {
+      svg.setAttribute("fill", "currentColor");
+    } else {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.6");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+    }
 
     paths.forEach((def) => {
-      const node = document.createElementNS(svgNS, def.tag);
-      Object.entries(def.attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      const node = document.createElementNS(SVG_NS, def.tag || "path");
+      Object.entries(def.attrs).forEach(([key, value]) => {
+        node.setAttribute(key, value);
+      });
       svg.appendChild(node);
     });
+
     return svg;
   }
 
-  function prefersReducedMotion() {
-    return (
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
-  function renderMediaSlot(container, imageConfig, isPortrait = false) {
-    if (!container) return;
-    container.textContent = "";
-
-    const placeholder = createEl("div", "media-placeholder");
-    const icon = isPortrait
-      ? createSvgIcon(
-          [
-            { tag: "path", attrs: { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" } },
-            { tag: "circle", attrs: { cx: "12", cy: "7", r: "4" } }
-          ],
-          32
-        )
-      : createSvgIcon(
-          [
-            { tag: "rect", attrs: { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2" } },
-            { tag: "circle", attrs: { cx: "9", cy: "9", r: "2" } },
-            { tag: "path", attrs: { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" } }
-          ],
-          30
-        );
-
-    const title = createEl("p", "placeholder-title", imageConfig.placeholderTitle || "Image Placeholder");
-    const hint = createEl("p", "placeholder-hint", imageConfig.placeholderHint || "");
-    placeholder.append(icon, title, hint);
-    container.appendChild(placeholder);
-
-    if (imageConfig.src) {
-      const img = document.createElement("img");
-      img.alt = imageConfig.alt || "";
-      img.loading = "eager";
-      img.className = imageConfig.fit === "contain" ? "media-img is-contain is-loading" : "media-img is-loading";
-
-      img.addEventListener("load", () => {
-        placeholder.hidden = true;
-        img.classList.remove("is-loading");
-      });
-
-      img.addEventListener("error", () => {
-        img.remove();
-        placeholder.hidden = false;
-      });
-
-      img.src = imageConfig.src;
-      if (img.complete && img.naturalWidth > 0) {
-        placeholder.hidden = true;
-        img.classList.remove("is-loading");
-      }
-      container.appendChild(img);
-    }
-  }
-
-  /* ----------------------------------------------------------------------
-     Section Renderers
-     ---------------------------------------------------------------------- */
-  function renderHero() {
+  function renderMetaAndHero() {
     document.title = data.meta.siteTitle;
-    const brandMark = document.getElementById("brand-mark");
-    if (brandMark) brandMark.textContent = data.meta.brandInitials.slice(0, 1);
-
-    document.getElementById("footer-copy").textContent = data.meta.footerNote;
-    const heroNameEl = document.getElementById("hero-name");
-    if (heroNameEl) heroNameEl.textContent = data.hero.name;
-    document.getElementById("hero-role").textContent = data.hero.role;
-    document.getElementById("hero-intro").textContent = data.hero.intro;
-    document.getElementById("hero-location").textContent = data.hero.location.toUpperCase();
+    document.getElementById("nav-brand").textContent = data.meta.brandMark;
+    document.getElementById("hero-first-name").textContent = data.hero.firstName;
+    document.getElementById("hero-last-name").textContent = data.hero.lastName;
+    document.getElementById("hero-subtitle").textContent = data.hero.subtitle;
+    document.getElementById("hero-tagline").textContent = data.hero.tagline;
 
     const primaryCta = document.getElementById("hero-primary-cta");
-    const primaryLabel = document.getElementById("hero-primary-label");
-    if (primaryLabel) primaryLabel.textContent = data.hero.primaryCta.label;
+    primaryCta.textContent = data.hero.primaryCta.label;
     primaryCta.href = data.hero.primaryCta.href;
 
     const secondaryCta = document.getElementById("hero-secondary-cta");
-    const secondaryLabel = document.getElementById("hero-secondary-label");
-    if (secondaryLabel) secondaryLabel.textContent = data.hero.secondaryCta.label;
+    secondaryCta.textContent = data.hero.secondaryCta.label;
     secondaryCta.href = data.hero.secondaryCta.href;
+  }
 
-    const vfxEl = document.getElementById("page-vfx-bg");
-    if (vfxEl && data.hero.vfxBackground) {
-      vfxEl.style.backgroundImage = `url("${data.hero.vfxBackground}")`;
-    }
+  function renderAboutAndEducation() {
+    document.getElementById("about-heading").textContent = data.about.heading;
+    document.getElementById("about-summary").textContent = data.about.summary;
 
-    const glassLogoEl = document.getElementById("hero-glass-logo-img");
-    if (glassLogoEl && data.hero.glassLogo) {
-      glassLogoEl.src = data.hero.glassLogo;
-    }
+    document.getElementById("education-heading").textContent =
+      data.education.heading;
+    const eduList = document.getElementById("education-list");
+    eduList.textContent = "";
 
-    const socialLinksContainer = document.getElementById("hero-social-links");
-    if (socialLinksContainer && data.contact && Array.isArray(data.contact.profiles)) {
-      socialLinksContainer.textContent = "";
-      const seenUrls = new Set();
-      data.contact.profiles.forEach((profile) => {
-        const url = profile.url && profile.url.trim();
-        if (!url || seenUrls.has(url)) return;
-        seenUrls.add(url);
-        const link = createEl("a", "", `${profile.platform} ↗`);
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        socialLinksContainer.appendChild(link);
+    data.education.items.forEach((item) => {
+      const entry = createEl("div", "education-entry");
+      entry.append(
+        createEl("p", "education-institution", item.institution),
+        createEl("p", "education-degree", item.degree),
+        createEl("p", "education-meta", item.meta)
+      );
+      eduList.appendChild(entry);
+    });
+  }
+
+  function renderSkills() {
+    document.getElementById("skills-heading").textContent = data.skills.heading;
+    const list = document.getElementById("skills-list");
+    list.textContent = "";
+
+    data.skills.rows.forEach((rowData) => {
+      const row = createEl("div", "skill-row");
+      const category = createEl("span", "skill-category", rowData.category);
+      const itemsWrap = createEl("div", "skill-items");
+
+      rowData.items.forEach((skill, idx) => {
+        if (idx > 0) {
+          itemsWrap.appendChild(createEl("span", "skill-sep", "|"));
+        }
+        itemsWrap.appendChild(createEl("span", "", skill));
       });
-    }
 
-    renderMediaSlot(document.getElementById("hero-portrait-slot"), data.hero.portrait, true);
+      row.append(category, itemsWrap);
+      list.appendChild(row);
+    });
   }
 
   function renderProjects() {
-    document.getElementById("projects-subheading").textContent = data.projects.subheading;
-
-    const grid = document.getElementById("projects-grid");
-    grid.textContent = "";
-
-    data.projects.items.forEach((project, idx) => {
-      const card = createEl("article", "card project-card figma-hover tilt-card reveal");
-
-      const media = createEl("div", "project-media");
-      renderMediaSlot(media, project.image, false);
-      card.appendChild(media);
-
-      const body = createEl("div", "project-body");
-      const topMeta = createEl("div", "project-top-meta");
-      const techLabel = createEl("span", "project-tech-label");
-      techLabel.append(
-        createSvgIcon(
-          [
-            { tag: "polyline", attrs: { points: "16 18 22 12 16 6" } },
-            { tag: "polyline", attrs: { points: "8 6 2 12 8 18" } }
-          ],
-          12
-        ),
-        createEl("span", "", project.technologies.join(" · "))
-      );
-      topMeta.append(
-        createEl("span", "project-index", String(idx + 1).padStart(2, "0")),
-        techLabel
-      );
-      body.appendChild(topMeta);
-      body.appendChild(createEl("h3", "project-title", project.title));
-
-      if (project.description && project.description.trim()) {
-        body.appendChild(createEl("p", "project-desc", project.description.trim()));
-      } else {
-        body.appendChild(
-          createEl("p", "editable-placeholder-box", project.descriptionPlaceholder)
-        );
-      }
-
-      const techWrap = createEl("div");
-      const techList = createEl("ul", "tag-list");
-      project.technologies.forEach((tech) => {
-        techList.appendChild(createEl("li", "tag tag-accent", tech));
-      });
-      techWrap.appendChild(techList);
-      if (project.additionalTechPlaceholder) {
-        techWrap.appendChild(createEl("p", "project-tech-note", project.additionalTechPlaceholder));
-      }
-      body.appendChild(techWrap);
-
-      const actions = createEl("div", "project-actions");
-      if (project.links.repoUrl && project.links.repoUrl.trim()) {
-        const repoLink = createEl("a", "btn btn-vermilion btn-sm");
-        repoLink.append(
-          createSvgIcon(
-            [
-              { tag: "line", attrs: { x1: "6", y1: "3", x2: "6", y2: "15" } },
-              { tag: "circle", attrs: { cx: "18", cy: "6", r: "3" } },
-              { tag: "circle", attrs: { cx: "6", cy: "18", r: "3" } },
-              { tag: "path", attrs: { d: "M18 9a9 9 0 0 1-9 9" } }
-            ],
-            12
-          ),
-          createEl("span", "", `${project.links.repoLabel} >`)
-        );
-        repoLink.href = project.links.repoUrl.trim();
-        repoLink.target = "_blank";
-        repoLink.rel = "noopener noreferrer";
-        actions.appendChild(repoLink);
-      } else {
-        const repoPlaceholder = createEl(
-          "span",
-          "btn btn-sm btn-disabled",
-          `${project.links.repoLabel} (Add URL)`
-        );
-        repoPlaceholder.setAttribute("aria-disabled", "true");
-        actions.appendChild(repoPlaceholder);
-      }
-
-      if (project.links.demoUrl && project.links.demoUrl.trim()) {
-        const demoLink = createEl("a", "btn btn-ghost-line btn-sm", `${project.links.demoLabel || "Live Demo"} >`);
-        demoLink.href = project.links.demoUrl.trim();
-        demoLink.target = "_blank";
-        demoLink.rel = "noopener noreferrer";
-        actions.appendChild(demoLink);
-      }
-
-      body.appendChild(actions);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
-  }
-
-  function renderExperienceAndEducation() {
-    document.getElementById("experience-subheading").textContent =
-      `${data.experience.subheading} B.Tech CSE CGPA 7.7 at Mohan Babu University.`;
-
-    const list = document.getElementById("experience-list");
+    document.getElementById("projects-heading").textContent =
+      data.projects.heading;
+    const list = document.getElementById("projects-list");
     list.textContent = "";
 
-    data.experience.items.forEach((exp) => {
-      const card = createEl("article", "card experience-card figma-hover reveal");
+    data.projects.items.forEach((proj) => {
+      const card = createEl("article", "project-card");
 
-      const top = createEl("div", "experience-top");
-      const titleGroup = createEl("div");
-      titleGroup.append(
-        createEl("h3", "experience-role", exp.role),
-        createEl("p", "experience-org", exp.organization)
-      );
-      top.append(titleGroup, createEl("span", "period-badge", exp.period));
-      card.appendChild(top);
+      const top = createEl("div", "project-top");
+      const title = createEl("h3", "project-title", proj.title);
 
-      const bullets = createEl("ul", "experience-bullets");
-      exp.bullets.forEach((point) => {
-        bullets.appendChild(createEl("li", "", point));
-      });
-      card.appendChild(bullets);
+      const link = createEl("a", "project-link");
+      link.href = proj.repoUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `GitHub repository for ${proj.title}`);
+      link.textContent = "GitHub ↗";
 
-      if (exp.technologies && exp.technologies.length) {
-        const techList = createEl("ul", "tag-list");
-        exp.technologies.forEach((tech) => {
-          techList.appendChild(createEl("li", "tag", tech));
-        });
-        card.appendChild(techList);
-      }
-      list.appendChild(card);
-    });
-
-    const eduGrid = document.getElementById("education-grid");
-    eduGrid.textContent = "";
-
-    data.education.items.forEach((edu) => {
-      const card = createEl("article", "card education-card figma-hover tilt-card reveal");
-
-      const media = createEl("div", "education-media");
-      renderMediaSlot(media, edu.image, false);
-      card.appendChild(media);
-
-      const body = createEl("div", "education-body");
-      body.append(
-        createEl("h3", "education-institution", edu.institution),
-        createEl("p", "education-program", edu.program)
-      );
-
-      const footer = createEl("div", "education-footer");
-      footer.append(
-        createEl("span", "education-period", edu.period),
-        createEl("span", "education-score", `${edu.scoreLabel}: ${edu.scoreValue}`)
-      );
-
-      body.appendChild(footer);
-      card.appendChild(body);
-      eduGrid.appendChild(card);
-    });
-  }
-
-  function renderAboutSkillsCerts() {
-    const copyContainer = document.getElementById("about-paragraphs");
-    copyContainer.textContent = "";
-    data.about.paragraphs.forEach((text) => {
-      copyContainer.appendChild(createEl("p", "", text));
-    });
-
-    const skillsGrid = document.getElementById("skills-grid");
-    skillsGrid.textContent = "";
-    data.skills.categories.forEach((category) => {
-      const row = createEl("div", "skill-spec-row");
-      row.append(
-        createEl("span", "skill-spec-key", category.title),
-        createEl("span", "skill-spec-val", category.items.join(", "))
-      );
-      skillsGrid.appendChild(row);
-    });
-
-    document.getElementById("certifications-heading").textContent =
-      data.certifications.heading.toUpperCase();
-    const certsGrid = document.getElementById("certifications-grid");
-    certsGrid.textContent = "";
-    data.certifications.items.forEach((cert) => {
-      const card = createEl("article", "card cert-card figma-hover");
+      top.append(title, link);
       card.append(
-        createEl("h4", "cert-title", cert.title),
-        createEl("span", "cert-issuer", cert.issuer)
+        top,
+        createEl("p", "project-desc", proj.description),
+        createEl("p", "project-tech", proj.technologies.join(" · "))
       );
-      certsGrid.appendChild(card);
+
+      list.appendChild(card);
     });
   }
 
   function renderContactAndFooter() {
-    document.getElementById("contact-subheading").textContent = data.contact.subheading;
-    document.getElementById("form-recipient-email").textContent = data.contact.email;
+    document.getElementById("contact-heading").textContent =
+      data.contact.heading;
 
-    const emailCta = document.getElementById("contact-email-cta");
-    if (emailCta) emailCta.href = `mailto:${data.contact.email}`;
+    const actions = document.getElementById("contact-actions");
+    actions.textContent = "";
 
-    const copyBtn = document.getElementById("copy-email-btn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => copyText(data.contact.email, "Email copied"));
-    }
-
-    const container = document.getElementById("contact-details");
-    container.textContent = "";
-
-    // Email row
-    const emailRow = createEl("div", "contact-row-item figma-hover");
-    const emailInfo = createEl("div");
-    const emailLink = createEl("a", "contact-value contact-link", data.contact.email);
-    emailLink.href = `mailto:${data.contact.email}`;
-    emailInfo.append(createEl("span", "contact-label", "Email"), emailLink);
-    emailRow.appendChild(emailInfo);
-    container.appendChild(emailRow);
-
-    // Phone row
-    const phoneRow = createEl("div", "contact-row-item figma-hover");
-    const phoneInfo = createEl("div");
-    const phoneLink = createEl("a", "contact-value contact-link", data.contact.phone);
-    phoneLink.href = data.contact.phoneHref;
-    phoneInfo.append(createEl("span", "contact-label", "Phone"), phoneLink);
-    const copyPhone = createEl("button", "btn btn-ghost-line btn-sm", "Copy");
-    copyPhone.type = "button";
-    copyPhone.addEventListener("click", () => copyText(data.contact.phone, "Phone copied"));
-    phoneRow.append(phoneInfo, copyPhone);
-    container.appendChild(phoneRow);
-
-    // Location row
-    const locRow = createEl("div", "contact-row-item");
-    const locInfo = createEl("div");
-    locInfo.append(
-      createEl("span", "contact-label", "Location"),
-      createEl("span", "contact-value", data.contact.location)
+    // 1. WhatsApp
+    const waLink = createEl("a", "contact-btn");
+    waLink.id = "contact-whatsapp-btn";
+    waLink.href = data.contact.whatsapp.url;
+    waLink.target = "_blank";
+    waLink.rel = "noopener noreferrer";
+    waLink.append(
+      createSvgIcon([
+        {
+          attrs: {
+            d: "M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"
+          }
+        },
+        {
+          attrs: {
+            d: "M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"
+          }
+        }
+      ]),
+      createEl("span", "", data.contact.whatsapp.label)
     );
-    locRow.appendChild(locInfo);
-    container.appendChild(locRow);
 
-    // Unique active profiles + editable slots
-    const seenUrls = new Set();
-    data.contact.profiles.forEach((profile) => {
-      const url = profile.url && profile.url.trim();
-      if (url && seenUrls.has(url)) return;
-      if (url) seenUrls.add(url);
+    // 2. Gmail
+    const gmailLink = createEl("a", "contact-btn");
+    gmailLink.id = "contact-gmail-btn";
+    gmailLink.href = data.contact.gmail.url;
+    gmailLink.append(
+      createSvgIcon([
+        {
+          tag: "rect",
+          attrs: { x: "3", y: "5", width: "18", height: "14", rx: "2" }
+        },
+        {
+          attrs: { d: "M3 7l9 6 9-6" }
+        }
+      ]),
+      createEl("span", "", data.contact.gmail.label)
+    );
 
-      const row = createEl("div", "contact-row-item figma-hover");
-      const info = createEl("div");
-      info.appendChild(createEl("span", "contact-label", profile.platform));
+    // 3. LinkedIn
+    const linkedinLink = createEl("a", "contact-btn");
+    linkedinLink.id = "contact-linkedin-btn";
+    linkedinLink.href = data.contact.linkedin.url;
+    linkedinLink.target = "_blank";
+    linkedinLink.rel = "noopener noreferrer";
+    linkedinLink.append(
+      createSvgIcon([
+        {
+          tag: "rect",
+          attrs: { x: "3", y: "3", width: "18", height: "18", rx: "3" }
+        },
+        {
+          attrs: { d: "M8 11v5" }
+        },
+        {
+          attrs: { d: "M8 8v.01" }
+        },
+        {
+          attrs: { d: "M12 16v-5" }
+        },
+        {
+          attrs: { d: "M16 16v-3a2 2 0 1 0-4 0" }
+        }
+      ]),
+      createEl("span", "", data.contact.linkedin.label)
+    );
 
-      if (url) {
-        const link = createEl("a", "contact-value contact-link", "Open Profile ↗");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        info.appendChild(link);
-      } else {
-        info.appendChild(createEl("span", "contact-value", profile.placeholderText));
-      }
-      row.appendChild(info);
-      container.appendChild(row);
-    });
+    actions.append(waLink, gmailLink, linkedinLink);
 
-    // Recently updated standing portrait in Footer & mini footer bar
-    renderMediaSlot(document.getElementById("footer-portrait-slot"), data.hero.portrait, true);
-    renderMediaSlot(document.getElementById("footer-mini-portrait"), data.hero.portrait, true);
-  }
-
-  /* ----------------------------------------------------------------------
-     Toast & Clipboard
-     ---------------------------------------------------------------------- */
-  let toastTimer = null;
-
-  function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.hidden = true;
-    }, 2400);
-  }
-
-  function copyText(value, successMsg) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard
-        .writeText(value)
-        .then(() => showToast(successMsg))
-        .catch(() => fallbackCopy(value, successMsg));
-    } else {
-      fallbackCopy(value, successMsg);
-    }
-  }
-
-  function fallbackCopy(value, successMsg) {
-    const input = document.createElement("input");
-    input.value = value;
-    document.body.appendChild(input);
-    input.select();
-    try {
-      document.execCommand("copy");
-      showToast(successMsg);
-    } catch {
-      showToast("Copy unavailable in this browser");
-    }
-    input.remove();
-  }
-
-  /* ----------------------------------------------------------------------
-     Theme, Mobile Nav, Scroll Spy, Scroll Progress & Reveal
-     ---------------------------------------------------------------------- */
-  function initTheme() {
-    const toggle = document.getElementById("theme-toggle");
-    const saved = localStorage.getItem("portfolio-theme");
-    const initialTheme = saved || "dark";
-
-    applyTheme(initialTheme);
-
-    toggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
-      applyTheme(next);
-      localStorage.setItem("portfolio-theme", next);
-    });
-
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        toggle.setAttribute("aria-pressed", "true");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        toggle.setAttribute("aria-pressed", "false");
-      }
-    }
+    document.getElementById("footer-text").textContent = data.meta.footerText;
+    const footerGithub = document.getElementById("footer-github-link");
+    footerGithub.textContent = data.contact.github.label;
+    footerGithub.href = data.contact.github.url;
   }
 
   function initMobileNav() {
-    const btn = document.getElementById("mobile-menu-toggle");
-    const drawer = document.getElementById("mobile-nav");
-    const links = drawer.querySelectorAll("a");
+    const btn = document.getElementById("mobile-menu-btn");
+    const menu = document.getElementById("mobile-nav");
+    if (!btn || !menu) return;
 
-    function setOpen(open) {
-      drawer.hidden = !open;
-      btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    }
+    const setOpen = (isOpen) => {
+      btn.setAttribute("aria-expanded", String(isOpen));
+      menu.hidden = !isOpen;
+      btn.firstChild.textContent = isOpen ? "Close" : "Menu";
+    };
 
-    btn.addEventListener("click", () => setOpen(drawer.hidden));
-    links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    btn.addEventListener("click", () => setOpen(menu.hidden));
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !drawer.hidden) {
+      if (event.key === "Escape" && !menu.hidden) {
         setOpen(false);
         btn.focus();
       }
     });
   }
 
-  function initScrollSpy() {
-    const sections = Array.from(document.querySelectorAll("main section[id]"));
-    const navLinks = Array.from(document.querySelectorAll(".nav-link, .mobile-nav-link"));
-    if (!("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            navLinks.forEach((link) => {
-              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-  }
-
-  function initScrollProgress() {
-    const bar = document.getElementById("scroll-progress");
-    if (!bar) return;
-
-    function update() {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      bar.style.width = `${pct}%`;
-    }
-
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  }
-
-  function initRevealAnimations() {
-    const items = document.querySelectorAll(".reveal");
+  function initReveal() {
+    const nodes = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-visible"));
+      nodes.forEach((n) => n.classList.add("is-visible"));
       return;
     }
 
@@ -557,240 +248,17 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
-    items.forEach((el) => observer.observe(el));
+    nodes.forEach((n) => observer.observe(n));
   }
 
-  function initContactForm() {
-    const form = document.getElementById("contact-form");
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("sender-name").value.trim();
-      const subject = document.getElementById("email-subject").value.trim();
-      const message = document.getElementById("email-message").value.trim();
-
-      const body = `Hi Venkat,\n\n${message}\n\nRegards,\n${name}`;
-      const mailtoUrl =
-        `mailto:${encodeURIComponent(data.contact.email)}` +
-        `?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
-
-      window.location.href = mailtoUrl;
-      showToast("Opening your email app...");
-    });
-  }
-
-  /* ----------------------------------------------------------------------
-     Kinetic Text, 3D Tilt & Parallax, 3D Orbital Canvas, Floating Cursors
-     ---------------------------------------------------------------------- */
-  function initLetterReveal() {
-    const titleEl = document.getElementById("hero-name") || document.getElementById("hero-role");
-    if (!titleEl || prefersReducedMotion()) return;
-    const text = titleEl.textContent || "";
-    if (!text.trim()) return;
-
-    titleEl.setAttribute("aria-label", text);
-    titleEl.textContent = "";
-
-    const words = text.split(" ");
-    let charIdx = 0;
-    words.forEach((word, wIdx) => {
-      const wordSpan = createEl("span", "word-wrap");
-      for (const ch of word) {
-        const charSpan = createEl("span", "char-reveal", ch);
-        charSpan.style.animationDelay = `${Math.min(charIdx * 20, 560)}ms`;
-        wordSpan.appendChild(charSpan);
-        charIdx += 1;
-      }
-      titleEl.appendChild(wordSpan);
-      if (wIdx < words.length - 1) {
-        titleEl.appendChild(document.createTextNode(" "));
-      }
-    });
-  }
-
-  function initPointerAnd3DEffects() {
-    if (prefersReducedMotion()) return;
-
-    const spotlight = document.getElementById("cursor-spotlight");
-    const ring = document.getElementById("custom-pointer-ring");
-    const stage = document.getElementById("hero-3d-stage");
-    const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
-    const tiltCards = Array.from(document.querySelectorAll(".tilt-card"));
-
-    let targetX = window.innerWidth * 0.5 || 500;
-    let targetY = window.innerHeight * 0.35 || 300;
-    let ringX = targetX;
-    let ringY = targetY;
-    let pointerActive = false;
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        pointerActive = true;
-        if (ring) ring.classList.add("is-active");
-
-        if (spotlight) {
-          spotlight.style.setProperty("--mx", `${e.clientX}px`);
-          spotlight.style.setProperty("--my", `${e.clientY}px`);
-        }
-
-        const nx = (e.clientX / (window.innerWidth || 1280) - 0.5) * 2;
-        const ny = (e.clientY / (window.innerHeight || 800) - 0.5) * 2;
-
-        if (stage) {
-          stage.style.transform = `perspective(1100px) rotateY(${(nx * 11).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
-        }
-
-        parallaxEls.forEach((el) => {
-          const speed = Number(el.getAttribute("data-parallax")) || 0.04;
-          const tx = (-nx * speed * 420).toFixed(1);
-          const ty = (-ny * speed * 260).toFixed(1);
-          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-        });
-      },
-      { passive: true }
-    );
-
-    // 3D tilt per card
-    tiltCards.forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        if (typeof card.getBoundingClientRect !== "function") return;
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -7;
-        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    });
-
-    // Enlarge custom ring on interactive targets
-    const interactiveEls = document.querySelectorAll("a, button, input, .figma-hover");
-    interactiveEls.forEach((el) => {
-      el.addEventListener("pointerenter", () => ring && ring.classList.add("is-hovering"));
-      el.addEventListener("pointerleave", () => ring && ring.classList.remove("is-hovering"));
-    });
-
-    function animateRing() {
-      if (ring && pointerActive) {
-        ringX += (targetX - ringX) * 0.2;
-        ringY += (targetY - ringY) * 0.2;
-        ring.style.transform = `translate3d(${(ringX - 15).toFixed(1)}px, ${(ringY - 15).toFixed(1)}px, 0)`;
-      }
-      window.requestAnimationFrame(animateRing);
-    }
-
-    window.requestAnimationFrame(animateRing);
-  }
-
-  function initHero3DCanvas() {
-    const canvas = document.getElementById("hero-3d-canvas");
-    if (!canvas || typeof canvas.getContext !== "function" || prefersReducedMotion()) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    const points = [];
-    const totalPoints = 44;
-
-    for (let i = 0; i < totalPoints; i++) {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / totalPoints);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      points.push({
-        x: Math.sin(phi) * Math.cos(theta),
-        y: Math.sin(phi) * Math.sin(theta),
-        z: Math.cos(phi)
-      });
-    }
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      width = Math.max(260, rect.width || 380);
-      height = Math.max(320, rect.height || 460);
-      canvas.width = width;
-      canvas.height = height;
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    let angle = 0;
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      const cx = width * 0.5;
-      const cy = height * 0.46;
-      const radius = Math.min(width, height) * 0.42;
-
-      angle += 0.005;
-      const cosY = Math.cos(angle);
-      const sinY = Math.sin(angle);
-      const cosX = Math.cos(0.32);
-      const sinX = Math.sin(0.32);
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-0.26);
-      ctx.strokeStyle = "rgba(200, 184, 158, 0.34)";
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, radius * 1.12, radius * 0.34, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.rotate(0.62);
-      ctx.strokeStyle = "rgba(250, 245, 236, 0.16)";
-      ctx.beginPath();
-      ctx.ellipse(0, 0, radius * 1.04, radius * 0.28, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      points.forEach((p, idx) => {
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.z * cosY + p.x * sinY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = z1 * cosX + p.y * sinX;
-        const scale = 1.8 / (2.8 - z2);
-        const sx = cx + x1 * radius * scale;
-        const sy = cy + y2 * radius * scale;
-        const alpha = Math.max(0.16, Math.min(0.88, (z2 + 1.2) * 0.4));
-
-        ctx.fillStyle = idx % 2 === 0
-          ? `rgba(200, 184, 158, ${alpha.toFixed(2)})`
-          : `rgba(250, 245, 236, ${(alpha * 0.78).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, z2 > 0 ? 2.4 : 1.4, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      window.requestAnimationFrame(draw);
-    }
-
-    window.requestAnimationFrame(draw);
-  }
-
-  /* ----------------------------------------------------------------------
-     Initialize
-     ---------------------------------------------------------------------- */
-  renderHero();
+  renderMetaAndHero();
+  renderAboutAndEducation();
+  renderSkills();
   renderProjects();
-  renderExperienceAndEducation();
-  renderAboutSkillsCerts();
   renderContactAndFooter();
-
-  initTheme();
   initMobileNav();
-  initScrollSpy();
-  initScrollProgress();
-  initRevealAnimations();
-  initLetterReveal();
-  initPointerAnd3DEffects();
-  initHero3DCanvas();
-  initContactForm();
+  initReveal();
 })();
