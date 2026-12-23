@@ -52,23 +52,34 @@
       <div class="bg-grid-pattern"></div>
 
       <svg class="bg-global-curves" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="oliveWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#101B13" stop-opacity="0.2" />
+            <stop offset="42%" stop-color="#587A42" stop-opacity="0.85" />
+            <stop offset="72%" stop-color="#DFFF70" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#35472B" stop-opacity="0.25" />
+          </linearGradient>
+          <linearGradient id="oliveWaveB" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#35472B" stop-opacity="0.3" />
+            <stop offset="35%" stop-color="#DFFF70" stop-opacity="0.45" />
+            <stop offset="75%" stop-color="#4D6B39" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#101B13" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
         <path
-          d="M-80 220 C 320 60, 740 340, 1520 140"
-          stroke="#35472B"
-          stroke-width="1.2"
-          stroke-opacity="0.5"
+          d="M-80 210 C 320 40, 760 360, 1520 130"
+          stroke="url(#oliveWaveA)"
+          stroke-width="2"
         />
         <path
-          d="M-60 660 C 420 520, 960 790, 1500 580"
-          stroke="#35472B"
-          stroke-width="1"
-          stroke-opacity="0.38"
+          d="M-60 460 C 400 580, 1000 310, 1500 490"
+          stroke="url(#oliveWaveB)"
+          stroke-width="1.6"
         />
         <path
-          d="M-40 440 C 380 560, 1020 300, 1480 480"
-          stroke="#DFFF70"
-          stroke-width="0.7"
-          stroke-opacity="0.14"
+          d="M-60 720 C 440 560, 960 820, 1500 610"
+          stroke="url(#oliveWaveA)"
+          stroke-width="1.8"
         />
       </svg>
 
@@ -79,6 +90,8 @@
         <span class="bg-particle bg-particle--4"></span>
         <span class="bg-particle bg-particle--5"></span>
         <span class="bg-particle bg-particle--6"></span>
+        <span class="bg-particle bg-particle--7"></span>
+        <span class="bg-particle bg-particle--8"></span>
       </div>
     </div>
 
@@ -147,19 +160,29 @@
           <div class="hero-media">
             <div class="hero-3d-stage" id="hero-3d-stage">
               <div class="hero-graphics-layer" data-parallax="14" aria-hidden="true">
-                <svg class="hero-svg-arcs" viewBox="0 0 420 520" fill="none">
+                <svg class="hero-svg-arcs" viewBox="0 0 460 540" fill="none">
+                  <defs>
+                    <linearGradient id="heroArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#35472B" stop-opacity="0.35" />
+                      <stop offset="48%" stop-color="#DFFF70" stop-opacity="0.75" />
+                      <stop offset="100%" stop-color="#587A42" stop-opacity="0.45" />
+                    </linearGradient>
+                  </defs>
                   <path
-                    d="M 24 390 Q 210 285 396 365"
-                    stroke="#35472B"
-                    stroke-width="1.2"
-                    stroke-opacity="0.65"
+                    d="M 10 400 Q 230 270 450 375"
+                    stroke="url(#heroArcGrad)"
+                    stroke-width="2"
                   />
                   <path
-                    d="M 38 430 Q 210 340 388 415"
-                    stroke="#DFFF70"
-                    stroke-width="0.8"
-                    stroke-opacity="0.22"
+                    d="M 24 445 Q 230 330 442 425"
+                    stroke="#587A42"
+                    stroke-width="1.5"
+                    stroke-opacity="0.85"
                   />
+                  <line x1="34" y1="345" x2="96" y2="275" stroke="#587A42" stroke-opacity="0.65" stroke-width="1.2" />
+                  <line x1="368" y1="265" x2="432" y2="330" stroke="#DFFF70" stroke-opacity="0.45" stroke-width="1.2" />
+                  <circle cx="96" cy="275" r="3.5" fill="#DFFF70" fill-opacity="0.85" />
+                  <circle cx="368" cy="265" r="4" fill="#587A42" />
                 </svg>
 
                 <div class="hero-orbit hero-orbit--1"></div>
@@ -174,6 +197,7 @@
                 <span class="hero-dot hero-dot--1"></span>
                 <span class="hero-dot hero-dot--2"></span>
                 <span class="hero-dot hero-dot--3"></span>
+                <span class="hero-dot hero-dot--4"></span>
               </div>
 
               <div class="hero-portrait-wrap">
@@ -191,13 +215,29 @@
 
       <!-- 2. About & Education -->
       <section id="about" class="section">
-        <div class="section-decor" data-parallax="8" aria-hidden="true">
+        <div class="section-decor" data-parallax="10" aria-hidden="true">
           <div class="decor-glass-circle decor-glass-circle--about"></div>
-          <svg class="section-decor-svg" viewBox="0 0 1000 320" fill="none" preserveAspectRatio="none">
-            <line x1="760" y1="40" x2="940" y2="110" stroke="#35472B" stroke-opacity="0.55" />
-            <line x1="940" y1="110" x2="860" y2="210" stroke="#A5A89F" stroke-opacity="0.2" />
-            <circle cx="760" cy="40" r="3" fill="#DFFF70" fill-opacity="0.45" />
-            <circle cx="940" cy="110" r="4" fill="#35472B" fill-opacity="0.8" />
+          <div class="decor-sphere decor-sphere--about"></div>
+          <svg class="section-decor-svg" viewBox="0 0 1000 340" fill="none" preserveAspectRatio="none">
+            <path
+              d="M -20 260 C 260 120, 620 290, 1020 90"
+              stroke="#4D6E3B"
+              stroke-width="2"
+              stroke-opacity="0.72"
+            />
+            <path
+              d="M 80 300 C 380 180, 740 310, 1040 165"
+              stroke="#DFFF70"
+              stroke-width="1.2"
+              stroke-opacity="0.32"
+            />
+            <line x1="720" y1="45" x2="880" y2="115" stroke="#5A7A42" stroke-opacity="0.78" stroke-width="1.4" />
+            <line x1="880" y1="115" x2="810" y2="225" stroke="#A5A89F" stroke-opacity="0.45" stroke-width="1.2" />
+            <line x1="880" y1="115" x2="965" y2="65" stroke="#DFFF70" stroke-opacity="0.4" stroke-width="1.2" />
+            <circle cx="720" cy="45" r="4.5" fill="#DFFF70" fill-opacity="0.85" />
+            <circle cx="880" cy="115" r="6" fill="#5A7A42" />
+            <circle cx="810" cy="225" r="4" fill="#A5A89F" fill-opacity="0.7" />
+            <circle cx="965" cy="65" r="3.5" fill="#DFFF70" fill-opacity="0.7" />
           </svg>
         </div>
 
@@ -208,13 +248,27 @@
           </div>
 
           <div class="section-subblock reveal" id="education">
-            <div class="section-decor" data-parallax="6" aria-hidden="true">
-              <svg class="section-decor-svg" viewBox="0 0 1000 280" fill="none" preserveAspectRatio="none">
+            <div class="section-decor" data-parallax="8" aria-hidden="true">
+              <div class="decor-sphere decor-sphere--edu"></div>
+              <svg class="section-decor-svg" viewBox="0 0 1000 300" fill="none" preserveAspectRatio="none">
                 <path
-                  d="M -20 220 Q 480 120 1020 210"
-                  stroke="#35472B"
-                  stroke-width="1"
-                  stroke-opacity="0.42"
+                  d="M -20 225 Q 480 110 1020 215"
+                  stroke="#587A42"
+                  stroke-width="1.6"
+                  stroke-opacity="0.65"
+                />
+                <polygon
+                  points="915,28 960,55 960,108 915,135 870,108 870,55"
+                  stroke="#587A42"
+                  stroke-width="1.5"
+                  stroke-opacity="0.75"
+                  fill="rgba(53, 71, 43, 0.22)"
+                />
+                <polygon
+                  points="915,28 960,55 915,82 870,55"
+                  stroke="#DFFF70"
+                  stroke-width="1.1"
+                  stroke-opacity="0.45"
                 />
               </svg>
             </div>
@@ -226,9 +280,11 @@
 
       <!-- 3. Skills -->
       <section id="skills" class="section">
-        <div class="section-decor" data-parallax="10" aria-hidden="true">
+        <div class="section-decor" data-parallax="12" aria-hidden="true">
           <div class="decor-grid-patch decor-grid-patch--skills"></div>
           <div class="decor-diamond decor-diamond--skills"></div>
+          <div class="decor-diamond decor-diamond--skills-sm"></div>
+          <div class="decor-sphere decor-sphere--skills"></div>
         </div>
         <div class="container reveal">
           <h2 class="section-label" id="skills-heading">Skills</h2>
@@ -238,9 +294,11 @@
 
       <!-- 4. Projects -->
       <section id="projects" class="section">
-        <div class="section-decor" data-parallax="10" aria-hidden="true">
+        <div class="section-decor" data-parallax="12" aria-hidden="true">
+          <div class="decor-projects-glow"></div>
           <div class="decor-orbit-ring decor-orbit-ring--projects"></div>
           <div class="decor-orbit-ring decor-orbit-ring--projects-inner"></div>
+          <div class="decor-sphere decor-sphere--projects"></div>
         </div>
         <div class="container reveal">
           <h2 class="section-label" id="projects-heading">Projects</h2>
@@ -250,20 +308,23 @@
 
       <!-- 5. Contact -->
       <section id="contact" class="section contact-section">
-        <div class="section-decor" data-parallax="8" aria-hidden="true">
+        <div class="section-decor" data-parallax="10" aria-hidden="true">
           <div class="decor-contact-glow"></div>
+          <div class="decor-contact-ring decor-contact-ring--outer"></div>
+          <div class="decor-contact-ring decor-contact-ring--inner"></div>
+          <div class="decor-sphere decor-sphere--contact"></div>
           <svg class="section-decor-svg" viewBox="0 0 1000 260" fill="none" preserveAspectRatio="none">
             <path
-              d="M 0 190 C 280 110, 660 240, 1000 130"
-              stroke="#35472B"
-              stroke-width="1.2"
-              stroke-opacity="0.48"
+              d="M 0 190 C 280 95, 660 245, 1000 120"
+              stroke="#587A42"
+              stroke-width="1.8"
+              stroke-opacity="0.72"
             />
             <path
-              d="M 120 230 C 420 170, 740 250, 1000 175"
+              d="M 100 230 C 420 155, 740 250, 1000 170"
               stroke="#DFFF70"
-              stroke-width="0.7"
-              stroke-opacity="0.16"
+              stroke-width="1.2"
+              stroke-opacity="0.38"
             />
           </svg>
         </div>
