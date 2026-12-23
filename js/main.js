@@ -175,8 +175,14 @@
   }
 
   function renderContactAndFooter() {
-    document.getElementById("contact-heading").textContent =
-      data.contact.heading;
+    const contactHeading = document.getElementById("contact-heading");
+    contactHeading.textContent = "";
+    const words = data.contact.heading.trim().split(" ");
+    const lastWord = words.pop();
+    contactHeading.append(
+      createEl("span", "", `${words.join(" ")} `),
+      createEl("em", "serif-accent", lastWord)
+    );
 
     const actions = document.getElementById("contact-actions");
     actions.textContent = "";

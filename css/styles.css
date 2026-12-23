@@ -17,11 +17,11 @@
   --border: rgba(20, 19, 18, 0.09);
   --border-hover: rgba(20, 19, 18, 0.22);
 
-  --font-display: "Lexend", "Geist", -apple-system, BlinkMacSystemFont, "Inter",
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter",
     "Segoe UI", Roboto, sans-serif;
   --font-serif-italic: "Playfair Display", Georgia, serif;
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
-    Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter",
+    "Segoe UI", Roboto, sans-serif;
 
   --container-width: 64rem;
   --header-height: 4.5rem;
@@ -290,23 +290,23 @@ img {
   margin: 0 0 0.9rem;
   display: flex;
   flex-direction: column;
-  font-size: clamp(2.2rem, 4.6vw, 3.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.25rem, 4.7vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 #hero-first-name {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
 }
 
 #hero-last-name {
   font-family: var(--font-serif-italic);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--accent);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .hero-subtitle {
@@ -795,10 +795,17 @@ img {
 .contact-heading {
   margin: 0 0 1.4rem;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   color: var(--text);
+}
+
+.serif-accent {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
 }
 
 .contact-actions {
